@@ -8,16 +8,16 @@ X-WR-TIMEZONE:Asia/Seoul
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
 UID:daon-xmas-tea-2612-1220-0@bmoim.bbooks
-DTSTAMP:20261201T031832Z
+DTSTAMP:20261201T032047Z
 DTSTART:20261220T040000Z
 DTEND:20261220T053000Z
 SUMMARY:나는 특별해! 크리스마스 티파티 · 비북스
 LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
  136번길 24 지하 B02호
-DESCRIPTION:키즈 티북 살롱. 그림책 《크리스마스트리가 
- 되고 싶은 브로콜리》와 함께하는 크리스마스 티파티.
-  12/20(일) 13:00–14:30\, 5–7세.\nhttps://bbooks.co.kr/moim/m/daon-
- xmas-tea-2612/
+DESCRIPTION:키즈 티북 살롱 — 그림책 《크리스마스트리
+ 가 되고 싶은 브로콜리》를 읽고 영어 표현을 배운 뒤 
+ 티파티로 마무리해요. 12/20(일) 13:00–14:30\, 5–7세.\nhttp
+ s://bbooks.co.kr/moim/m/daon-xmas-tea-2612/
 URL:https://bbooks.co.kr/moim/m/daon-xmas-tea-2612/
 END:VEVENT
 END:VCALENDAR
