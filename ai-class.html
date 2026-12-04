@@ -199,7 +199,7 @@ br.m{display:none}
 .steps p{margin:2px 0 0;color:var(--ink-2);font-size:15px}
 .ticket .cta{display:flex;width:100%;margin-top:28px}
 .share{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.refund-note{margin:16px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.steps .step-note{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
 
 .apply{margin-top:40px;background:var(--card);border-radius:22px;padding:40px;box-shadow:var(--shadow);scroll-margin-top:84px}
 .apply h3{margin:0 0 4px;font-size:26px}
@@ -490,14 +490,13 @@ footer .legal{flex-basis:100%;font-size:13px}
     <div class="ticket-r">
       <ol class="steps">
         <li><div><b>신청서 쓰기</b><p>바로 아래 신청서에 이름·이메일·입금자명만 적으면 됩니다. 궁금한 점도 여기에 남겨 주세요.</p></div></li>
-        <li><div><b>회비 보내기</b><p>신청서를 내면 입금 계좌를 화면과 메일로 알려 드립니다. 웨비나 시작 전까지 보내 주시면 됩니다.</p></div></li>
+        <li><div><b>회비 보내기</b><p>신청서를 내면 입금 계좌를 화면과 메일로 알려 드립니다. 웨비나 시작 전까지 보내 주시면 됩니다.</p><small class="step-note">환불 · 12월 18일(금)까지 전액, 당일은 어려워요.</small></div></li>
         <li><div><b>메일로 접속 링크 받기</b><p>입금을 확인하면 자리가 확정되고, 웨비나 전에 접속 링크를 메일로 보내 드립니다.</p></div></li>
       </ol>
       <a class="cta" href="#apply">웨비나 신청하기</a>
       <div class="share"><span>같이 들을 동료가 있나요?</span><button class="btn-line" type="button" data-share>링크 보내기</button></div>
     </div>
   </div>
-  <p class="refund-note">환불 안내 · 12월 18일(금)까지 말씀하시면 전액 돌려드립니다. 웨비나 당일(19일)에는 환불이 어렵습니다.</p>
 
   <form id="apply" class="apply" novalidate>
     <div class="apply-body">
@@ -512,7 +511,6 @@ footer .legal{flex-basis:100%;font-size:13px}
         <div class="field wide"><label for="f-question">궁금한 점</label><textarea id="f-question" name="question" maxlength="1000" placeholder="웨비나 전에 묻고 싶은 것을 적어 주세요."></textarea></div>
         <fieldset class="field wide"><legend>확인했어요<em>*</em></legend>
           <div class="checks">
-            <label><input type="checkbox" name="agreeRefund" required> 12월 18일(금)까지는 전액 환불, 웨비나 당일에는 환불이 어렵습니다.</label>
             <label><input type="checkbox" name="agreePrivacy" required> 이름·이메일·입금자명을 웨비나 안내, 입금 확인, 2027년 정규 과정 안내에 쓰는 데 동의합니다.</label>
           </div>
         </fieldset>
@@ -621,7 +619,7 @@ document.querySelectorAll('[data-share]').forEach(function(btn){
     if(!name){say('이름을 적어 주세요.');f.name.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('이메일 주소를 확인해 주세요.');f.email.focus();return}
     if(!payer){say('입금자명을 적어 주세요.');f.payer.focus();return}
-    if(!(f.agreeRefund.checked&&f.agreePrivacy.checked)){say('확인 칸 두 개를 모두 체크해 주세요.');return}
+    if(!f.agreePrivacy.checked){say('개인정보 동의 칸을 체크해 주세요.');return}
     if(!ENDPOINT){say('신청서 연결을 준비 중입니다. 잠시 뒤에 다시 시도해 주세요.');return}
     var data={name:name,email:email,payer:payer,source:f.source.value,task:f.task.value.trim(),question:f.question.value.trim(),from:from,page:location.pathname};
     btn.disabled=true; var label=btn.textContent; btn.textContent='보내는 중…';
