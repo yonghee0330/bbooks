@@ -141,6 +141,8 @@
   .detail{display:flex;gap:14px}
   .detail .cover{width:96px;height:140px;font-size:12px;cursor:default}
   .desc{font-size:14px;color:#3d4236;margin:14px 0 0}
+  .dtags{font-size:12.5px;color:var(--green);margin:8px 0 0}
+  .pop{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;line-height:1.6;color:#3d4236;font-size:13.5px}
   .ol{list-style:none;margin:12px 0;padding:0;font-size:14px}
   .ol li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
   .ol li span:first-child{min-width:0}
@@ -184,8 +186,11 @@
   </header>
 
   <section id="sCur" hidden>
-    <div class="sh"><h2>이달의 비북스 큐레이션</h2></div>
-    <div id="curList"></div>
+    <div class="sh"><h2>12월 비북스 큐레이션</h2><span class="hint" id="curCount"></span></div>
+    <p class="sd">비북스 서가와 0.1평 점주들의 서가에서 한 권씩 데려온 연말연시 책이에요. 표지를 누르면 책 소개를 볼 수 있어요.</p>
+    <div class="tabs" id="curTabs"></div>
+    <p class="catdesc pop" id="curDesc"></p>
+    <div class="books" id="curList"></div>
   </section>
 
   <section id="sInt">
@@ -283,6 +288,7 @@
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="detail" id="dTop"></div>
     <p class="desc" id="dDesc"></p>
+    <p class="dtags" id="dTags" hidden></p>
     <div class="two">
       <button class="btn ghost" type="button" data-close>닫기</button>
       <button class="btn" id="dAdd" type="button">담기</button>
@@ -393,11 +399,17 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxKk68sk_4d2TlYZJ6vcuKe
   }
 
   // ── 큐레이션 (데이터가 생기면 보임) ──
+  let curSet = CUR.length ? CUR[0].id : '';
   function drawCur() {
     $('sCur').hidden = !CUR.length;
-    $('curList').replaceChildren(...CUR.map(s => el('div', { style: 'margin-bottom:18px' },
-      el('div', { class: 'title', style: 'font-size:16px' }, s.name), s.desc ? el('p', { class: 'sd', style: 'margin:2px 0 8px' }, s.desc) : null,
-      el('div', { class: 'books' }, s.books.map(b => bookRow(Object.assign({ src: 'curation', set: s.name }, b)))))));
+    if (!CUR.length) return;
+    $('curCount').textContent = CUR.reduce((n, s) => n + s.books.length, 0) + '권';
+    const s = CUR.find(x => x.id === curSet) || CUR[0];
+    $('curTabs').replaceChildren(...CUR.map(x => el('button', { type: 'button', class: 'tab' + (x.id === s.id ? ' on' : ''),
+      onclick: () => { curSet = x.id; drawCur(); } }, x.name.split(' · ')[0], el('small', null, String(x.books.length)))));
+    $('curDesc').replaceChildren(el('b', null, s.name.split(' · ').slice(1).join(' · ') || s.name), el('br'), s.desc || '');
+    $('curList').replaceChildren(...s.books.map(b => bookRow(Object.assign({ src: 'curation', set: s.name }, b),
+      b.owner ? '0.1평 점주 · ' + b.shelfLabel : '비북스 서가')));
   }
 
   // ── 관심 도서 ──
@@ -427,6 +439,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxKk68sk_4d2TlYZJ6vcuKe
       el('div', { class: 'by', style: 'white-space:normal' }, [b.author, b.publisher, (b.pubdate || '').slice(0, 4)].filter(Boolean).join(' · ')),
       el('div', { class: 'price', style: 'margin-top:6px' }, won(b.price))));
     $('dDesc').textContent = (b.desc || '').trim();
+    $('dTags').textContent = (b.tags || []).join(' ');
+    $('dTags').hidden = !(b.tags || []).length;
     $('dAdd').textContent = find(b) ? '담았어요' : '담기';
     $('dAdd').disabled = !!find(b);
     $('detail').hidden = false;
