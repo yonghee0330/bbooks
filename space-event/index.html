@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>독서모임 연간 대관 · 비북스 b.space</title>
+<meta name="description" content="15~20명 이상 독서모임을 위한 비북스 전체 대관. 1년 정기 이용 시 1회 2시간 5만원(정가 대비 75% 할인) — 월 1회 5만원·월 2회 10만원·월 4회 20만원. 문의 후 방문 상담하고 결정하세요.">
+<meta property="og:title" content="우리 독서모임의 1년, 서점 한 채에서 — 비북스 연간 대관">
+<meta property="og:description" content="회당 5만원 — 월 1회 5만원 · 월 2회 10만원 · 월 4회 20만원, 1년 정기 이용. 계단 좌석·세미나실·8인 테이블·탕비실까지 비북스 전체를.">
+<meta property="og:image" content="https://bbooks.co.kr/space-event/images/whole-4.jpg">
+<meta property="og:url" content="https://bbooks.co.kr/space-event/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://bbooks.co.kr/space-event/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+//  ✏️ 여기만 고치면 됩니다 — 요금 · 시간대 · 혜택 · 연락처
+// ══════════════════════════════════════════════════════════════════
+
+// 문의 접수 = 비모임 대관 신청 웹앱(시트 '대관신청' 탭, action rentV2, 금액 0 → 상태 '접수')
+//  - 비모임 사이트(_bmoim-v2-src/data/site.json sheet.apiUrl)와 같은 주소. 비워 두면 테스트 모드(저장 안 됨)
+//  - 주소 끝에 ?test 를 붙여 열어도 테스트 모드
+const BMOIM_API_URL = "https://script.google.com/macros/s/AKfycbx7-YcNCpiwlEsIMBTvWAReULt_bNTZgLV908XNsBqv-bnurJZ5u-6sg32MgQIHWZW6HQ/exec";
+
+const PRICE = {
+  hourly:   100000,   // 전체 대관 정가 (시간당) — 비모임 대관 요금표 기준
+  hours:    2,        // 1회 이용 시간
+  perVisit: 50000,    // 연간 모임가 (1회 2시간) — 월 1·2·4회 모두 같은 회당 요금
+};
+
+// monthly = 한 달 요금. 요금은 선납 기준(방문 상담 때 상황에 따라 조율).
+const PLANS = [
+  { id: "m1", name: "월 1회", desc: "한 달에 한 번", perMonth: 1, monthly: 50000 },
+  { id: "m2", name: "월 2회", desc: "격주 모임", perMonth: 2, monthly: 100000 },
+  { id: "m4", name: "월 4회", desc: "매주 모임", perMonth: 4, monthly: 200000 },
+];
+
+// 모임 도서 혜택
+const DEFAULT_PLAN = "m2";   // 계산기·신청 폼에서 처음 골라져 있는 횟수
+
+const BOOK = {
+  discount: 10,                               // 정가 할인율(%)
+  pay: ["부천페이", "경기 독서포인트", "카드", "계좌이체"],
+};
+
+// 지금 신청 가능한 시간대 — 이 안에서 2시간을 골라 같은 요일·같은 시간으로 고정합니다
+const SLOTS = [
+  { id: "sun-day",  day: "일요일",   time: "10:00 – 18:00", label: "일요일 낮",   note: "오전 모임부터 늦은 오후 모임까지" },
+  { id: "sun-eve",  day: "일요일",   time: "18:00 – 22:00", label: "일요일 저녁", note: "한 주를 정리하는 저녁 모임" },
+  { id: "week-eve", day: "월 – 토",  time: "18:00 – 22:00", label: "평일·토 저녁", note: "퇴근 후 모이는 직장인 모임" },
+];
+
+const CONTACT = {
+  tel: "0507-1353-4850",
+  instagram: "b_books2026",
+  address: "부천시 원미구 부천로136번길 24, 지하 B02호",
+  near: "원미구청 맞은편",
+  map: "https://naver.me/5Ollmubn",
+};
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --head:#4E6813; --ink:#26330f; --muted:#6f7d57; --line:#d6e0c2;
+  --paper:#f7faf0; --card:#ffffff; --dark:#10180a; --dark2:#1a2610;
+  --on-dark:#f3f8e6; --lime:#d4e59a;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --serif:'Gowun Batang','AppleMyungjo',serif;
+  --num:'Fraunces',Georgia,serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--head)}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--head);margin:10px 0 14px}
+.lead{font-size:17px;color:var(--muted);max-width:640px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-lime{background:var(--lime);color:var(--dark)}
+.btn-line{background:transparent;color:var(--on-dark);border:1.5px solid rgba(243,248,230,.5)}
+.btn-green{background:var(--head);color:#fff}
+
+/* top bar */
+.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:20px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--num);font-weight:800;font-size:22px;color:var(--on-dark);text-decoration:none;letter-spacing:-.01em}
+.logo span{font-family:var(--sans);font-weight:500;font-size:13px;opacity:.8;margin-left:8px;letter-spacing:0}
+.top a.ask{font-size:14px;font-weight:600;color:var(--on-dark);text-decoration:none;border-bottom:1px solid rgba(243,248,230,.5)}
+
+/* hero */
+.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;color:var(--on-dark);overflow:hidden;background:var(--dark)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;animation:zoom 22s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,10,.55) 0%,rgba(16,24,10,.1) 35%,rgba(16,24,10,.88) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:72px;width:100%}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{font-size:clamp(34px,6.2vw,68px);font-weight:800;line-height:1.18;letter-spacing:-.03em;margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:620px;opacity:.92}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.hero-tags span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(243,248,230,.12);border:1px solid rgba(243,248,230,.25)}
+
+/* price */
+.price{background:var(--paper)}
+.deal{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:40px;align-items:stretch}
+.deal-main{background:var(--dark);color:var(--on-dark);border-radius:24px;padding:40px;position:relative;overflow:hidden}
+.deal-main .was{font-size:15px;opacity:.7;padding-right:120px}
+.deal-main .was s{font-family:var(--num);font-size:20px;margin-left:6px}
+.deal-main .now{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+.deal-main .now b{font-family:var(--num);font-size:clamp(48px,7vw,76px);font-weight:800;line-height:1;color:var(--lime);letter-spacing:-.02em}
+.deal-main .now span{font-size:18px}
+.deal-main .unit{font-size:15px;opacity:.85}
+.off{position:absolute;top:28px;right:28px;width:104px;height:104px;border-radius:50%;background:var(--lime);color:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg)}
+.off b{font-family:var(--num);font-size:36px;font-weight:800;line-height:1}
+.off small{font-size:13px;font-weight:700}
+.deal-main ul{list-style:none;margin-top:26px;border-top:1px solid rgba(243,248,230,.18);padding-top:20px;display:grid;gap:8px;font-size:15px}
+.deal-main li::before{content:"—";color:var(--lime);margin-right:8px}
+.plans{display:grid;gap:12px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 26px}
+.plan h3{font-size:20px;font-weight:800;color:var(--head);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan h3 small{font-size:14px;font-weight:500;color:var(--muted)}
+.plan .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:10px;flex-wrap:wrap}
+.plan .row span{font-size:14px;color:var(--muted)}
+.plan .row b{font-family:var(--num);font-size:26px;font-weight:800;color:var(--ink)}
+.plan .row s{font-size:14px;color:var(--muted);margin-right:6px;font-family:var(--num)}
+.plan .save{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;background:#eef4dc;color:var(--head);padding:4px 10px;border-radius:999px}
+
+/* per-person calc */
+.calc{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.calc label{font-weight:700;font-size:15px;display:block;margin-bottom:10px}
+.seg{display:inline-flex;background:#eef4dc;border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--head);color:#fff}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--head);height:28px}
+.range output{font-family:var(--num);font-weight:800;font-size:22px;min-width:64px;text-align:right}
+.calc-out{border-left:1px solid var(--line);padding-left:28px}
+.calc-out p{font-size:15px;color:var(--muted)}
+.calc-out .big{font-family:var(--num);font-size:clamp(34px,5vw,46px);font-weight:800;color:var(--head);line-height:1.1;margin:4px 0}
+.calc-out .big small{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--ink);margin-left:4px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* case */
+.case{background:var(--dark);color:var(--on-dark)}
+.case h2{color:var(--on-dark)}
+.case .eyebrow{color:var(--lime)}
+.case .lead{color:rgba(243,248,230,.78)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:center}
+.case-photo{border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.case-photo img{width:100%;height:100%;object-fit:cover}
+.quote{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);line-height:1.6;margin-bottom:26px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.facts div{background:var(--dark2);border-radius:16px;padding:18px 16px;border:1px solid rgba(243,248,230,.1)}
+.facts b{display:block;font-family:var(--num);font-size:28px;font-weight:800;color:var(--lime);line-height:1.1}
+.facts span{font-size:13px;opacity:.8}
+.case-list{list-style:none;margin-top:22px;display:grid;gap:10px;font-size:15px}
+.case-list li{padding-left:22px;position:relative}
+.case-list li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--lime)}
+
+/* spaces */
+.spaces-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:40px}
+.sp{position:relative;border-radius:20px;overflow:hidden;background:var(--dark);color:var(--on-dark);min-height:300px}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sp:hover img{transform:scale(1.04)}
+.sp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(16,24,10,.85))}
+.sp div{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:2}
+.sp b{display:block;font-size:20px;font-weight:800}
+.sp span{font-size:14px;opacity:.88}
+.sp .cap{display:inline-block;font-family:var(--num);font-size:13px;background:var(--lime);color:var(--dark);border-radius:999px;padding:2px 10px;margin-bottom:8px;font-weight:600}
+.sp.a{grid-column:span 7;min-height:420px}
+.sp.b{grid-column:span 5;min-height:420px}
+.sp.c,.sp.d,.sp.e{grid-column:span 4}
+.flow{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flow div{border-top:2px solid var(--head);padding-top:14px}
+.flow b{font-family:var(--num);color:var(--head);font-size:14px}
+.flow p{font-size:15px;margin-top:4px}
+
+/* amenities */
+.amen{background:#eef4dc}
+.amen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.am{background:var(--card);border-radius:20px;padding:26px;border:1px solid var(--line)}
+.am svg{width:30px;height:30px;stroke:var(--head);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.am h3{font-size:18px;font-weight:800;margin:14px 0 6px}
+.am p{font-size:15px;color:var(--muted)}
+.am.hl{background:var(--head);border-color:var(--head);color:#fff}
+.am.hl svg{stroke:var(--lime)}
+.am.hl p{color:rgba(255,255,255,.85)}
+.extra{margin-top:20px;font-size:14px;color:var(--muted)}
+.am .pay{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.am .pay span{font-size:12px;font-weight:700;color:var(--head);background:#eef4dc;border-radius:999px;padding:3px 10px}
+.agree small{display:block;font-size:12.5px;margin-top:4px;line-height:1.55}
+
+/* slots */
+.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
+.slot .open{position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;color:var(--head);display:flex;align-items:center;gap:6px}
+.slot .open::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fb21f;box-shadow:0 0 0 4px rgba(127,178,31,.18)}
+.slot .day{font-size:15px;font-weight:700;color:var(--muted)}
+.slot .time{font-family:var(--num);font-size:30px;font-weight:800;color:var(--ink);margin:4px 0 8px;letter-spacing:-.01em}
+.slot p{font-size:15px;color:var(--muted)}
+.slot-note{margin-top:20px;background:var(--card);border-left:3px solid var(--head);padding:16px 20px;border-radius:0 12px 12px 0;font-size:15px}
+
+/* steps */
+.steps{background:var(--paper)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;counter-reset:s}
+.st{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.st b{font-family:var(--num);font-size:34px;font-weight:800;color:var(--head);display:block;line-height:1}
+.st h3{font-size:17px;font-weight:800;margin:12px 0 6px}
+.st p{font-size:14px;color:var(--muted)}
+.relief{margin-top:28px;text-align:center;font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);color:var(--head)}
+
+/* form */
+.ask-sec{background:var(--dark);color:var(--on-dark)}
+.ask-sec h2{color:var(--on-dark)}
+.ask-sec .eyebrow{color:var(--lime)}
+.ask-sec .lead{color:rgba(243,248,230,.78)}
+.ask-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;margin-top:40px;align-items:start}
+.alt{display:grid;gap:12px}
+.alt a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-radius:16px;background:var(--dark2);border:1px solid rgba(243,248,230,.12);text-decoration:none;font-weight:700}
+.alt a span{font-weight:500;font-size:14px;opacity:.75}
+form{background:var(--card);color:var(--ink);border-radius:24px;padding:32px}
+.f{margin-bottom:20px}
+.f>label,.f>.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.f .req{color:#b5462d;margin-left:2px}
+.f small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--head);box-shadow:0 0 0 3px rgba(78,104,19,.15)}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;color:var(--muted)}
+.chips input:checked+span{background:var(--head);border-color:var(--head);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--head);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);background:var(--paper);padding:14px;border-radius:12px}
+.agree input{margin-top:4px;accent-color:var(--head);width:18px;height:18px;flex:none}
+.err{color:#b5462d;font-size:14px;font-weight:600;min-height:20px;margin:6px 0 10px}
+form .btn{width:100%}
+.done{display:none;text-align:center;padding:30px 10px}
+.done h3{font-size:24px;font-weight:800;color:var(--head);margin-bottom:10px}
+.done p{color:var(--muted)}
+.testbar{font-size:13px;background:#fff6d6;color:#6b5400;border-radius:10px;padding:8px 12px;margin-bottom:18px}
+
+/* faq */
+.faq-list{margin-top:32px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:24px;color:var(--head);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--muted);font-size:15px;max-width:760px}
+
+/* footer */
+footer{background:var(--dark);color:var(--on-dark);padding:56px 0 40px;font-size:14px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:36px;margin-bottom:32px;border-bottom:1px solid rgba(243,248,230,.15)}
+.next p{font-family:var(--serif);font-size:20px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.foot dt{font-family:var(--num);font-size:12px;letter-spacing:.12em;color:var(--lime);margin-bottom:6px}
+.foot dd{opacity:.85}
+.copy{margin-top:36px;opacity:.5;font-size:12px}
+
+/* sticky cta (mobile) */
+.sticky{display:none}
+
+@media (max-width:900px){
+  section{padding:72px 0}
+  .deal,.case-grid,.ask-grid,.calc{grid-template-columns:1fr}
+  .calc-out{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
+  .spaces-grid{grid-template-columns:1fr 1fr}
+  .sp.a,.sp.b{grid-column:span 2;min-height:300px}
+  .sp.c,.sp.d{grid-column:span 1;min-height:240px}
+  .sp.e{grid-column:span 2;min-height:240px}
+  .amen-grid,.slots-grid{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{min-height:88svh}
+  .hero .wrap{padding-bottom:48px}
+  .hero .cta .btn{flex:1 1 100%}
+  .deal-main{padding:28px 22px}
+  .off{width:84px;height:84px;top:18px;right:18px}
+  .deal-main .was{padding-right:92px}
+  .off b{font-size:28px}
+  .plan{padding:22px}
+  .calc{padding:22px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:8px}
+  .facts div{padding:14px 10px}
+  .facts b{font-size:22px}
+  .spaces-grid{grid-template-columns:1fr}
+  .sp.a,.sp.b,.sp.c,.sp.d,.sp.e{grid-column:span 1;min-height:240px}
+  .flow{grid-template-columns:1fr}
+  .amen-grid,.slots-grid,.steps-grid{grid-template-columns:1fr}
+  form{padding:22px 18px}
+  .f2{grid-template-columns:1fr}
+  .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;transition:transform .25s,opacity .25s}
+  .sticky.hide{transform:translateY(120%);opacity:0;pointer-events:none}
+  .sticky .btn{width:100%;box-shadow:0 8px 24px rgba(16,24,10,.35)}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://bbooks.co.kr/">b.books<span>b.space 연간 대관</span></a>
+    <a class="ask" href="#ask">문의하기</a>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" style="padding:0">
+  <img src="images/whole-4.jpg" alt="계단 좌석과 서가가 이어진 비북스 전체 공간">
+  <div class="wrap">
+    <p class="eyebrow">b.space · 독서모임 연간 대관</p>
+    <h1>우리 독서모임의 1년,<br><em>서점 한 채</em>에서 만나요</h1>
+    <p>15~20명이 넘는 독서모임이 쾌적하게 모일 곳을 찾고 계신가요? 계단 좌석, 세미나실, 8인 테이블 두 곳, 탕비실까지 비북스 전체를 우리 모임만의 공간으로 쓰세요.</p>
+    <div class="cta">
+      <a class="btn btn-lime" href="#ask">문의 남기기</a>
+      <a class="btn btn-line" href="#price">이용료 보기</a>
+    </div>
+    <div class="hero-tags">
+      <span>월 1회 · 2회 · 4회</span><span>1년 정기 이용</span><span>회당 5만원</span><span>방문 상담 후 결정</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PRICE -->
+<section class="price" id="price">
+  <div class="wrap">
+    <p class="eyebrow">Price</p>
+    <h2>전체 대관을, 4분의 1 값에</h2>
+    <p class="lead">한 해를 함께하는 모임에게는 전체 대관 정가의 4분의 1만 받아요. 요금은 선납 기준이고, 방문 상담 때 모임 사정에 맞춰 조율해 드려요.</p>
+
+    <div class="deal">
+      <div class="deal-main">
+        <div class="off"><b id="offPct">75%</b><small>할인</small></div>
+        <p class="was">전체 대관 정가 <span id="hourlyTxt">시간당 100,000원</span> · 2시간 <s id="wasTxt">200,000원</s></p>
+        <div class="now"><b id="nowTxt">50,000</b><span>원</span></div>
+        <p class="unit">1회 2시간 · 월 1회든 4회든 회당 같은 값 · 비북스 전체 단독 사용</p>
+        <ul>
+          <li>계단 좌석 · 세미나실 · 8인 테이블 2곳 · 탕비실 모두 포함</li>
+          <li>TV · 프로젝터 · 화이트보드 · 와이파이 무료</li>
+          <li>1년 동안 같은 요일, 같은 시간으로 고정</li>
+          <li>요금은 선납 기준 · 상담 때 상황에 맞춰 조율</li>
+        </ul>
+      </div>
+      <div class="plans" id="plans"></div>
+    </div>
+
+    <div class="calc" aria-label="1인당 비용 계산">
+      <div>
+        <label>모임 횟수</label>
+        <div class="seg" id="seg"></div>
+        <label for="ppl">모이는 인원</label>
+        <div class="range"><input type="range" id="ppl" min="10" max="40" step="1" value="20"><output id="pplOut">20명</output></div>
+      </div>
+      <div class="calc-out">
+        <p>회비로 나누면 한 사람당</p>
+        <div class="big"><span id="perHead">10,000</span><small>원 / 월</small></div>
+        <p id="perVisitHead"></p>
+      </div>
+    </div>
+    <p class="note">* 1회 2시간 기준입니다. 2시간보다 길게 쓰시거나 일정이 바뀔 때의 조건은 방문 상담 때 함께 정해요.</p>
+  </div>
+</section>
+
+<!-- 3. CASE -->
+<section class="case">
+  <div class="wrap">
+    <p class="eyebrow">Case · 부천 독서모임</p>
+    <h2>격주 일요일, 비북스에서 이어 가는 모임</h2>
+    <p class="lead">부천의 한 독서모임은 비북스 전체 공간을 1년 단위로 쓰고 있어요. 이 페이지의 이용 방식은 그대로 이 모임의 방식이에요.</p>
+    <div class="case-grid">
+      <div class="case-photo"><img src="images/stairs-4.jpg" alt="계단 좌석에 둘러앉는 모임 자리" loading="lazy"></div>
+      <div>
+        <p class="quote">같은 요일, 같은 자리.<br>그것만으로 모임은 오래 이어져요.</p>
+        <div class="facts">
+          <div><b>월 2회</b><span>격주 일요일</span></div>
+          <div><b>12회</b><span>2027 상반기 일정</span></div>
+          <div><b>200회+</b><span>이어 온 모임</span></div>
+        </div>
+        <ul class="case-list">
+          <li>한 해 일정을 미리 정해 두고, 같은 시간에 비북스 전체를 써요.</li>
+          <li>모임 책은 전용 주문 페이지에서 10% 할인으로 미리 주문하고, 부천페이·독서포인트로도 결제해요.</li>
+          <li>인원이 많아도 계단 좌석·세미나실·테이블로 나눠 여유 있게 모여요.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SPACES -->
+<section class="spaces">
+  <div class="wrap">
+    <p class="eyebrow">Space</p>
+    <h2>스무 명이 모여도 넉넉한 구성</h2>
+    <p class="lead">104개의 서가로 둘러싸인 비북스를 통째로 써요. 한자리에 모였다가, 조를 나눴다가, 다과를 나누는 흐름이 한 공간 안에서 이어져요.</p>
+    <div class="spaces-grid">
+      <div class="sp a"><img src="images/stairs-2.jpg" alt="등받이 좌식 의자가 놓인 계단 좌석" loading="lazy"><div><span class="cap">10–20명</span><b>계단식 좌석</b><span>한곳을 바라보는 미니 소극장. 발제·낭독·전체 토론에.</span></div></div>
+      <div class="sp b"><img src="images/seminar-2.jpg" alt="화이트보드와 모니터가 있는 세미나실" loading="lazy"><div><span class="cap">8인석</span><b>세미나실</b><span>문을 닫으면 조용한 방. TV·화이트보드로 조별 토론.</span></div></div>
+      <div class="sp c"><img src="images/table-2.jpg" alt="서가 사이의 원목 긴 테이블" loading="lazy"><div><span class="cap">8인석</span><b>매장 모임 테이블</b><span>서가 한가운데 열린 자리.</span></div></div>
+      <div class="sp d"><img src="images/whole-5.jpg" alt="서가로 둘러싸인 라운지" loading="lazy"><div><b>탕비실 · 라운지</b><span>다과를 준비하고 쉬어 가는 곳.</span></div></div>
+      <div class="sp e"><img src="images/whole-1.jpg" alt="비북스 매장 전체" loading="lazy"><div><span class="cap">104 서가</span><b>서점 전체</b><span>모임 전후로 서가를 둘러보며 다음 책을 골라요.</span></div></div>
+    </div>
+    <div class="flow">
+      <div><b>01 · 모이기</b><p>계단 좌석에서 발제와 전체 이야기</p></div>
+      <div><b>02 · 나누기</b><p>세미나실·테이블 두 곳으로 8명씩 조별 토론</p></div>
+      <div><b>03 · 쉬어 가기</b><p>탕비실에서 다과, 서가 사이에서 다음 책 고르기</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. AMENITIES -->
+<section class="amen">
+  <div class="wrap">
+    <p class="eyebrow">Included</p>
+    <h2>모임에 필요한 건 다 있어요</h2>
+    <div class="amen-grid">
+      <div class="am hl">
+        <svg viewBox="0 0 24 24"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0"/></svg>
+        <h3>페이스 아이디로 자유 출입</h3>
+        <p>얼굴 인식으로 문을 열어요. 영업시간이 끝난 저녁이나 일요일에도 모임 시간에 맞춰 직접 들어오세요.</p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <h3>TV · 프로젝터</h3>
+        <p>발제 자료와 영상을 크게 함께 봐요. 노트북만 챙겨 오세요.</p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
+        <h3>다과 가능 · 탕비실</h3>
+        <p>차와 간식을 준비해 나눠 드셔도 좋아요. 탕비실을 함께 쓰세요.</p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+        <h3>모임 도서 <span id="bookPct">10%</span> 할인</h3>
+        <p>모임 책을 비북스에서 사면 정가에서 할인해 드려요. 한 해 모임 책을 미리 주문하는 전용 페이지도 만들어 드려요.</p>
+        <p class="pay" id="bookPay"></p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18v11H3z"/><path d="M7 9h6M7 12h4M16 19l2-3h-6"/></svg>
+        <h3>화이트보드 · 앰프</h3>
+        <p>조별 토론 정리도, 스무 명 앞 발표도 편하게.</p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+        <h3>와이파이 · 서가 열람</h3>
+        <p>104개 서가의 책을 모임 중에 자유롭게 펼쳐 볼 수 있어요.</p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+        <h3>복합기 · 프린트</h3>
+        <p>발제문·자료를 현장에서 바로 뽑아 나눠요.</p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>
+        <h3>콘센트 · 노트북 충전</h3>
+        <p>테이블마다 전원이 가까워 노트북·태블릿을 켜 두고 모여요.</p>
+      </div>
+      <div class="am">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+        <h3>주차</h3>
+        <p>차로 오시는 분도 편하게. 자세한 위치는 상담 때 안내해 드려요.</p>
+      </div>
+    </div>
+    <p class="extra">모든 시설 이용은 대관료에 포함돼 있어요. 모니터·프로젝터에 연결할 노트북만 챙겨 와 주세요.</p>
+  </div>
+</section>
+
+<!-- 6. SLOTS -->
+<section class="slots" id="slots">
+  <div class="wrap">
+    <p class="eyebrow">Open slots</p>
+    <h2>지금 신청할 수 있는 시간</h2>
+    <p class="lead">아래 시간 안에서 2시간을 골라, 1년 동안 같은 요일·같은 시간으로 정해 드려요.</p>
+    <div class="slots-grid" id="slotsGrid"></div>
+    <p class="slot-note">이미 정기 모임이 자리 잡은 요일도 있어요. 원하는 요일과 시간을 남겨 주시면 비어 있는지 바로 확인해 드릴게요.</p>
+  </div>
+</section>
+
+<!-- 7. STEPS -->
+<section class="steps">
+  <div class="wrap">
+    <p class="eyebrow">How</p>
+    <h2>먼저 문의하고, 보고 나서 정하세요</h2>
+    <div class="steps-grid">
+      <div class="st"><b>1</b><h3>문의 남기기</h3><p>모임 규모와 원하는 요일·시간을 알려 주세요. 1분이면 충분해요.</p></div>
+      <div class="st"><b>2</b><h3>연락드려요</h3><p>비어 있는 일정을 확인하고 방문 날짜를 함께 잡아요.</p></div>
+      <div class="st"><b>3</b><h3>공간 둘러보기</h3><p>직접 와서 좌석·시설을 보고, 운영 방식을 상담해요.</p></div>
+      <div class="st"><b>4</b><h3>1년 일정 확정</h3><p>마음에 드시면 요일·시간·조건을 정하고 첫 모임을 시작해요.</p></div>
+    </div>
+    <p class="relief">문의했다고 꼭 결정하지 않으셔도 돼요. 와서 보고 천천히 정하세요.</p>
+  </div>
+</section>
+
+<!-- 8. FORM -->
+<section class="ask-sec" id="ask">
+  <div class="wrap">
+    <p class="eyebrow">Ask</p>
+    <h2>문의 · 방문 상담 신청</h2>
+    <p class="lead">남겨 주시면 확인 후 연락드려요. 전화나 인스타그램 메시지로 바로 물어보셔도 좋아요.</p>
+    <div class="ask-grid">
+      <div class="alt" id="alt"></div>
+      <div>
+        <form id="form" novalidate>
+          <p class="testbar" id="testbar" hidden>테스트 모드 — 문의가 저장되지 않아요.</p>
+          <div class="f">
+            <label for="club">모임 이름<span class="req">*</span></label>
+            <input type="text" id="club" name="club" placeholder="예: 원미동 고전읽기 모임" maxlength="60" required>
+          </div>
+          <div class="f">
+            <span class="lbl">모임 성격</span>
+            <div class="chips" id="kind">
+              <label><input type="radio" name="kind" value="동네 독서모임" checked><span>동네 독서모임</span></label>
+              <label><input type="radio" name="kind" value="회사·기관 독서동아리"><span>회사·기관 독서동아리</span></label>
+              <label><input type="radio" name="kind" value="학교·학부모 모임"><span>학교·학부모 모임</span></label>
+              <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+            </div>
+          </div>
+          <div class="f2">
+            <div class="f">
+              <label for="name">담당자 이름<span class="req">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="30" required>
+            </div>
+            <div class="f">
+              <label for="phone">연락처<span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" required>
+            </div>
+          </div>
+          <div class="f">
+            <label for="email">이메일<small>선택 · 접수 확인 메일을 보내 드려요</small></label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="80" placeholder="name@example.com">
+          </div>
+          <div class="f2">
+            <div class="f">
+              <label for="people">모임 인원<span class="req">*</span></label>
+              <select id="people" name="people" required>
+                <option value="">선택</option>
+                <option>15명 미만</option>
+                <option>15–20명</option>
+                <option>21–30명</option>
+                <option>30명 이상</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="start">시작하고 싶은 때</label>
+              <select id="start" name="start"></select>
+            </div>
+          </div>
+          <div class="f">
+            <span class="lbl">모임 횟수<span class="req">*</span></span>
+            <div class="chips" id="planChips"></div>
+          </div>
+          <div class="f">
+            <span class="lbl">원하는 시간대<span class="req">*</span><small>여러 개 골라도 돼요</small></span>
+            <div class="chips" id="slotChips"></div>
+          </div>
+          <div class="f">
+            <label for="when">원하는 요일·시간<small>선택</small></label>
+            <input type="text" id="when" name="when" placeholder="예: 둘째·넷째 일요일 오후 2–4시" maxlength="80">
+          </div>
+          <div class="f">
+            <label for="memo">모임 소개 · 궁금한 점<small>선택</small></label>
+            <textarea id="memo" name="memo" maxlength="1000" placeholder="모임을 얼마나 이어 왔는지, 방문 상담 가능한 날짜, 궁금한 점을 적어 주세요."></textarea>
+          </div>
+          <label class="agree"><input type="checkbox" id="agree" required><span>개인정보 수집·이용에 동의해요.<span class="req">*</span><br><small>이름·휴대폰 번호·이메일(선택)·문의 내용을 대관 문의 접수와 상담 연락(알림톡·문자·메일)에만 쓰고, 상담이 끝나거나 대관 종료일로부터 6개월 후 파기해요.</small></span></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn btn-green" type="submit" id="submit">문의 보내기</button>
+        </form>
+        <div class="done" id="done" style="background:var(--card);border-radius:24px;color:var(--ink)">
+          <h3>문의가 잘 접수됐어요</h3>
+          <p>확인하는 대로 연락드릴게요.<br>방문 상담 날짜도 그때 함께 정해요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details><summary>인원이 15명보다 적어도 되나요?</summary><p>물론이에요. 다만 전체 공간은 15~20명 이상일 때 가장 쾌적하고 이득이에요. 인원이 적은 모임이라면 세미나실이나 매장 테이블 대관도 함께 안내해 드릴게요.</p></details>
+      <details><summary>방문해서 공간을 먼저 볼 수 있나요?</summary><p>네, 그렇게 하시길 권해요. 문의를 남기시면 방문 날짜를 잡아 드리고, 공간을 둘러본 뒤 결정하시면 됩니다.</p></details>
+      <details><summary>영업시간이 끝난 뒤에는 어떻게 들어가나요?</summary><p>페이스 아이디(얼굴 인식)로 출입문을 열 수 있어요. 등록 방법은 이용을 시작할 때 안내해 드려요.</p></details>
+      <details><summary>다과나 음료를 가져가도 되나요?</summary><p>네, 다과 가능해요. 탕비실에서 준비하고 나눠 드시면 돼요.</p></details>
+      <details><summary>모임 책도 비북스에서 살 수 있나요?</summary><p>네. 모임 책은 정가에서 10% 할인해 드리고, 부천페이·경기 독서포인트로도 결제할 수 있어요. 한 해 모임 책을 미리 주문하는 전용 페이지도 만들어 드려요. 지금 비북스를 쓰는 부천 독서모임도 이렇게 모임 책을 받고 있어요.</p></details>
+      <details><summary>대관료는 어떻게 내나요?</summary><p>대관료는 미리 내는 선납이 기준이에요. 월 1회 모임은 한 달 5만원, 월 2회는 10만원, 월 4회는 20만원이에요. 모임 사정이 있으시면 방문 상담 때 말씀해 주세요. 상황에 맞춰 조율해 드려요.</p></details>
+      <details><summary>2시간보다 길게 쓰거나 일정이 바뀌면요?</summary><p>연장이나 일정 변경은 모임 사정에 맞춰 방문 상담 때 함께 정해요.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="next">
+      <p>모임 책장이 따로 있으면 어떨까요? 비북스엔 104칸의 작은 서점이 있어요.</p>
+      <a class="btn btn-line" href="https://bbooks.co.kr/shelf/">0.1평 서가 둘러보기</a>
+    </div>
+    <dl class="foot" id="foot"></dl>
+    <p class="copy">© 2026 b.books 비북스 · 부천 원미동 동네책방 · 학교·기관·기업 워크숍 대관도 같은 양식으로 문의해 주세요.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn btn-lime" href="#ask">독서모임 연간 대관 문의하기</a></div>
+
+<script>
+(function(){
+  const won = n => Math.round(n).toLocaleString("ko-KR");
+  const $ = id => document.getElementById(id);
+
+  // ── 요금 ─────────────────────────────────────
+  const regular = PRICE.hourly * PRICE.hours;
+  const pct = Math.round((1 - PRICE.perVisit / regular) * 100);
+  $("offPct").textContent = pct + "%";
+  $("hourlyTxt").textContent = "시간당 " + won(PRICE.hourly) + "원";
+  $("wasTxt").textContent = won(regular) + "원";
+  $("nowTxt").textContent = won(PRICE.perVisit);
+  $("bookPct").textContent = BOOK.discount + "%";
+  $("bookPay").innerHTML = BOOK.pay.map(x => `<span>${x}</span>`).join("");
+
+  $("plans").innerHTML = PLANS.map(p => {
+    const month = p.monthly, year = month * 12;
+    const yearReg = regular * p.perMonth * 12;
+    return `<div class="plan">
+      <h3>${p.name} <small>${p.desc}</small></h3>
+      <div class="row"><span>한 달</span><b>${won(month)}원</b></div>
+      <div class="row"><span>1년 (${p.perMonth * 12}회)</span><span><s>${won(yearReg)}</s><b>${won(year)}원</b></span></div>
+      <span class="save">정가보다 1년에 ${won(yearReg - year)}원 아껴요</span>
+    </div>`;
+  }).join("");
+
+  // ── 1인당 계산 ───────────────────────────────
+  let planId = DEFAULT_PLAN;
+  $("seg").innerHTML = PLANS.map((p, i) => `<button type="button" data-id="${p.id}" aria-pressed="${p.id === DEFAULT_PLAN}">${p.name}</button>`).join("");
+  function calc(){
+    const n = +$("ppl").value, p = PLANS.find(x => x.id === planId);
+    $("pplOut").textContent = n + "명";
+    const perMonth = p.monthly / n;
+    $("perHead").textContent = won(Math.ceil(perMonth / 100) * 100);
+    $("perVisitHead").textContent = `한 달 ${won(p.monthly)}원 ÷ ${n}명 · 한 번 모일 때 1인 약 ${won(Math.ceil(p.monthly / p.perMonth / n / 100) * 100)}원` + (n < 15 ? " · 15명이 넘으면 더 가벼워져요" : "");
+  }
+  $("seg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    planId = b.dataset.id;
+    $("seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    calc();
+  });
+  $("ppl").addEventListener("input", calc);
+  calc();
+
+  // ── 시간대 ───────────────────────────────────
+  $("slotsGrid").innerHTML = SLOTS.map(s => `<div class="slot">
+    <span class="open">신청 가능</span>
+    <p class="day">${s.day}</p><p class="time">${s.time}</p><p>${s.note}</p></div>`).join("");
+  $("slotChips").innerHTML = SLOTS.map(s => `<label><input type="checkbox" name="slot" value="${s.label} ${s.time}"><span>${s.label} ${s.time.replace(/ /g, "")}</span></label>`).join("");
+  $("planChips").innerHTML = PLANS.map((p, i) => `<label><input type="radio" name="plan" value="${p.name}"${p.id === DEFAULT_PLAN ? " checked" : ""}><span>${p.name}</span></label>`).join("")
+    + `<label><input type="radio" name="plan" value="상담 후 결정"><span>상담 후 결정</span></label>`;
+
+  // 시작 시기: 다음 달부터 6개월
+  const now = new Date(), opts = ['<option value="">선택</option>'];
+  for (let i = 1; i <= 6; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const t = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월";
+    opts.push(`<option>${t}</option>`);
+  }
+  opts.push("<option>아직 미정</option>");
+  $("start").innerHTML = opts.join("");
+
+  // ── 연락처 ───────────────────────────────────
+  const telHref = "tel:" + CONTACT.tel.replace(/\D/g, "");
+  const igHref = "https://www.instagram.com/" + CONTACT.instagram + "/";
+  $("alt").innerHTML = `
+    <a href="${telHref}">전화 문의 <span>${CONTACT.tel}</span></a>
+    <a href="${igHref}" target="_blank" rel="noopener">인스타그램 메시지 <span>@${CONTACT.instagram}</span></a>
+    <a href="${CONTACT.map}" target="_blank" rel="noopener">오시는 길 <span>${CONTACT.near}</span></a>`;
+  $("foot").innerHTML = `
+    <div><dt>ADDRESS</dt><dd>${CONTACT.address}<br>${CONTACT.near} · <a href="${CONTACT.map}" target="_blank" rel="noopener">네이버 지도</a></dd></div>
+    <div><dt>CONTACT</dt><dd><a href="${telHref}">${CONTACT.tel}</a><br>독서모임 · 대관 · 협업</dd></div>
+    <div><dt>INSTAGRAM</dt><dd><a href="${igHref}" target="_blank" rel="noopener">@${CONTACT.instagram}</a></dd></div>`;
+
+  // ── 폼 ──────────────────────────────────────
+  const test = !BMOIM_API_URL || /[?&]test\b/.test(location.search);
+  if (test) $("testbar").hidden = false;
+  const digits = s => (s || "").replace(/\D/g, "");
+  $("phone").addEventListener("input", e => {
+    const d = digits(e.target.value).slice(0, 11);
+    e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + "-" + d.slice(3) : d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+  });
+
+  function collect(){
+    const f = $("form");
+    return {
+      club: f.club.value.trim(),
+      kind: (f.querySelector("input[name=kind]:checked") || {}).value || "",
+      name: f.name.value.trim(),
+      phone: f.phone.value.trim(),
+      email: f.email.value.trim(),
+      people: f.people.value,
+      start: f.start.value,
+      plan: (f.querySelector("input[name=plan]:checked") || {}).value || "",
+      slots: [...f.querySelectorAll("input[name=slot]:checked")].map(x => x.value).join(", "),
+      when: f.when.value.trim(),
+      memo: f.memo.value.trim(),
+      agree: $("agree").checked,
+      page: location.href.split("?")[0],
+    };
+  }
+  function check(d){
+    if (!d.club) return ["club", "모임 이름을 적어 주세요."];
+    if (!d.name) return ["name", "담당자 이름을 적어 주세요."];
+    if (!/^01\d{8,9}$/.test(digits(d.phone))) return ["phone", "연락처를 010-0000-0000 형식으로 적어 주세요."];
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "이메일 주소를 확인해 주세요."];
+    if (!d.people) return ["people", "모임 인원을 골라 주세요."];
+    if (!d.plan) return ["planChips", "모임 횟수를 골라 주세요."];
+    if (!d.slots) return ["slotChips", "원하는 시간대를 하나 이상 골라 주세요."];
+    if (!d.agree) return ["agree", "개인정보 수집에 동의해 주세요."];
+    return null;
+  }
+
+  // 비모임 대관신청 탭(rentV2) 형식으로 바꾸기 — 금액 0 → 상태 '접수', 담당자가 확인 후 안내
+  //  날짜 칸에는 '2027-01-11'·'1/11' 같은 날짜 모양을 넣지 않는다(대관 캘린더에 막힌 시간으로 잡히지 않게)
+  function toRent(d){
+    const pad = n => String(n).padStart(2, "0"), t = new Date();
+    const reqDate = `${t.getFullYear()}. ${t.getMonth()+1}. ${t.getDate()}. ${t.getHours() < 12 ? "오전" : "오후"} ${t.getHours() % 12 || 12}:${pad(t.getMinutes())}:${pad(t.getSeconds())}`;
+    const ph = digits(d.phone);
+    return {
+      action: "rentV2",
+      month: "연간",
+      space: "전체 대관(독서모임 연간)",
+      date: d.start && d.start !== "아직 미정" ? d.start.replace(/\s/g, "") + " 시작 희망" : "시작 시기 상담",
+      time: d.slots,
+      name: d.name,
+      phone: ph.length === 11 ? `${ph.slice(0,3)}-${ph.slice(3,7)}-${ph.slice(7)}` : d.phone,
+      count: { "15명 미만": "~14", "15–20명": "15-20", "21–30명": "21-30", "30명 이상": "30+" }[d.people] || d.people,
+      purpose: ("[독서모임 연간 대관 문의] " + [d.club, d.kind, d.plan, d.when && "희망 " + d.when, d.memo].filter(Boolean).join(" · ")).slice(0, 300),
+      email: d.email,
+      consent: { privacy: true, marketing: false },
+      ref: "bookclub-space",
+      amount: 0,
+      reqDate,
+    };
+  }
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = collect(), bad = check(d), err = $("err"), btn = $("submit");
+    if (bad) { err.textContent = bad[1]; const el = $(bad[0]); el.scrollIntoView({block:"center", behavior:"smooth"}); if (el.focus) el.focus({preventScroll:true}); return; }
+    err.textContent = ""; btn.disabled = true; btn.textContent = "보내는 중…";
+    try {
+      const body = toRent(d);
+      if (!test) {
+        const res = await fetch(BMOIM_API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+        const j = JSON.parse(await res.text());
+        if (j.error || !j.ok) throw new Error(j.error || "접수 실패");
+      } else {
+        console.info("[테스트 모드] 비모임 대관신청으로 보낼 값:", body);
+        console.info("[테스트 모드] 저장하지 않은 문의:", d);
+        await new Promise(r => setTimeout(r, 500));
+      }
+      $("form").style.display = "none";
+      $("done").style.display = "block";
+      $("done").scrollIntoView({block:"center", behavior:"smooth"});
+    } catch (ex) {
+      err.textContent = "보내지 못했어요. 잠시 뒤 다시 시도하시거나 " + CONTACT.tel + " 로 연락 주세요.";
+      btn.disabled = false; btn.textContent = "문의 보내기";
+    }
+  });
+
+  // ── 모바일 하단 버튼: 문의 영역에서는 숨김 ──────────
+  const sticky = $("sticky");
+  if ("IntersectionObserver" in window) {
+    const hide = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(x => x.isIntersecting ? hide.add(x.target) : hide.delete(x.target));
+      sticky.classList.toggle("hide", hide.size > 0);
+    }, { threshold: 0.05 });
+    [document.querySelector(".hero"), $("ask")].forEach(el => io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
