@@ -31,7 +31,7 @@
   .eyebrow{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.02em}
   h1{font-size:26px;line-height:1.3;margin:6px 0 4px;letter-spacing:-.02em}
   .lead{color:var(--sub);margin:0 0 18px;font-size:15px}
-  .perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;list-style:none}
   .perks li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
   .perks b{display:block;font-size:15px;color:var(--green-d)}
   .perks span{font-size:13px;color:var(--sub)}
@@ -66,6 +66,7 @@
   .qty button{width:30px;height:30px;border:0;background:none;font-size:17px;cursor:pointer;color:var(--green-d)}
   .qty span{min-width:22px;text-align:center;font-size:14px;font-weight:600}
   .more{display:block;width:100%;margin-top:10px}
+  .more[hidden]{display:none}
 
   .search{display:flex;gap:8px}
   .search input{flex:1;min-width:0}
@@ -176,7 +177,6 @@
     <h1>읽고 싶은 책,<br>비북스에서 주문하세요</h1>
     <p class="lead">비북스가 고른 책도, 찾으시는 책도 주문해 두시면 준비해 둘게요.<br>접수되면 주문 코드를 드리고, 책이 도착하면 메일로 알려 드려요.</p>
     <ul class="perks">
-      <li><b>정가 그대로</b><span>매장에서 받으시면서 결제하시면 돼요</span></li>
       <li><b>부천페이 사용 가능</b><span>부천페이로 결제하시면 10% 추가 할인 효과</span></li>
       <li><b>경기 독서포인트 사용 가능</b><span>적립된 금액으로 연 6만원까지 책 구입</span></li>
       <li><b>5만원 이상 무료배송</b><span>택배는 5만원 미만이면 배송비 2,500원</span></li>
@@ -426,7 +426,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxKk68sk_4d2TlYZJ6vcuKe
       el('h3', null, b.title),
       el('div', { class: 'by', style: 'white-space:normal' }, [b.author, b.publisher, (b.pubdate || '').slice(0, 4)].filter(Boolean).join(' · ')),
       el('div', { class: 'price', style: 'margin-top:6px' }, won(b.price))));
-    $('dDesc').textContent = b.desc ? b.desc.replace(/\s*$/, '') + '…' : '';
+    $('dDesc').textContent = (b.desc || '').trim();
     $('dAdd').textContent = find(b) ? '담았어요' : '담기';
     $('dAdd').disabled = !!find(b);
     $('detail').hidden = false;
