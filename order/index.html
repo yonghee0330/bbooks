@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비북스 책 주문</title>
+<meta name="description" content="비북스 독자들이 올해 데려간 책 177권과 카카오책 검색으로 원하는 책을 정가로 주문하세요. 매장 수령 또는 택배(5만원 이상 무료), 부천페이·경기 독서포인트 사용 가능.">
+<meta property="og:title" content="비북스 책 주문 — 동네책방에서 책 받아 가세요">
+<meta property="og:description" content="독자 관심 도서와 원하는 책을 정가로 주문 · 매장 수령 또는 택배(5만원 이상 무료) · 부천페이·경기 독서포인트">
+<meta property="og:image" content="https://bbooks.co.kr/images/shelves.jpg">
+<meta property="og:url" content="https://bbooks.co.kr/order/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --green:#4E6813; --green-d:#3B4F0D; --soft:#EEF3E2; --soft2:#F6F8F0;
+    --bg:#FAFBF7; --card:#fff; --ink:#1F2418; --sub:#5F6656; --mute:#9AA090; --line:#E3E7DA;
+    --red:#B4462F; --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 140px}
+  button,input,textarea{font:inherit;color:inherit}
+  .test{background:#FFF4D6;color:#7A5A00;text-align:center;font-size:13px;padding:6px 12px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
+  .brand{font-weight:800;color:var(--green-d);letter-spacing:.02em}
+  header{padding:22px 0 8px}
+  .eyebrow{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.02em}
+  h1{font-size:26px;line-height:1.3;margin:6px 0 4px;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:0 0 18px;font-size:15px}
+  .perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+  .perks li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+  .perks b{display:block;font-size:15px;color:var(--green-d)}
+  .perks span{font-size:13px;color:var(--sub)}
+
+  section{margin-top:30px}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  h2{font-size:18px;margin:0;letter-spacing:-.01em}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+    background:var(--green);color:#fff;font-size:12px;margin-right:6px;vertical-align:2px}
+  .hint{font-size:13px;color:var(--sub)}
+  .sd{font-size:13.5px;color:var(--sub);margin:0 0 12px}
+
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;position:sticky;top:0;z-index:3;background:var(--bg)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;white-space:nowrap}
+  .tab.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  .tab small{opacity:.6;margin-left:3px;font-size:12px}
+  .catdesc{font-size:13px;color:var(--sub);margin:2px 0 10px}
+
+  .books{display:flex;flex-direction:column;gap:8px}
+  .book{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r)}
+  .book.on{border-color:var(--green);background:var(--soft2)}
+  .cover{width:48px;height:70px;flex:none;border-radius:4px;background:var(--soft) center/cover no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.12);
+    display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;line-height:1.2;color:var(--green-d);font-weight:700;padding:3px;overflow:hidden;cursor:pointer}
+  .meta{flex:1;min-width:0;cursor:pointer}
+  .tag{font-size:12px;color:var(--green);font-weight:600}
+  .title{font-weight:700;font-size:15px;line-height:1.35}
+  .by{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .price{font-size:13.5px;margin-top:2px;font-weight:600}
+  .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+  .qty button{width:30px;height:30px;border:0;background:none;font-size:17px;cursor:pointer;color:var(--green-d)}
+  .qty span{min-width:22px;text-align:center;font-size:14px;font-weight:600}
+  .more{display:block;width:100%;margin-top:10px}
+
+  .search{display:flex;gap:8px}
+  .search input{flex:1;min-width:0}
+  input[type=text],input[type=tel],input[type=email],textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:12px;background:#fff;outline:none;transition:border-color .15s}
+  input:focus,textarea:focus{border-color:var(--green)}
+  textarea{min-height:76px;resize:vertical}
+  .btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;white-space:nowrap}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.ghost{background:var(--soft);color:var(--green-d)}
+  .btn.line{background:#fff;color:var(--green-d);border:1.5px solid var(--line)}
+  .btn.sm{padding:7px 12px;font-size:13px;border-radius:999px}
+  .results{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .res{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .res .cover{width:38px;height:56px;cursor:default}
+  .res .title{font-size:14px;font-weight:600}
+  .res .meta{cursor:default}
+  .na{font-size:12px;color:var(--mute)}
+  .msg{font-size:13px;color:var(--sub);padding:8px 2px}
+  .x{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:2px 0}
+  .empty{padding:16px;text-align:center;color:var(--sub);font-size:14px;border:1.5px dashed var(--line);border-radius:var(--r)}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opt{display:block;padding:14px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer}
+  .opt input{accent-color:var(--green);margin:0 6px 0 0}
+  .opt b{font-size:15px}
+  .opt small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px;padding-left:22px}
+  .opt:has(input:checked){border-color:var(--green);background:var(--soft2)}
+  .sub-box{margin-top:10px;padding:14px;border-radius:var(--r);background:var(--soft2);border:1px solid var(--line)}
+  .sub-box[hidden]{display:none}
+  .shipbar{font-size:13px;color:var(--sub);margin-bottom:10px}
+  .shipbar b{color:var(--green-d)}
+  .meter{height:6px;border-radius:9px;background:#fff;border:1px solid var(--line);overflow:hidden;margin-top:6px}
+  .meter i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+  .grid2{display:grid;grid-template-columns:120px 1fr;gap:8px}
+  .stack{display:flex;flex-direction:column;gap:8px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:14.5px}
+  .chip input{display:none}
+  .chip:has(input:checked){border-color:var(--green);background:var(--soft);color:var(--green-d);font-weight:600}
+  .notes{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--sub)}
+
+  label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+  label.f em{font-style:normal;color:var(--red)}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}
+  .agree input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex:none}
+  details{font-size:12.5px;color:var(--sub);margin:6px 0 0 28px}
+  details p{margin:6px 0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+  .sum{padding:16px 18px}
+  .sum .row{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0}
+  .sum .total{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:17px;font-weight:800}
+  .sum .total span:last-child{color:var(--green-d)}
+  .sum .small{font-size:12.5px;color:var(--sub);margin-top:6px}
+  .err{color:var(--red);font-size:14px;margin:10px 2px 0;min-height:1em}
+  .submit{width:100%;margin-top:12px;padding:16px;font-size:16px}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5}
+  .bar .in{max-width:760px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+  .bar .t{flex:1;min-width:0;font-size:13px;color:var(--sub);line-height:1.35}
+  .bar .t b{display:block;font-size:18px;color:var(--ink)}
+  .bar[hidden]{display:none}
+
+  .modal{position:fixed;inset:0;background:rgba(20,24,14,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+  .modal[hidden]{display:none}
+  .sheet{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+  @media (min-width:600px){.modal{align-items:center}.sheet{border-radius:18px}}
+  .sheet h3{margin:0 0 4px;font-size:19px;line-height:1.35}
+  .detail{display:flex;gap:14px}
+  .detail .cover{width:96px;height:140px;font-size:12px;cursor:default}
+  .desc{font-size:14px;color:#3d4236;margin:14px 0 0}
+  .ol{list-style:none;margin:12px 0;padding:0;font-size:14px}
+  .ol li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .ol li span:first-child{min-width:0}
+  .ol small{color:var(--mute)}
+  .st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--green-d);white-space:nowrap;align-self:center}
+  .st.wait{background:#F1F1EC;color:var(--sub)}
+  .st.no{background:#FBE9E5;color:var(--red)}
+  .two{display:flex;gap:8px;margin-top:14px}
+  .two .btn{flex:1;padding:14px}
+
+  .done{text-align:center;padding:48px 8px 20px}
+  .done .ok{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:28px;line-height:56px;margin:0 auto 14px}
+  .done h2{font-size:22px}
+  .codebox{margin:16px auto 6px;padding:14px 18px;background:var(--soft);border-radius:var(--r);max-width:340px}
+  .codebox small{display:block;font-size:12px;color:var(--green);font-weight:700}
+  .codebox b{font-size:26px;letter-spacing:.08em;color:var(--green-d)}
+  .done .card{text-align:left;margin-top:20px}
+  footer{margin-top:40px;font-size:12.5px;color:var(--mute);text-align:center}
+
+  @media (max-width:420px){
+    h1{font-size:23px}
+    .perks{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .book{padding:10px}
+  }
+</style>
+</head>
+<body>
+<div id="testBanner" class="test" hidden>테스트 모드 — 주문을 눌러도 시트에 저장되지 않고 메일도 가지 않아요</div>
+<div class="wrap" id="app">
+  <div class="top"><span class="brand">B.BOOKS</span><button class="btn sm line" id="lookBtn" type="button">주문 조회</button></div>
+  <header>
+    <div class="eyebrow">비북스 · 부천 원미동 동네책방</div>
+    <h1>읽고 싶은 책,<br>비북스에서 주문하세요</h1>
+    <p class="lead">비북스가 고른 책도, 찾으시는 책도 주문해 두시면 준비해 둘게요.<br>접수되면 주문 코드를 드리고, 책이 도착하면 메일로 알려 드려요.</p>
+    <ul class="perks">
+      <li><b>정가 그대로</b><span>매장에서 받으시면서 결제하시면 돼요</span></li>
+      <li><b>부천페이 사용 가능</b><span>부천페이로 결제하시면 10% 추가 할인 효과</span></li>
+      <li><b>경기 독서포인트 사용 가능</b><span>적립된 금액으로 연 6만원까지 책 구입</span></li>
+      <li><b>5만원 이상 무료배송</b><span>택배는 5만원 미만이면 배송비 2,500원</span></li>
+    </ul>
+  </header>
+
+  <section id="sCur" hidden>
+    <div class="sh"><h2>이달의 비북스 큐레이션</h2></div>
+    <div id="curList"></div>
+  </section>
+
+  <section id="sInt">
+    <div class="sh"><h2>비북스 독자 관심 도서</h2><span class="hint" id="intCount"></span></div>
+    <p class="sd">올해 비북스 서가에서 독자들이 데려간 책 가운데 골랐어요. 표지를 누르면 책 소개를 볼 수 있어요.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="catdesc" id="catDesc"></div>
+    <div class="books" id="intList"></div>
+    <button class="btn ghost more" id="moreBtn" type="button" hidden>더 보기</button>
+  </section>
+
+  <section id="sSearch">
+    <div class="sh"><h2>찾는 책이 따로 있다면</h2></div>
+    <p class="sd">제목·저자·ISBN으로 찾아서 담아 주세요. 새 책은 대부분 며칠 안에 들어와요.</p>
+    <form class="search" id="searchForm" autocomplete="off">
+      <input type="text" id="q" placeholder="책 제목, 저자, ISBN" enterkeyhint="search">
+      <button class="btn" type="submit">찾기</button>
+    </form>
+    <div class="results" id="results"></div>
+  </section>
+
+  <section id="sCart">
+    <div class="sh"><h2><span class="n">1</span>담은 책</h2><span class="hint" id="cartCount"></span></div>
+    <div class="books" id="cartList"></div>
+  </section>
+
+  <section id="sRecv">
+    <div class="sh"><h2><span class="n">2</span>받는 방법</h2></div>
+    <div class="seg">
+      <label class="opt"><input type="radio" name="receive" value="매장 수령" checked><b>매장 수령</b><small>비북스(부천 원미동)에서 받고 결제</small></label>
+      <label class="opt"><input type="radio" name="receive" value="택배"><b>택배</b><small>5만원 이상 무료 · 미만 2,500원</small></label>
+    </div>
+    <div class="sub-box" id="shipBox" hidden>
+      <div class="shipbar" id="shipBar"></div>
+      <div class="stack">
+        <div class="grid2">
+          <input type="text" id="zip" placeholder="우편번호" inputmode="numeric" maxlength="10">
+          <input type="text" id="addr" placeholder="주소 (도로명)">
+        </div>
+        <input type="text" id="addr2" placeholder="상세 주소 (동·호수)">
+      </div>
+      <p class="notes" style="padding:0">주문하신 책이 모두 모이면 한 번에 보내 드려요. 결제 방법은 발송 전에 메일로 안내드려요.</p>
+    </div>
+  </section>
+
+  <section id="sPay">
+    <div class="sh"><h2><span class="n">3</span>결제 예정 수단</h2><span class="hint">여러 개 선택 가능</span></div>
+    <div class="chips" id="payChips"></div>
+    <ul class="notes">
+      <li>결제는 책을 받으실 때 매장에서 하시면 돼요.</li>
+      <li>부천페이로 결제하시면 10% 추가 할인 효과가 있어요.</li>
+      <li>경기 독서포인트는 적립된 금액으로 연 6만원까지 쓰실 수 있어요.</li>
+    </ul>
+  </section>
+
+  <section id="sWho">
+    <div class="sh"><h2><span class="n">4</span>주문하시는 분</h2></div>
+    <label class="f" for="name">이름 <em>*</em></label>
+    <input type="text" id="name" autocomplete="name" maxlength="30">
+    <label class="f" for="phone">연락처 <em>*</em></label>
+    <input type="tel" id="phone" autocomplete="tel" placeholder="010-0000-0000" maxlength="20">
+    <label class="f" for="email">이메일 <em>*</em></label>
+    <input type="email" id="email" autocomplete="email" placeholder="접수 확인과 도착 알림을 이 주소로 보내 드려요" maxlength="100">
+    <div id="fromWrap">
+      <label class="f">어디서 보고 오셨어요?</label>
+      <div class="chips" id="fromChips"></div>
+    </div>
+    <label class="f" for="note">요청사항</label>
+    <textarea id="note" maxlength="500" placeholder="받으실 날짜, 선물 포장 등"></textarea>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <label class="agree"><input type="checkbox" id="agree"><span>주문 처리와 도착 안내를 위한 개인정보 수집·이용에 동의합니다. <em style="color:var(--red);font-style:normal">*</em></span></label>
+    <details><summary>자세히 보기</summary>
+      <p>수집 항목: 이름, 연락처, 이메일, (택배 선택 시) 주소<br>이용 목적: 도서 주문 접수, 입고·도착 안내, 수령·배송, 주문 조회<br>보관 기간: 주문하신 책을 모두 받으신 뒤 6개월까지 보관하고 삭제합니다.<br>동의하지 않으시면 이 페이지로 주문하실 수 없어요. 매장에서 직접 주문하실 수 있습니다.</p>
+    </details>
+  </section>
+
+  <section id="sSum">
+    <div class="sh"><h2>주문 금액</h2></div>
+    <div class="card sum" id="sumBox"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn submit" id="submitBtn" type="button">주문 확인하기</button>
+  </section>
+
+  <footer>비북스 · 부천 원미동 · 주문 변경·취소는 접수 메일에 답장해 주세요</footer>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <div class="t" id="barText"></div>
+    <button class="btn" id="barBtn" type="button">주문서로</button>
+  </div>
+</div>
+
+<div class="modal" id="detail" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="detail" id="dTop"></div>
+    <p class="desc" id="dDesc"></p>
+    <div class="two">
+      <button class="btn ghost" type="button" data-close>닫기</button>
+      <button class="btn" id="dAdd" type="button">담기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="confirm" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+    <h3 id="cfTitle">이대로 주문할까요?</h3>
+    <div class="hint" id="cfWho"></div>
+    <ul class="ol" id="cfList"></ul>
+    <div class="sum" style="padding:0" id="cfSum"></div>
+    <div class="err" id="cfErr" role="alert"></div>
+    <div class="two">
+      <button class="btn ghost" type="button" data-close>고칠게요</button>
+      <button class="btn" id="cfGo" type="button">주문하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="lookup" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
+    <h3 id="lkTitle">주문 조회</h3>
+    <div class="hint">접수 메일에 있는 주문 코드와 연락처 뒤 4자리를 넣어 주세요.</div>
+    <div class="grid2" style="margin-top:12px;grid-template-columns:1fr 110px">
+      <input type="text" id="lkCode" placeholder="BB-XXXXXX" maxlength="12" autocapitalize="characters" autocomplete="off">
+      <input type="tel" id="lkLast4" placeholder="뒤 4자리" inputmode="numeric" maxlength="4">
+    </div>
+    <div class="err" id="lkErr" role="alert"></div>
+    <div id="lkOut"></div>
+    <div class="two">
+      <button class="btn ghost" type="button" data-close>닫기</button>
+      <button class="btn" id="lkGo" type="button">조회하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/books.js"></script>
+<script>
+// 주문 API: Apps Script 웹앱 주소 (apps-script/deploy.sh 로 배포한 /exec 주소)
+const API_URL = "https://script.google.com/macros/s/AKfycbxKk68sk_4d2TlYZJ6vcuKeQdkztgvQy51IbWkXs8MDJu-Ek5688yoxW4Co8daJNtsvXA/exec";
+(function () {
+  const url = new URLSearchParams(location.search);
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const ONLINE = !!API_URL && !(LOCAL && !url.has('live'));   // 로컬 미리보기는 ?live 일 때만 실제 API
+  const TEST = !ONLINE || url.has('test');                    // 테스트: 서버가 계산·검증만 하고 저장·메일 없음
+  const boot = {
+    shop: { codePrefix: 'BB', freeShipOver: 50000, shipFee: 2500, maxQty: 10, maxLines: 30 },
+    pay: ['부천페이', '경기 독서포인트', '카드', '현금·계좌이체'],
+    from: { instagram: '인스타그램', threads: '스레드', friend: '지인 소개', etc: '기타' },
+    src: (url.get('from') || '').toLowerCase(), code: (url.get('code') || '').toUpperCase().slice(0, 12),
+  };
+  const S = boot.shop, I = window.BOOKS.interest, CUR = window.BOOKS.curation || [];
+  if (!boot.from[boot.src]) boot.src = '';
+  if (TEST) document.getElementById('testBanner').hidden = false;
+
+  const $ = id => document.getElementById(id);
+  const won = n => Number(n || 0).toLocaleString('ko-KR') + '원';
+  const el = (tag, attrs, ...kids) => {
+    const n = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (k === 'class') n.className = v; else if (k === 'style') n.style.cssText = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v);
+    });
+    kids.flat().forEach(k => k != null && n.append(k.nodeType ? k : document.createTextNode(k)));
+    return n;
+  };
+  async function api(action, data) {
+    let res;
+    try {
+      res = await fetch(API_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action }, data)) });
+    } catch (e) { throw new Error('인터넷 연결을 확인하고 다시 해 주세요.'); }
+    let j;
+    try { j = await res.json(); } catch (e) { throw new Error('잠시 문제가 생겼어요. 조금 뒤 다시 해 주세요.'); }
+    if (!j.ok) throw new Error(j.error || '잠시 문제가 생겼어요.');
+    return j.data;
+  }
+  const coverEl = (b, extra) => el('div', Object.assign({ class: 'cover', style: b.cover ? 'background-image:url("' + b.cover + '")' : '' }, extra || {}), b.cover ? null : b.title);
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { b.closest('.modal').hidden = true; });
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.hidden = true; }));
+
+  // ── 장바구니 ── key: src:id (관심·큐레이션) 또는 isbn:… (검색)
+  const cart = [];
+  const keyOf = b => b.src === 'search' ? 'isbn:' + b.isbn : b.src + ':' + b.id;
+  const find = b => cart.find(c => c.key === keyOf(b) || (b.isbn && c.isbn === b.isbn));
+  function add(b) { if (!find(b)) cart.push(Object.assign({ key: keyOf(b), qty: 1 }, b)); refresh(); }
+  function remove(c) { cart.splice(cart.indexOf(c), 1); refresh(); }
+
+  function qtyCtl(c) {
+    const span = el('span', null, String(c.qty));
+    return el('div', { class: 'qty' },
+      el('button', { type: 'button', 'aria-label': '한 권 빼기', onclick: () => { if (c.qty <= 1) remove(c); else { c.qty--; refresh(); } } }, '−'),
+      span,
+      el('button', { type: 'button', 'aria-label': '한 권 더', onclick: () => { c.qty = Math.min(S.maxQty, c.qty + 1); refresh(); } }, '+'));
+  }
+  function bookRow(b, tag) {
+    const c = find(b);
+    return el('div', { class: 'book' + (c ? ' on' : '') },
+      coverEl(b, { onclick: () => openDetail(b) }),
+      el('div', { class: 'meta', onclick: () => openDetail(b) },
+        tag ? el('div', { class: 'tag' }, tag) : null,
+        el('div', { class: 'title' }, b.title),
+        el('div', { class: 'by' }, [b.author, b.publisher].filter(Boolean).join(' · ')),
+        el('div', { class: 'price' }, won(b.price))),
+      el('div', { class: 'right' }, c ? qtyCtl(c) : el('button', { class: 'btn sm', type: 'button', onclick: () => add(b) }, '담기')));
+  }
+
+  // ── 큐레이션 (데이터가 생기면 보임) ──
+  function drawCur() {
+    $('sCur').hidden = !CUR.length;
+    $('curList').replaceChildren(...CUR.map(s => el('div', { style: 'margin-bottom:18px' },
+      el('div', { class: 'title', style: 'font-size:16px' }, s.name), s.desc ? el('p', { class: 'sd', style: 'margin:2px 0 8px' }, s.desc) : null,
+      el('div', { class: 'books' }, s.books.map(b => bookRow(Object.assign({ src: 'curation', set: s.name }, b)))))));
+  }
+
+  // ── 관심 도서 ──
+  const PAGE = 12;
+  let cat = I.cats[0].id, shown = PAGE;
+  $('intCount').textContent = I.books.length + '권';
+  function drawTabs() {
+    $('tabs').replaceChildren(...I.cats.map(c => el('button', { type: 'button', class: 'tab' + (c.id === cat ? ' on' : ''),
+      onclick: () => { cat = c.id; shown = PAGE; drawTabs(); drawInt(); } }, c.name, el('small', null, String(I.books.filter(b => b.cat === c.id).length)))));
+  }
+  function drawInt() {
+    const c = I.cats.find(x => x.id === cat), list = I.books.filter(b => b.cat === cat);
+    $('catDesc').textContent = c.desc;
+    $('intList').replaceChildren(...list.slice(0, shown).map(b => bookRow(Object.assign({ src: 'interest' }, b), b.shelf ? '동네 작가 · ' + b.shelf + ' ' + b.shelfName : null)));
+    $('moreBtn').hidden = list.length <= shown;
+    $('moreBtn').textContent = '더 보기 (' + (list.length - shown) + '권)';
+  }
+  $('moreBtn').onclick = () => { shown += PAGE * 2; drawInt(); };
+
+  // ── 책 소개 ──
+  let detailBook = null;
+  function openDetail(b) {
+    detailBook = b;
+    $('dTop').replaceChildren(coverEl(b), el('div', null,
+      el('div', { class: 'tag' }, b.src === 'interest' ? (I.cats.find(c => c.id === b.cat) || {}).name : b.set || ''),
+      el('h3', null, b.title),
+      el('div', { class: 'by', style: 'white-space:normal' }, [b.author, b.publisher, (b.pubdate || '').slice(0, 4)].filter(Boolean).join(' · ')),
+      el('div', { class: 'price', style: 'margin-top:6px' }, won(b.price))));
+    $('dDesc').textContent = b.desc ? b.desc.replace(/\s*$/, '') + '…' : '';
+    $('dAdd').textContent = find(b) ? '담았어요' : '담기';
+    $('dAdd').disabled = !!find(b);
+    $('detail').hidden = false;
+  }
+  $('dAdd').onclick = () => { add(detailBook); $('detail').hidden = true; };
+
+  // ── 검색 ──
+  const DEMO = [{ isbn: '9788936434120', title: '소년이 온다', author: '한강', publisher: '창비', price: 15000, cover: '', year: '2014', orderable: true },
+                { isbn: '9788900000000', title: '품절된 책 (예시)', author: '예시', publisher: '예시', price: 12000, cover: '', year: '1999', orderable: false }];
+  let lastResults = [];
+  function drawResults() {
+    if (!lastResults.length) return;
+    $('results').replaceChildren(...lastResults.map(r => {
+      const b = Object.assign({ src: 'search' }, r), c = find(b);
+      return el('div', { class: 'res' }, coverEl(b, { onclick: null }),
+        el('div', { class: 'meta' },
+          el('div', { class: 'title' }, b.title),
+          el('div', { class: 'by' }, [b.author, b.publisher, b.year].filter(Boolean).join(' · ')),
+          b.orderable ? el('div', { class: 'price' }, won(b.price)) : el('div', { class: 'na' }, '지금은 주문할 수 없는 책 (품절·절판)')),
+        el('button', { class: 'btn sm', type: 'button', disabled: !b.orderable || !!c, onclick: () => add(b) }, c ? '담음' : '담기'));
+    }));
+  }
+  $('searchForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = $('q').value.trim(), box = $('results');
+    if (q.length < 2) { box.replaceChildren(el('div', { class: 'msg' }, '두 글자 이상 적어 주세요.')); return; }
+    box.replaceChildren(el('div', { class: 'msg' }, '찾는 중…'));
+    try {
+      if (ONLINE) lastResults = await api('search', { q });
+      else { try { lastResults = await (await fetch('search?q=' + encodeURIComponent(q))).json(); } catch (_) { lastResults = DEMO; } }   // 로컬 미리보기
+    } catch (err) { box.replaceChildren(el('div', { class: 'msg' }, err.message)); lastResults = []; return; }
+    if (!lastResults.length) { box.replaceChildren(el('div', { class: 'msg' }, '찾는 책이 없어요. 제목을 조금 다르게 적어 보세요.')); return; }
+    drawResults();
+  });
+
+  // ── 받는 방법 · 결제 · 유입 ──
+  document.querySelectorAll('input[name=receive]').forEach(r => r.addEventListener('change', refresh));
+  boot.pay.forEach(p => $('payChips').append(el('label', { class: 'chip' }, el('input', { type: 'checkbox', value: p }), p)));
+  Object.entries(boot.from).forEach(([k, v]) => $('fromChips').append(el('label', { class: 'chip' }, el('input', { type: 'radio', name: 'from', value: k, checked: k === boot.src }), v)));
+  if (boot.src) $('fromWrap').hidden = true;
+  const receive = () => document.querySelector('input[name=receive]:checked').value;
+
+  function totals() {
+    const t = { qty: 0, list: 0 };
+    cart.forEach(c => { t.qty += c.qty; t.list += c.price * c.qty; });
+    t.ship = receive() === '택배' && t.list < S.freeShipOver ? S.shipFee : 0;
+    t.pay = t.list + t.ship;
+    return t;
+  }
+  function sumRows(t) {
+    return [
+      el('div', { class: 'row' }, el('span', null, '책 ' + t.qty + '권 · 정가'), el('span', null, won(t.list))),
+      receive() === '택배' ? el('div', { class: 'row' }, el('span', null, '배송비'), el('span', null, t.ship ? won(t.ship) : '무료')) : null,
+      el('div', { class: 'row total' }, el('span', null, '결제 예정 금액'), el('span', null, won(t.pay))),
+    ].filter(Boolean);
+  }
+  function lineTag(c) { return c.src === 'interest' ? '관심 도서' : c.src === 'curation' ? c.set : '찾은 책'; }
+
+  function refresh() {
+    drawInt(); drawCur(); drawResults();
+    const t = totals(), ship = receive() === '택배';
+    $('cartCount').textContent = t.qty ? t.qty + '권' : '';
+    $('cartList').replaceChildren(...(cart.length ? cart.map(c => el('div', { class: 'book on' },
+      coverEl(c, { onclick: () => openDetail(c) }),
+      el('div', { class: 'meta' }, el('div', { class: 'tag' }, lineTag(c)), el('div', { class: 'title' }, c.title),
+        el('div', { class: 'by' }, [c.author, c.publisher].filter(Boolean).join(' · ')), el('div', { class: 'price' }, won(c.price * c.qty))),
+      el('div', { class: 'right' }, qtyCtl(c), el('button', { class: 'x', type: 'button', onclick: () => remove(c) }, '빼기'))))
+      : [el('div', { class: 'empty' }, '위에서 책을 골라 담아 주세요.')]));
+    $('shipBox').hidden = !ship;
+    const left = Math.max(0, S.freeShipOver - t.list);
+    $('shipBar').replaceChildren(
+      left ? el('span', null, el('b', null, won(left)), ' 더 담으면 무료배송이에요. 지금은 배송비 ' + won(S.shipFee) + '.') : el('span', null, el('b', null, '무료배송'), ' 조건을 채웠어요.'),
+      el('div', { class: 'meter' }, el('i', { style: 'width:' + Math.min(100, t.list / S.freeShipOver * 100) + '%' })));
+    $('sumBox').replaceChildren(...(t.qty ? sumRows(t) : [el('div', { class: 'hint' }, '아직 담은 책이 없어요.')]),
+      el('div', { class: 'small' }, ship ? '택배: 주문하신 책이 모두 모이면 한 번에 보내 드려요.' : '매장 수령: 책이 도착하면 메일로 알려 드려요. 받으실 때 결제하시면 돼요.'));
+    $('bar').hidden = !t.qty;
+    $('barText').replaceChildren(el('b', null, won(t.pay)), t.qty + '권 담음' + (ship ? (t.ship ? ' · 배송비 포함' : ' · 무료배송') : ' · 매장 수령'));
+  }
+  $('barBtn').onclick = () => $('sCart').scrollIntoView({ behavior: 'smooth' });
+
+  // ── 확인 · 제출 ──
+  function form() {
+    const fr = document.querySelector('input[name=from]:checked');
+    return {
+      items: cart.map(c => ({ src: c.src, id: c.id, isbn: c.isbn, qty: c.qty, title: c.title })),
+      receive: receive(), zip: $('zip').value, addr: $('addr').value, addr2: $('addr2').value,
+      pay: [...document.querySelectorAll('#payChips input:checked')].map(x => x.value),
+      from: boot.src || (fr ? fr.value : ''),
+      name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
+      note: $('note').value.trim(), agree: $('agree').checked, test: TEST, website: $('website').value,
+    };
+  }
+  function check(f, t) {
+    if (!t.qty) return ['주문할 책을 한 권 이상 담아 주세요.', 'sInt'];
+    if (f.receive === '택배' && !f.addr.trim()) return ['택배 받을 주소를 적어 주세요.', 'addr'];
+    if (!f.name) return ['이름을 적어 주세요.', 'name'];
+    if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(f.phone.replace(/\s/g, ''))) return ['연락처를 확인해 주세요. (예: 010-1234-5678)', 'phone'];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return ['이메일 주소를 확인해 주세요. 접수·도착 안내가 이 주소로 가요.', 'email'];
+    if (!f.agree) return ['개인정보 수집·이용에 동의해 주세요.', 'agree'];
+    return null;
+  }
+  $('submitBtn').onclick = () => {
+    const f = form(), t = totals(), bad = check(f, t);
+    $('err').textContent = bad ? bad[0] : '';
+    if (bad) { const n = $(bad[1]); n.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (n.focus) setTimeout(() => n.focus({ preventScroll: true }), 300); return; }
+    $('cfWho').textContent = f.name + ' · ' + f.receive;
+    $('cfList').replaceChildren(...cart.map(c => el('li', null,
+      el('span', null, c.title, el('small', null, ' × ' + c.qty)), el('span', null, won(c.price * c.qty)))));
+    $('cfSum').replaceChildren(...sumRows(t));
+    $('cfErr').textContent = '';
+    $('confirm').hidden = false;
+  };
+  $('cfGo').onclick = async () => {
+    const go = $('cfGo'), f = form();
+    go.disabled = true; go.textContent = '접수 중…';
+    try {
+      const res = ONLINE ? await api('submit', { form: f }) : { code: S.codePrefix + '-TEST00', test: true };
+      done(res, f);
+    } catch (err) {
+      $('cfErr').textContent = err.message || '주문을 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+      go.disabled = false; go.textContent = '주문하기';
+    }
+  };
+  function done(res, f) {
+    $('confirm').hidden = true; $('bar').hidden = true;
+    const t = totals();
+    $('app').replaceChildren(el('div', { class: 'done' },
+      el('div', { class: 'ok' }, '✓'),
+      el('h2', null, '주문이 접수됐어요'),
+      el('div', { class: 'codebox' }, el('small', null, '주문 코드'), el('b', null, res.code)),
+      el('p', { class: 'hint' }, '이 코드와 연락처 뒤 4자리로 언제든 주문 현황을 볼 수 있어요. 화면을 캡처해 두셔도 좋아요.'),
+      el('p', { class: 'hint' }, res.test || TEST ? '테스트 모드라 실제로 접수되지는 않았어요.' : f.email + ' 로 접수 확인 메일도 보냈어요. 메일이 안 보이면 스팸함도 확인해 주세요.'),
+      el('div', { class: 'card sum' },
+        el('ul', { class: 'ol', style: 'margin-top:0' }, cart.map(c => el('li', null,
+          el('span', null, c.title, el('small', null, ' × ' + c.qty)), el('span', null, won(c.price * c.qty))))),
+        sumRows(t)),
+      el('p', { class: 'hint', style: 'margin-top:18px' }, f.receive === '택배'
+        ? '주문하신 책이 모두 모이면 택배로 보내 드려요. 발송 전에 결제 안내를 드릴게요.'
+        : '책이 도착하면 메일로 알려 드려요. 비북스(부천 원미동)에서 받아 가시면서 결제하시면 돼요.'),
+      el('div', { class: 'two', style: 'max-width:420px;margin:14px auto 0' },
+        el('button', { class: 'btn ghost', type: 'button', onclick: () => openLookup(res.code) }, '주문 현황 보기'),
+        el('button', { class: 'btn line', type: 'button', onclick: () => location.reload() }, '새 주문 하기'))));
+    window.scrollTo(0, 0);
+  }
+
+  // ── 주문 조회 ──
+  function openLookup(code) {
+    if (code) $('lkCode').value = code;
+    $('lkErr').textContent = ''; $('lkOut').replaceChildren();
+    $('lookup').hidden = false;
+    setTimeout(() => ($('lkCode').value ? $('lkLast4') : $('lkCode')).focus(), 50);
+  }
+  $('lookBtn').onclick = () => openLookup('');
+  const stClass = s => s === '입고완료' ? '' : s === '반려' ? ' no' : ' wait';
+  $('lkGo').onclick = async () => {
+    const q = { code: $('lkCode').value.trim().toUpperCase(), last4: $('lkLast4').value.trim() };
+    $('lkErr').textContent = ''; $('lkGo').disabled = true; $('lkGo').textContent = '조회 중…';
+    try {
+      const r = ONLINE ? await api('lookup', q) : {
+        code: q.code || 'BB-TEST00', at: '2026-12-07 18:30', name: '김*', receive: '매장 수령', status: '일부 도착', qty: 3, list: 47800, ship: 0, pay: 47800,
+        lines: [{ title: '원미동 사람들', qty: 1, price: 13000, state: '입고완료', label: '도착했어요' },
+                { title: '작별하지 않는다', qty: 1, price: 16800, state: '승인', label: '책을 주문했어요' },
+                { title: '긴긴밤', qty: 1, price: 12500, state: '대기', label: '주문 확인 중' }] };
+      $('lkOut').replaceChildren(
+        el('div', { class: 'card sum', style: 'margin-top:12px' },
+          el('div', { class: 'row' }, el('b', null, r.code), el('span', { class: 'hint' }, r.at)),
+          el('div', { class: 'hint' }, r.name + '님 · ' + r.receive + ' · 진행: ' + r.status),
+          el('ul', { class: 'ol' }, r.lines.map(l => el('li', null, el('span', null, l.title, el('small', null, ' × ' + l.qty)), el('span', { class: 'st' + stClass(l.state) }, l.label)))),
+          el('div', { class: 'row total' }, el('span', null, '결제 예정 금액'), el('span', null, won(r.pay)))),
+        el('p', { class: 'hint' }, ONLINE ? '책이 모두 도착하면 메일로도 알려 드려요.' : '미리보기: 예시 결과예요.'));
+    } catch (err) { $('lkErr').textContent = err.message || '조회하지 못했어요. 잠시 뒤 다시 해 주세요.'; }
+    $('lkGo').disabled = false; $('lkGo').textContent = '조회하기';
+  };
+  $('lkLast4').addEventListener('keydown', e => { if (e.key === 'Enter') $('lkGo').click(); });
+
+  drawTabs(); refresh();
+  if (boot.code) openLookup(boot.code);
+})();
+</script>
+</body>
+</html>
