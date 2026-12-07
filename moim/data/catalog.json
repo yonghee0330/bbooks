@@ -2181,6 +2181,486 @@
    "start": "13:00",
    "end": "14:30",
    "tag": "나는 특별해! 크리스마스 티파티"
+  },
+  {
+   "date": "2027-01-10",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-10",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-10",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-10",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-10",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-24",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-24",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-24",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-24",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-01-24",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-14",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-14",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-14",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-14",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-14",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-28",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-28",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-28",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-28",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-02-28",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-14",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-14",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-14",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-14",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-14",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-28",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-28",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-28",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-28",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-03-28",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-11",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-11",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-11",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-11",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-11",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-25",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-25",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-25",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-25",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-04-25",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-09",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-09",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-09",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-09",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-09",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-23",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-23",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-23",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-23",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-05-23",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-13",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-13",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-13",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-13",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-13",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-27",
+   "space": "세미나실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-27",
+   "space": "매장 테이블",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-27",
+   "space": "계단 좌석",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-27",
+   "space": "1인실",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
+  },
+  {
+   "date": "2027-06-27",
+   "space": "전체 대관",
+   "slug": "hold:bucheon-reading-2027h1",
+   "start": "07:30",
+   "end": "09:30",
+   "tag": "부천독서지향"
   }
  ]
 }
