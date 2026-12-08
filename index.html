@@ -83,7 +83,8 @@
   /* ── 상단 메뉴 ── */
   .top { position: sticky; top: 0; z-index: 50; background: rgba(247,250,240,.94); backdrop-filter: saturate(1.2) blur(8px); -webkit-backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
   .top .wrap { display: flex; align-items: center; gap: 28px; height: var(--head-h); }
-  .logo { display: flex; align-items: baseline; gap: 8px; font-size: 22px; font-weight: 850; letter-spacing: -.04em; color: var(--green); flex: none; }
+  .logo { display: flex; align-items: center; gap: 10px; flex: none; }
+  .logo img { display: block; height: 24px; width: auto; }
   .logo small { font-size: 13px; font-weight: 600; color: var(--ink-2); letter-spacing: -.01em; }
   .menu { display: flex; gap: 4px; flex: 1; }
   .menu a { position: relative; padding: 8px 12px; font-size: 15px; font-weight: 600; color: var(--ink-2); border-radius: 8px; white-space: nowrap; }
@@ -358,7 +359,8 @@
     :root { --head-h: 56px; }
     .wrap { padding: 0 20px; }
     .top .wrap { flex-wrap: wrap; height: auto; gap: 0; padding-top: 10px; }
-    .logo { height: 36px; align-items: center; }
+    .logo { height: 36px; }
+    .logo img { height: 21px; }
     .top-side { margin-left: auto; }
     .top-side .vis { display: none; }
     .menu { order: 3; flex: 0 0 100%; overflow-x: auto; scrollbar-width: none; margin: 4px -20px 0; padding: 0 14px 0; gap: 0; }
@@ -410,7 +412,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#/" data-go="home">b.books<small>비북스</small></a>
+    <a class="logo" href="#/" data-go="home" aria-label="비북스 b.books 홈"><img src="images/logo.png" width="124" height="24" alt="b.books"><small>비북스</small></a>
     <nav class="menu" aria-label="메뉴">
       <a href="#/moim" data-go="moim">모임·행사</a>
       <a href="#/books" data-go="books">책</a>
