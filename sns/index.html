@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>b.books · 0.1평 점주 SNS 연결 페이지</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F1E7; --tile:#FFFFFF; --tile-off:#FAF9F3;
+    --ink:#22301F; --ink-soft:#6E7A63; --line:#DFDCCB;
+    --green:#4F7A4E; --green-dark:#3B5F3B; --green-soft:#E8EFE1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,'Apple SD Gothic Neo',sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:880px;margin:0 auto;padding:0 10px 30px}
+
+  header{padding:22px 0 10px;text-align:center}
+  .brand{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--green-dark)}
+  .brand b{color:var(--green)}
+  h1{margin-top:4px;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .guide{margin:10px auto 0;max-width:480px;background:var(--green-soft);border-radius:10px;
+    padding:10px 12px;font-size:13px;line-height:1.6;color:var(--green-dark);font-weight:600}
+
+  .bar{display:flex;gap:6px;align-items:center;margin:12px 0 8px}
+  .bar input{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:8px 11px;
+    border:1px solid var(--line);border-radius:9px;background:#fff;outline:none;color:var(--ink)}
+  .bar input:focus{border-color:var(--green)}
+  .toggle{font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+    padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink-soft)}
+  .toggle.on{background:var(--green);border-color:var(--green);color:#fff}
+  .count{font-size:12px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* 5열 촘촘 그리드 */
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--tile);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tile{aspect-ratio:1/1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:9px;display:flex;flex-direction:column;background:var(--tile);transition:background .12s}
+  .tile:hover{background:var(--green-soft)}
+  .tile.off{background:var(--tile-off)}
+  .tile.off:hover{background:var(--tile-off)}
+  .slot{align-self:flex-start;font-size:10px;font-weight:800;color:var(--green);
+    background:var(--green-soft);padding:2px 5px;border-radius:4px;margin-bottom:5px}
+  .tile.off .slot{color:#9AA394;background:#EFEEE4}
+  .name{font-size:12.8px;font-weight:800;line-height:1.3;letter-spacing:-.03em;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tile.off .name{color:#8A9384}
+  .sp{flex:1;min-height:4px}
+  .sns{display:flex;flex-wrap:wrap;gap:4px}
+  .sns a{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    border-radius:8px;background:var(--green);color:#fff}
+  .sns a:hover{background:var(--green-dark)}
+  .sns a.ghost{background:#fff;color:var(--green-dark);border:1px solid var(--line)}
+  .sns a.ghost:hover{background:var(--green-soft);border-color:var(--green)}
+  .sns a.named{width:auto;height:auto;min-height:28px;padding:4px 6px;font-size:10px;
+    font-weight:800;line-height:1.25;text-align:center;letter-spacing:-.03em}
+  .none{font-size:10.5px;font-weight:700;color:#A7AF9F;border:1px dashed #D6D4C4;
+    border-radius:7px;padding:5px 6px;text-align:center}
+
+  .empty{padding:36px 0;text-align:center;color:var(--ink-soft);font-size:13.5px}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    h1{font-size:19px}
+    .tile{padding:8px}
+    .name{font-size:12px}
+  }
+  @media (max-width:360px){ .grid{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">b<b>.</b>books</div>
+    <h1>0.1평 점주 SNS 연결 페이지</h1>
+    <p class="guide">
+      0.1평 점주님들, 서로 팔로우 되어 있나요?<br>
+      좋아요, 댓글, 공유하기로 서로 응원하며 함께 힘을 모아볼게요!
+    </p>
+  </header>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="서점명 · 호수 검색" autocomplete="off">
+    <button class="toggle" id="onlySns">SNS 있는 곳만</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">검색 결과가 없습니다.</div>
+
+  <footer>SNS 등록을 원하시면 알려주세요. 추가해드릴게요.</footer>
+</div>
+
+<script>
+/* 전체 서가를 호수 순으로. l 비어있으면 미등록 표기 */
+/* type: ig | yt | th | blog | brunch | fb */
+const S = [
+ {s:["A-0"],n:"레퍼런스북샵",l:[["ig","https://www.instagram.com/_sudden.lee"]]},
+ {s:["A-1"],n:"여백공작소",l:[["ig","https://www.instagram.com/gyang_juri/"]]},
+ {s:["A-2"],n:"올빼미의 서가",l:[["ig","https://www.instagram.com/lhry00"]]},
+ {s:["A-3"],n:"오름직한동산 책방",l:[]},
+ {s:["A-4"],n:"스토리 스티치",l:[["ig","https://www.instagram.com/storystitch/"]]},
+ {s:["A-5"],n:"하늘담기",l:[["ig","https://www.instagram.com/nadang08/"]]},
+ {s:["A-6","A-9"],n:"음악놀이터",l:[["ig","https://www.instagram.com/i_musicplayground/"]]},
+ {s:["A-7"],n:"칸새愛書",l:[]},
+ {s:["A-8"],n:"마음서랍",l:[]},
+ {s:["A-10"],n:"살롱 도스또옙스끼",l:[["ig","https://www.instagram.com/saldobook/"]]},
+ {s:["A-11"],n:"앗트책방",l:[["ig","https://www.instagram.com/busterkeaton26"],["yt","https://www.youtube.com/@%EC%95%97%ED%8A%B8"]]},
+ {s:["A-12","A-15"],n:"오브제 크로셰",l:[["ig","https://www.instagram.com/midori_crochet/"]]},
+ {s:["A-13"],n:"초록빛 서가",l:[["ig","https://www.instagram.com/binbin171717/"]]},
+ {s:["A-14"],n:"짓는고양이",l:[["ig","https://www.instagram.com/slow_lake/"]]},
+ {s:["A-16"],n:"읽는 서점",l:[]},
+ {s:["A-17"],n:"책방, 파도",l:[["ig","https://www.instagram.com/padobooks0.1"]]},
+ {s:["A-18"],n:"인생이회차서점",l:[["ig","https://www.instagram.com/goldenhorn447"]]},
+ {s:["B-19"],n:"선이와 병수",l:[["ig","https://www.instagram.com/pyojinpyojin/","선이 @pyojinpyojin"],["ig","https://www.instagram.com/poet_pyo/","병수 @poet_pyo"]]},
+ {s:["B-20"],n:"소소안책방",l:[["ig","https://www.instagram.com/sosoan_books"]]},
+ {s:["B-21"],n:"살구네",l:[]},
+ {s:["B-22"],n:"Blossom",l:[["ig","https://www.instagram.com/sun__book79/"]]},
+ {s:["B-23","B-26"],n:"독서도구점 바깥",l:[["ig","https://www.instagram.com/pakat.home"]]},
+ {s:["B-24"],n:"느슨한 위로",l:[]},
+ {s:["B-25"],n:"모터사이클",l:[]},
+ {s:["B-27"],n:"타인의 책장",l:[]},
+ {s:["B-28"],n:"시우의 북샵",l:[["ig","https://www.instagram.com/gyejeongg/"],["blog","https://m.blog.naver.com/suda0917"]]},
+ {s:["B-29"],n:"온곁책방",l:[]},
+ {s:["B-30","B-33"],n:"더플뢰르드셀",l:[["ig","https://www.instagram.com/_thefleurdesel/"]]},
+ {s:["B-31","B-34"],n:"두칸읽는사이",l:[]},
+ {s:["B-32"],n:"드로잉 곁",l:[["ig","https://www.instagram.com/drawingeverywhere/"]]},
+ {s:["B-35","B-36"],n:"해피니스 북스토어",l:[["ig","https://www.instagram.com/happiness_bookstore_cafe/"]]},
+ {s:["B-37"],n:"밤만심",l:[["ig","https://www.instagram.com/tang_a_k/"]]},
+ {s:["B-38"],n:"무해책방",l:[["ig","https://www.instagram.com/thanker_k"]]},
+ {s:["B-39"],n:"모퉁이우표점",l:[["ig","https://www.instagram.com/motungi.stamp/"]]},
+ {s:["B-40"],n:"세라북스",l:[]},
+ {s:["B-41"],n:"이유진서가",l:[["ig","https://instagram.com/youjincansurvive"],["th","https://www.threads.com/@youjincansurvive"]]},
+ {s:["B-42"],n:"사이책방",l:[["ig","https://www.instagram.com/b_42books/"]]},
+ {s:["B-43","B-46"],n:"다(Dream Art)교육문화연구소",l:[]},
+ {s:["B-44"],n:"복슬다람쥐",l:[["ig","https://www.instagram.com/bsdrgknit"],["blog","https://m.blog.naver.com/bsdrgknit"]]},
+ {s:["B-45","B-48"],n:"득템서가",l:[["ig","https://www.instagram.com/deuktem_seoga/"],["ig","https://www.instagram.com/the_sagaksagak/"],["th","https://www.threads.com/the_sagaksagak"]]},
+ {s:["B-47"],n:"화원서림",l:[["ig","https://www.instagram.com/guseul_calli/"]]},
+ {s:["B-49"],n:"바오밥북스",l:[]},
+ {s:["B-50"],n:"글씨공작소 긋다",l:[["ig","https://www.instagram.com/geutda"],["blog","https://m.blog.naver.com/soni502"]]},
+ {s:["B-51"],n:"심쿵서점",l:[["ig","https://www.instagram.com/jeonjak_book"]]},
+ {s:["B-52"],n:"감사모아",l:[["ig","https://www.instagram.com/gamsamoa/"]]},
+ {s:["B-53"],n:"선이네 책방",l:[["ig","https://www.instagram.com/eats__green/"]]},
+ {s:["B-54","B-57"],n:"덕림글방",l:[["ig","https://www.instagram.com/mugyeongo/"]]},
+ {s:["B-55"],n:"평화의길을걷는사람들",l:[]},
+ {s:["B-56"],n:"아심적중",l:[["ig","https://www.instagram.com/2021dollart/"]]},
+ {s:["B-58"],n:"사소한수집소",l:[["ig","https://www.instagram.com/small.things.club/"],["blog","https://blog.naver.com/bbgigi"]]},
+ {s:["B-59"],n:"달뒤북스",l:[["ig","https://www.instagram.com/behindthemoon_books"]]},
+ {s:["B-60"],n:"원더랜드",l:[["ig","https://www.instagram.com/wonderland__jh/"]]},
+ {s:["B-61"],n:"편집실",l:[["ig","https://www.instagram.com/ha._pd/"]]},
+ {s:["B-62"],n:"페페의 잡화점",l:[["ig","https://www.instagram.com/min2572/"]]},
+ {s:["B-63"],n:"종이배문고",l:[["ig","https://www.instagram.com/paperboatband/"]]},
+ {s:["B-64"],n:"스튜디오 이상한 나라의 원더랜드",l:[["ig","https://www.instagram.com/yeonchung"],["th","https://www.threads.com/@yeonchung"],["yt","https://www.youtube.com/@wonderland7023"]]},
+ {s:["B-65"],n:"플로라씨",l:[["ig","https://www.instagram.com/florasee_"]]},
+ {s:["B-66"],n:"진주서점",l:[]},
+ {s:["B-67"],n:"문장상회",l:[]},
+ {s:["B-68"],n:"소유책방",l:[["ig","https://www.instagram.com/soyoubooks"]]},
+ {s:["B-69"],n:"작은코도마뱀",l:[["ig","https://www.instagram.com/lizardbook/"]]},
+ {s:["C-70","C-71"],n:"달궁전북스",l:[["ig","https://www.instagram.com/dalgoongjun_books/"],["th","https://www.threads.com/dalgoongjun_books/"],["brunch","https://brunch.co.kr/@dalgoongjun"]]},
+ {s:["C-72"],n:"선베이글",l:[]},
+ {s:["C-73"],n:"또봐 만화방",l:[["ig","https://www.instagram.com/tovah_01"]]},
+ {s:["C-74"],n:"이사삼 EsasaM",l:[["ig","https://www.instagram.com/esasam_243/"]]},
+ {s:["C-75"],n:"안나서가",l:[["ig","https://www.instagram.com/anna_kim_muse/"]]},
+ {s:["C-76"],n:"살롱 라플란드",l:[]},
+ {s:["C-77"],n:"글꽃선비",l:[["ig","https://www.instagram.com/geul_flower_sunbi"],["blog","https://blog.naver.com/geul_flower_sunbi"],["brunch","https://brunch.co.kr/@geulflowersunbi"]]},
+ {s:["C-78"],n:"이정은 (가브리엘리)",l:[]},
+ {s:["C-79"],n:"다온글방",l:[["ig","https://www.instagram.com/daon_gulbang/"]]},
+ {s:["C-80"],n:"두번째 찬란",l:[["ig","https://www.instagram.com/2challan/"]]},
+ {s:["C-81"],n:"월연서가",l:[]},
+ {s:["C-82"],n:"수요일의 서재",l:[]},
+ {s:["C-83"],n:"사이책방 (이정후)",l:[]},
+ {s:["C-84","C-85"],n:"그릴고양 - 안다",l:[["ig","https://www.instagram.com/anda.illust/"]]},
+ {s:["C-84","C-85"],n:"그릴고양 - 임잔디",l:[["ig","https://www.instagram.com/missleem17/"]]},
+ {s:["C-84","C-85"],n:"그릴고양 - 초록의서재",l:[["ig","https://www.instagram.com/seo_chorok/"]]},
+ {s:["C-86"],n:"시간수집소",l:[["ig","https://www.instagram.com/50doyag/"]]},
+ {s:["C-87"],n:"가대서가",l:[]},
+ {s:["C-88"],n:"사각사각",l:[["ig","https://www.instagram.com/wooryongjang/"]]},
+ {s:["C-89"],n:"chaesongart",l:[["ig","https://www.instagram.com/chaesongart"],["ig","https://www.instagram.com/clayholic_chae"],["ig","https://www.instagram.com/mu_yong_i"]]},
+ {s:["C-90"],n:"세미유",l:[["ig","https://www.instagram.com/semiyou_design/"]]},
+ {s:["C-91"],n:"여울-정원가도",l:[["ig","https://www.instagram.com/yeowool.kr"]]},
+ {s:["C-92"],n:"세사람",l:[]},
+ {s:["C-93"],n:"동서남북",l:[["ig","https://www.instagram.com/mind_checker"],["th","https://www.threads.com/mind_checker"],["yt","https://youtube.com/@afroditep82"]]},
+ {s:["C-94"],n:"지리산책방",l:[]},
+ {s:["C-95"],n:"화요일오후두시",l:[["ig","https://www.instagram.com/baeghm"]]},
+ {s:["C-96"],n:"홍시책방",l:[["ig","https://www.instagram.com/hongsibooks/"]]},
+ {s:["C-98"],n:"시나브로",l:[["ig","https://www.instagram.com/wildseffect"]]},
+ {s:["C-99","C-103"],n:"새미,콤마",l:[["ig","https://www.instagram.com/sammycomma"]]},
+ {s:["C-100"],n:"서다락방",l:[["ig","https://www.instagram.com/seodarockbang0.1"]]},
+ {s:["C-101"],n:"그 소년은 왜",l:[["ig","https://www.instagram.com/why.theboy.story"]]},
+ {s:["C-102"],n:"영국정원",l:[["ig","https://www.instagram.com/englishgardenbooks"],["th","https://www.threads.com/englishgardenbooks"]]},
+ {s:["C-104"],n:"고전향유",l:[["ig","https://www.instagram.com/understory.bookclub"]]},
+ {s:["C-105"],n:"솔라의 정원",l:[["ig","https://www.instagram.com/iris___316"]]}
+];
+
+const ICON = {
+  ig:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
+  yt:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.46-5.32a2.9 2.9 0 0 0-2.03-2.05C18.77 4.15 12 4.15 12 4.15s-6.77 0-8.51.48A2.9 2.9 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.9 2.9 0 0 0 2.03 2.06c1.74.48 8.51.48 8.51.48s6.77 0 8.51-.48a2.9 2.9 0 0 0 2.03-2.05C23 15.6 23 12 23 12ZM9.8 15.36V8.64L15.5 12l-5.7 3.36Z"/></svg>',
+  th:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.1 11.2c-.1-.05-.2-.1-.3-.14-.18-3.3-1.98-5.19-5-5.2h-.04c-1.8 0-3.3.77-4.22 2.18l1.66 1.14c.69-1.05 1.77-1.27 2.56-1.27h.03c.98 0 1.72.29 2.2.85.35.4.58.97.7 1.68a12.6 12.6 0 0 0-2.83-.14c-2.85.17-4.68 1.83-4.56 4.14.06 1.17.65 2.18 1.65 2.84.85.56 1.94.83 3.08.77 1.5-.08 2.68-.65 3.5-1.7.62-.79 1.02-1.81 1.19-3.1.72.43 1.25 1 1.55 1.68.5 1.16.53 3.07-1.02 4.62-1.37 1.36-3.01 1.95-5.5 1.97-2.76-.02-4.85-.9-6.2-2.62C4.28 16.4 3.62 14.1 3.6 12c.02-2.1.68-4.4 1.95-6.02C6.9 4.26 8.99 3.38 11.75 3.36c2.78.02 4.9.9 6.32 2.63.7.85 1.22 1.92 1.57 3.16l1.94-.52c-.42-1.53-1.08-2.86-1.98-3.95C17.78 2.5 15.15 1.38 11.76 1.36h-.01C8.37 1.38 5.77 2.5 4.04 4.7 2.5 6.65 1.7 9.36 1.67 12v.01c.03 2.63.83 5.34 2.37 7.29 1.73 2.19 4.33 3.31 7.72 3.34h.01c3.01-.02 5.14-.81 6.89-2.56 2.29-2.28 2.22-5.14 1.47-6.9-.54-1.26-1.57-2.28-2.99-2.98Zm-5.1 4.87c-1.26.07-2.57-.5-2.63-1.65-.05-.86.6-1.81 2.7-1.93.24-.02.48-.02.71-.02.76 0 1.48.08 2.13.22-.24 3.02-1.66 3.32-2.91 3.38Z"/></svg>',
+  fb:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg>',
+  blog:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9.5h9M7.5 14h6"/></svg>',
+  brunch:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/></svg>'
+};
+const LABEL={ig:"인스타그램",yt:"유튜브",th:"스레드",fb:"페이스북",blog:"블로그",brunch:"브런치"};
+
+const grid=document.getElementById('grid'),emptyEl=document.getElementById('empty'),countEl=document.getElementById('count');
+let kw='',only=false;
+
+function render(){
+  const list=S.filter(x=>{
+    if(only && x.l.length===0) return false;
+    if(!kw) return true;
+    return (x.n+' '+x.s.join(' ')+' '+x.l.map(v=>v.slice(1).join(' ')).join(' ')).toLowerCase().includes(kw);
+  });
+  const withSns=list.filter(x=>x.l.length).length;
+  countEl.textContent=`${list.length}곳 · SNS ${withSns}`;
+  emptyEl.style.display=list.length?'none':'block';
+  grid.style.display=list.length?'grid':'none';
+  grid.innerHTML=list.map(x=>`
+    <div class="tile${x.l.length?'':' off'}">
+      <span class="slot">${x.s.join(' · ')}</span>
+      <div class="name">${x.n}</div>
+      <div class="sp"></div>
+      ${x.l.length
+        ? `<div class="sns">${x.l.map((v,i)=>{
+            const tag=v[2]||'';
+            const title=tag||LABEL[v[0]];
+            const cls=[v[0]==='ig'&&i===0?'':'ghost', tag?'named':''].filter(Boolean).join(' ');
+            return `<a class="${cls}" href="${v[1]}" target="_blank" rel="noopener" title="${title}" aria-label="${x.n} ${title}">${tag||ICON[v[0]]}</a>`;
+          }).join('')}</div>`
+        : `<div class="none">SNS 미등록</div>`}
+    </div>`).join('');
+}
+document.getElementById('q').addEventListener('input',e=>{kw=e.target.value.trim().toLowerCase();render();});
+document.getElementById('onlySns').addEventListener('click',e=>{only=!only;e.target.classList.toggle('on',only);render();});
+render();
+</script>
+</body>
+</html>
