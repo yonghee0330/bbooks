@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>비북스 도서 주문서</title>
-<meta name="description" content="비북스 독자들이 올해 데려간 책 177권과 카카오책 검색으로 원하는 책을 정가로 주문하세요. 매장 수령 또는 택배(5만원 이상 무료), 부천페이·경기 독서포인트 사용 가능.">
+<meta name="description" content="비북스 독자들이 올해 데려간 책 177권과 카카오책 검색으로 원하는 책을 정가로 주문하세요. 매장 수령 또는 택배(3만원 이상 무료), 부천페이·경기 독서포인트 사용 가능.">
 <meta property="og:title" content="비북스 도서 주문서 - 동네책방에서 책을 주문해주셔서 감사합니다">
-<meta property="og:description" content="매장 수령 또는 택배(5만원 이상 무료)">
+<meta property="og:description" content="매장 수령 또는 택배(3만원 이상 무료)">
 <meta property="og:image" content="https://bbooks.co.kr/order/og.jpg?v=20261208">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -186,7 +186,7 @@
     <ul class="perks">
       <li><b>부천페이 사용 가능</b><span>부천페이로 결제하시면 10% 추가 할인 효과</span></li>
       <li><b>경기 독서포인트 사용 가능</b><span>적립된 금액으로 연 6만원까지 책 구입</span></li>
-      <li><b>5만원 이상 무료배송</b><span>택배는 5만원 미만이면 배송비 2,500원</span></li>
+      <li><b>3만원 이상 무료배송</b><span>택배는 3만원 미만이면 배송비 3,000원</span></li>
     </ul>
   </header>
 
@@ -226,7 +226,7 @@
     <div class="sh"><h2><span class="n">2</span>받는 방법</h2></div>
     <div class="seg">
       <label class="opt"><input type="radio" name="receive" value="매장 수령" checked><b>매장 수령</b><small>비북스(부천 원미동)에서 받고 결제</small></label>
-      <label class="opt"><input type="radio" name="receive" value="택배"><b>택배</b><small>5만원 이상 무료 · 미만 2,500원</small></label>
+      <label class="opt"><input type="radio" name="receive" value="택배"><b>택배</b><small>3만원 이상 무료 · 미만 3,000원</small></label>
     </div>
     <div class="sub-box" id="shipBox" hidden>
       <div class="shipbar" id="shipBar"></div>
@@ -342,7 +342,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxKk68sk_4d2TlYZJ6vcuKe
   const ONLINE = !!API_URL && !(LOCAL && !url.has('live'));   // 로컬 미리보기는 ?live 일 때만 실제 API
   const TEST = !ONLINE || url.has('test');                    // 테스트: 서버가 계산·검증만 하고 저장·메일 없음
   const boot = {
-    shop: { codePrefix: 'BB', freeShipOver: 50000, shipFee: 2500, maxQty: 10, maxLines: 30 },
+    shop: { codePrefix: 'BB', freeShipOver: 30000, shipFee: 3000, maxQty: 10, maxLines: 30 },
     pay: ['부천페이', '경기 독서포인트', '카드', '현금·계좌이체'],
     from: { instagram: '인스타그램', threads: '스레드', friend: '지인 소개', etc: '기타' },
     src: (url.get('from') || '').toLowerCase(), code: (url.get('code') || '').toUpperCase().slice(0, 12),
