@@ -165,7 +165,11 @@
   .ev .when { font-size: var(--fs-caption); font-weight: 650; color: var(--green); margin-bottom: 2px; }
   .ev .h3 { font-size: 16.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .ev .cap { margin-top: 4px; }
-  .ev .badge { position: absolute; top: 10px; left: 10px; }
+  .ev .badge { position: absolute; top: 10px; left: 10px; z-index: 1; }
+  /* 포스터: 잘리지 않게 전체를 보여 주고, 남는 칸은 같은 포스터를 흐리게 깔아 여백 처리 */
+  .photo.poster { background: var(--tint); isolation: isolate; }
+  .photo.poster .bg { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(20px) saturate(1.05); opacity: .45; transform: none !important; }
+  .photo.poster .fg { position: relative; width: 100%; height: 100%; object-fit: contain; padding: 10px; filter: drop-shadow(0 4px 10px rgba(31,42,12,.18)); }
   .prog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .prog { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .2s, transform .2s; }
   .prog:hover { border-color: var(--line-2); transform: translateY(-2px); }
@@ -214,7 +218,11 @@
   .card.deep .label { color: var(--lime); }
   .card.deep p { color: #d9e4c3; }
   .card.deep .more { color: var(--lime); }
-  .cells { display: grid; grid-template-columns: repeat(26, 1fr); gap: 3px; margin: 16px 0 6px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .duo .btn { height: auto; min-height: 46px; padding: 10px 12px; font-size: 14px; white-space: normal; text-align: center; line-height: 1.35; }
+  .next-open { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(212,229,154,.14); color: var(--lime) !important; font-size: var(--fs-small); }
+  .next-open b { font-weight: 750; }
+  .cells { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; margin: 16px 0 6px; }
   .cells i { aspect-ratio: 1 / 1.5; border-radius: 1.5px; background: rgba(212,229,154,.85); }
   .cells i.alt { background: rgba(212,229,154,.45); }
 
@@ -441,7 +449,7 @@
 
       <div class="keys" aria-label="비북스의 네 가지 키워드">
         <div class="key"><span class="label">01 · Local</span><b>부천 원미동</b><span>『원미동 사람들』의 거리, 원미구청 맞은편 지하 책방</span></div>
-        <div class="key"><span class="label">02 · Curation</span><b>100개의 큐레이션</b><span>104칸의 0.1평 서점, 칸마다 다른 주인과 취향</span></div>
+        <div class="key"><span class="label">02 · Curation</span><b>100개의 큐레이션</b><span>105칸의 0.1평 서점, 칸마다 다른 주인과 취향</span></div>
         <div class="key"><span class="label">03 · Culture</span><b>복합 문화 공간</b><span>모임 · 북토크 · 밤샘 독서 · 마켓 · 대관</span></div>
         <div class="key"><span class="label">04 · Network</span><b>동네책방 + 네트워크</b><span>점주와 작가, 이웃과 책방을 잇는 연결</span></div>
       </div>
@@ -492,8 +500,8 @@
           <a class="prog" href="https://www.youtube.com/watch?v=gM2q676UGJc" target="_blank" rel="noopener"><span class="photo"><img src="images/m-wonmi.jpg" alt="서가 앞에서 『원미동 사람들』을 함께 읽는 원미동북클럽" loading="lazy"></span><span class="body"><span class="label">Wonmi-dong Book Club</span><h3 class="h3">원미동 사람들 독서클럽</h3><p>『원미동 사람들』의 무대에서 『원미동 사람들』을. 2026 책읽는 대한민국 북클럽 리그.</p><span class="w">매주 월–목 13:30</span></span></a>
           <a class="prog" href="/moim/"><span class="photo"><img src="images/m-voice.jpg" alt="비보이스를 마치고 책을 들고 선 사람들" loading="lazy"></span><span class="body"><span class="label">b.voice</span><h3 class="h3">비보이스</h3><p>한 권의 책, 한 사람의 목소리. 0.1평 점주이자 작가, 감독이 직접 꺼내는 이야기.</p><span class="w">회차제</span></span></a>
           <a class="prog" href="box/"><span class="photo"><img src="images/m-box.jpg" alt="b.box day, 서가 사이를 가득 메운 사람들" loading="lazy"></span><span class="body"><span class="label">b.box</span><h3 class="h3">비박스</h3><p>0.1평 서점들이 박스 하나씩 들고 걸어 나오는 북 &amp; 플리마켓.</p><span class="w">계절마다</span></span></a>
-          <a class="prog" href="/ai-study/"><span class="photo"><img src="https://bbooks.co.kr/ai-study/images/og.png?v=1022" alt="부천 AI 특공대" loading="lazy"></span><span class="body"><span class="label">AI study</span><h3 class="h3">부천 AI 특공대</h3><p>동네에서 함께 공부하고 실천해 보는 AI 스터디 모임.</p><span class="w">1기 진행 중</span></span></a>
-          <a class="prog cta" href="/moim/open/"><span><span class="label">open</span><h3 class="h3" style="color:#fff;margin:6px 0 8px">모임 열기</h3><p data-og="/moim/open/">비북스에서 독서모임·글쓰기·클래스를 열어 보세요. 공간, 신청 관리, 홍보 페이지까지 함께 준비합니다.</p></span><span class="more">모임장 되기</span></a>
+          <a class="prog" href="/ai-study/"><span class="photo poster"><img class="bg" src="https://bbooks.co.kr/moim/images/ai-club_1gi_poster.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="https://bbooks.co.kr/moim/images/ai-club_1gi_poster.jpg" alt="부천 AI 특공대 1기 포스터" loading="lazy"></span><span class="body"><span class="label">AI study</span><h3 class="h3">부천 AI 특공대</h3><p>동네에서 함께 공부하고 실천해 보는 AI 스터디 모임.</p><span class="w">1기 진행 중</span></span></a>
+          <a class="prog cta" href="/moim/space/"><span><span class="label">b.space</span><h3 class="h3" style="color:#fff;margin:6px 0 8px">모임 하기</h3><p>내가 하는 모임을 비북스에서! 독서모임 · 스터디 · 클래스, 원하는 시간에 공간을 빌려 여세요.</p></span><span class="more">대관 신청하기</span></a>
         </div>
       </div>
     </div>
@@ -506,9 +514,9 @@
         <div><p class="label">Books · 책</p><h1 class="h2">100명의 점주가 고른 책을,<br>동네책방에서</h1></div>
         <p class="small">이달의 큐레이션은 매달 바뀝니다. 책은 정가로 주문해 매장에서 받거나 택배로 받을 수 있어요(5만원 이상 무료).</p>
       </div>
+      <div class="set-tabs" id="setTabs" role="group" aria-label="큐레이션 고르기"></div>
       <div class="books-grid">
         <div>
-          <div class="set-tabs" id="setTabs" role="group" aria-label="큐레이션 고르기"></div>
           <div class="set-box" id="setBox"><p class="empty">큐레이션을 불러오는 중…</p></div>
         </div>
         <div class="side">
@@ -516,16 +524,20 @@
             <span class="label">청소년 책사줄게</span>
             <h3 class="h3">책을 사주는 어른</h3>
             <p data-og="https://youth.bbooks.co.kr/">어른이 건네고, 청소년이 스스로 고르고, 비북스가 연결해요.</p>
-            <div class="stat" id="youthStat" hidden><b class="num" id="youthN">0</b><span>명의 청소년이 책을 받았어요</span></div>
+            <div class="stat" id="youthStat" hidden><b class="num" id="youthN">0</b><span>명의 청소년이 신청했어요</span></div>
+            <p class="cap" id="youthBooksCap" hidden>최근 청소년이 고른 책</p>
             <div class="tags" id="youthBooks"></div>
-            <a class="more" href="https://youth.bbooks.co.kr/">책값 선결제 · 청소년 신청</a>
+            <div class="duo">
+              <a class="btn solid" href="https://youth.bbooks.co.kr/donate.html">어른은 선결제로 책사주기</a>
+              <a class="btn line" href="https://youth.bbooks.co.kr/teen/home.html">청소년은 책받기 신청하기</a>
+            </div>
           </div>
           <div class="card deep">
             <span class="label">0.1평 서가</span>
-            <h3 class="h3" style="color:#fff">서가 한 칸의 주인이 되기</h3>
+            <h3 class="h3" style="color:#fff">105칸, 모두 주인을 찾았어요</h3>
             <div class="cells" id="cells" aria-hidden="true"></div>
-            <p>2026년 3월 모집을 시작해 6월 20일, 104칸 모두 주인을 찾았습니다. 모든 프로그램은 서가 한 칸씩을 나눠 가진 점주들에게서 시작됩니다.</p>
-            <a class="more" href="/shelf/">서가 점주 모집 보기</a>
+            <p>서가 105칸이 모두 0.1평 점주와 함께하고 있습니다. 모든 프로그램은 서가 한 칸씩을 나눠 가진 점주들에게서 시작됩니다.</p>
+            <p class="next-open">다음 점주 신청은 <b>2027년 5월</b>부터 다시 받아요</p>
           </div>
         </div>
       </div>
@@ -536,7 +548,7 @@
   <section class="page" data-page="space" aria-label="공간">
     <div class="wrap">
       <div class="phead">
-        <div><p class="label">b.space · 공간</p><h1 class="h2">104개의 서가 속,<br>우리만의 아지트</h1></div>
+        <div><p class="label">b.space · 공간</p><h1 class="h2">105개의 서가 속,<br>우리만의 아지트</h1></div>
         <p class="small">세미나실 · 매장 테이블 · 작은 극장 같은 계단 좌석 · 1인실 · 전체 대관. 사진과 요금을 보고 예약 가능한 시간을 바로 신청하세요.</p>
       </div>
       <a class="year" href="/space-event/">
@@ -635,8 +647,8 @@
       <div><dt class="label">SNS</dt><dd><a href="https://www.instagram.com/b_books2026/" target="_blank" rel="noopener">Instagram @b_books2026</a><br><a href="https://www.threads.com/@b_books2026" target="_blank" rel="noopener">Threads</a> · <a href="https://www.youtube.com/@bbooks-wonmi" target="_blank" rel="noopener">YouTube</a></dd></div>
     </dl>
     <nav class="sitemap" aria-label="비북스의 모든 페이지">
-      <div><h4>모임·행사</h4><a href="/moim/">비모임 · 신청</a><a href="/moim/open/">모임 열기</a><a href="talks/">비톡스 기록</a><a href="bam/">밤밀온 기록</a><a href="box/">비박스 기록</a></div>
-      <div><h4>책</h4><a href="/order/">비북스 책 주문</a><a href="https://youth.bbooks.co.kr/">청소년 책사줄게</a><a href="/shelf/">0.1평 서가 점주</a></div>
+      <div><h4>모임·행사</h4><a href="/moim/">비모임 · 신청</a><a href="/moim/space/">모임 하기 · 대관 신청</a><a href="talks/">비톡스 기록</a><a href="bam/">밤밀온 기록</a><a href="box/">비박스 기록</a></div>
+      <div><h4>책</h4><a href="/order/">비북스 책 주문</a><a href="https://youth.bbooks.co.kr/">청소년 책사줄게</a></div>
       <div><h4>공간</h4><a href="/moim/space/">공간 대관</a><a href="/space-event/">독서모임 연간 대관</a></div>
       <div><h4>배움</h4><a href="/ai-study/">부천 AI 특공대</a><a href="/ai-class.html">AI 특공대 특별판</a></div>
     </nav>
@@ -765,14 +777,14 @@
     }).join('') : '<li class="empty">다음 달 일정이 곧 올라와요. 비모임에서 확인해 주세요.</li>';
     $('#evGrid').innerHTML = up.length ? up.slice(0, 8).map(function (x) {
       var t = x.it, n = x.next.st;
-      return '<a class="ev" href="' + x.url + '"><span class="photo"><img src="' + esc(x.poster) + '" alt="' + esc(t.title) + ' 포스터" loading="lazy"><span class="badge chip' + (closed(x) ? ' closed' : ' dark') + '">' + (closed(x) ? '마감' : t.kind === 'event' ? '행사' : '모집 중') + '</span></span>' +
+      return '<a class="ev" href="' + x.url + '"><span class="photo poster"><img class="bg" src="' + esc(x.poster) + '" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="' + esc(x.poster) + '" alt="' + esc(t.title) + ' 포스터" loading="lazy"><span class="badge chip' + (closed(x) ? ' closed' : ' dark') + '">' + (closed(x) ? '마감' : t.kind === 'event' ? '행사' : '모집 중') + '</span></span>' +
         '<span class="when num">' + md(n) + ' ' + WD[n.getDay()] + ' ' + hm(n) + (x.left > 1 ? ' 외 ' + (x.left - 1) + '회' : '') + '</span><h3 class="h3">' + esc(t.title) + '</h3><span class="cap">' + esc(t.oneLiner || t.short || '') + '</span></a>';
     }).join('') : '<p class="empty">이번 달 일정이 모두 끝났어요. 다음 달 모임은 비모임에 먼저 올라옵니다.</p>';
     // 대관 공간 (catalog.spaces)
     var S = (d.spaces && d.spaces.spaces) || [];
     if (S.length) $('#spaceGrid').innerHTML = S.map(function (s) {
       var ph = (s.photos || [])[0] || {};
-      return '<a class="sp" href="' + BASE + '/moim/space/"><span class="photo"><img src="' + BASE + '/moim/images/' + esc(ph.thumb || ph.src) + '" alt="' + esc(s.name) + '" loading="lazy"></span><h3 class="h3">' + esc(s.name) + '</h3><p>' + esc(s.tagline || s.fits || '') + '</p><span class="price">' + esc(s.priceText || '') + (s.priceUnit ? ' · ' + esc(s.priceUnit) : '') + (s.maxPeople ? ' · 최대 ' + s.maxPeople + '명' : '') + '</span></a>';
+      return '<a class="sp" href="' + BASE + '/moim/space/"><span class="photo"><img src="' + BASE + '/moim/images/' + esc(ph.thumb || ph.src) + '" alt="' + esc(s.name) + '" loading="lazy"></span><h3 class="h3">' + esc(s.name) + '</h3><p>' + esc(s.tagline || s.fits || '') + '</p><span class="price">' + esc(s.priceText || '') + (s.priceUnit && !/^최대\s*\d+\s*(인|명)$/.test(String(s.priceUnit).trim()) ? ' · ' + esc(s.priceUnit) : '') + (s.maxPeople ? ' · 최대 ' + s.maxPeople + '명' : '') + '</span></a>';
     }).join('');
   }).catch(function () {
     $('#homeEvents').innerHTML = '<li class="empty">일정을 불러오지 못했어요. <a class="more" href="' + BASE + '/moim/">비모임에서 보기</a></li>';
@@ -810,21 +822,25 @@
   loadBooks();
 
   /* ── 청소년 책사줄게 (youth.bbooks.co.kr/data/receipts.json) ── */
+  // 신청한 청소년 수: 책사줄게 접수 서버(action=week)의 applied (개인정보 없음)
+  var youthFeed = { tag: '청소년', dark: true, title: '청소년 책사줄게', when: '어른이 건네고, 청소년이 고르는 책', url: 'https://youth.bbooks.co.kr/' };
+  FEED.unshift(youthFeed); renderFeed();
+  if (HUB.youthApi) fetch(HUB.youthApi + '?action=week', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    if (!d || !d.applied) return;
+    $('#youthN').textContent = d.applied; $('#youthStat').hidden = false;
+    youthFeed.when = d.applied + '명의 청소년이 신청했어요'; renderFeed();
+  }).catch(function () {});
+  // 최근 고른 책: youth.bbooks.co.kr/data/receipts.json
   fetch('https://youth.bbooks.co.kr/data/receipts.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var it = d.items || []; if (!it.length) return;
-    $('#youthN').textContent = it.length; $('#youthStat').hidden = false;
+    $('#youthBooksCap').hidden = false;
     $('#youthBooks').innerHTML = it.slice(-4).reverse().map(function (x) { return '<span>' + esc(x.book) + '</span>'; }).join('');
-    FEED.unshift({ tag: '청소년', dark: true, title: '청소년 책사줄게', when: it.length + '명의 청소년이 책을 받았어요', url: 'https://youth.bbooks.co.kr/' });
-    renderFeed();
-  }).catch(function () {
-    FEED.unshift({ tag: '청소년', dark: true, title: '청소년 책사줄게', when: '어른이 건네고, 청소년이 고르는 책', url: 'https://youth.bbooks.co.kr/' });
-    renderFeed();
-  });
+  }).catch(function () {});
   fillOg(document);
 
-  /* ── 104칸 서가 ── */
+  /* ── 105칸 서가 ── */
   (function () {
-    var h = ''; for (var i = 0; i < 104; i++) h += '<i' + ((i * 37) % 11 < 3 ? ' class="alt"' : '') + '></i>';
+    var h = ''; for (var i = 0; i < 105; i++) h += '<i' + ((i * 37) % 11 < 3 ? ' class="alt"' : '') + '></i>';
     $('#cells').innerHTML = h;
   })();
 

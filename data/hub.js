@@ -3,8 +3,9 @@
  * 자동으로 따라오는 것 (여기서 고칠 필요 없음)
  *  - 모임·행사 일정, 대관 공간·요금  ← 비모임 /moim/data/catalog.json
  *  - 이달의 큐레이션·문학상 후보     ← 책 주문 /order/data/books.js
- *  - 청소년 책사줄게 '책을 받은 친구들' 수·책 ← youth.bbooks.co.kr/data/receipts.json
- *  - '모임 열기'·'청소년 책사줄게' 카드 설명문 ← 각 페이지의 og:description (index.html 의 data-og)
+ *  - 청소년 책사줄게 신청한 청소년 수 ← 책사줄게 접수 서버 youthApi?action=week 의 applied
+ *    최근 고른 책 ← youth.bbooks.co.kr/data/receipts.json
+ *  - '청소년 책사줄게' 카드 설명문 ← 그 페이지의 og:description (index.html 의 data-og)
  *
  * 여기서 고치는 것
  *  - season : 계절 사진·문장 (from~until 기간에만 첫 화면에 보임, 지나면 기본 사진)
@@ -15,6 +16,9 @@
  */
 window.BB_HUB = {
   updated: "2026-12-08",
+
+  // 청소년 책사줄게 접수 서버(공개 주소, youth-book-gift/config.js 의 api 와 같음). 신청 수만 읽음
+  youthApi: "https://script.google.com/macros/s/AKfycbwyQeNiCIkx9v_wMskOJArsKQw2j2ugGkG9VT6nkrK8pRSLaw8KEJCGZk4fBIjegV6A/exec",
 
   season: [
     {
