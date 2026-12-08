@@ -59,6 +59,28 @@ window.BB_GALLERY = {
   "images/g/talks-09/06.jpg",
   "images/g/talks-09/07.jpg"
  ],
+ "talks-11": [
+  "images/g/talks-11/00.jpg",
+  "images/g/talks-11/01.jpg",
+  "images/g/talks-11/02.jpg",
+  "images/g/talks-11/03.jpg",
+  "images/g/talks-11/04.jpg",
+  "images/g/talks-11/05.jpg",
+  "images/g/talks-11/06.jpg",
+  "images/g/talks-11/07.jpg"
+ ],
+ "talks-12": [
+  "images/g/talks-12/00.jpg",
+  "images/g/talks-12/01.jpg",
+  "images/g/talks-12/02.jpg",
+  "images/g/talks-12/03.jpg",
+  "images/g/talks-12/04.jpg",
+  "images/g/talks-12/05.jpg",
+  "images/g/talks-12/06.jpg",
+  "images/g/talks-12/07.jpg",
+  "images/g/talks-12/08.jpg",
+  "images/g/talks-12/09.jpg"
+ ],
  "voice-01": [
   "images/g/voice-01/00.jpg",
   "images/g/voice-01/01.jpg",
@@ -316,9 +338,9 @@ window.BB_PROGRAMS = {
   ],
   "next": {
    "status": "soon",
-   "no": "2026.10",
-   "title": "10월의 b.talks",
-   "text": "다음 작가님을 모시는 중이에요. 일정이 정해지면 이곳과 인스타그램에 가장 먼저 알려드릴게요.",
+   "no": "2027",
+   "title": "2027년의 b.talks",
+   "text": "4월 은유 작가님부터 일곱 번 이어 온 b.talks, 올해는 여기서 막을 내립니다. 2027년에도 좋은 이야기로 다시 찾아올게요.",
    "date": "",
    "applyUrl": "",
    "applyLabel": "신청하기"
@@ -364,6 +386,22 @@ window.BB_PROGRAMS = {
     "title": "김은영 『마음 놓고 쉬고 싶은 당신을 위한 필사 노트』",
     "meta": "비북스 × 심심 × 예스24",
     "summary": "정신건강의학과 전문의인 작가와 ‘제대로 쉰다는 것’에 대해 이야기한 금요일 밤. 마음 놓고 쉬는 데에도 연습이 필요하다는 걸 배웠습니다."
+   },
+   {
+    "g": "talks-11",
+    "no": "2026.11",
+    "date": "2026.11.28 (토)",
+    "title": "서귤 『채달금전』",
+    "meta": "비북스 × 위즈덤하우스 × 예스24",
+    "summary": "‘딸깍’의 시대에 굳이 판소리체로 방망이를 깎은 이유는 “하고 싶은 거 원없이 하자!” 판소리체 글쓰기 워크숍에서 각자의 작은 수난을 한바탕 이야기로 써서 낭독하니, 지하 책방이 잠시 판소리 무대가 되었습니다."
+   },
+   {
+    "g": "talks-12",
+    "no": "2026.12",
+    "date": "2026.12.5 (토)",
+    "title": "조은숙 『그림책을 통한 자존감 건드리기』",
+    "meta": "그림책 연구자 · 올해 마지막 비톡스",
+    "summary": "숀 탠의 《매미》 등 그림책 여섯 권으로 ‘자존감’을 이야기한 두 시간. 자존감은 없는 게 아니라 잠시 가려져 있을 뿐이라는 것, 지친 마음으로 시작해 희망으로 닫았습니다."
    }
   ]
  },
