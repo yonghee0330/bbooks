@@ -65,13 +65,14 @@ window.BB_HUB = {
       text: "10회 과정의 핵심만 90분에 담은 웨비나.",
       when: "12.19(토) 19:30 · 온라인 · 1만원", url: "/ai-class.html" },
     { from: "2026-11-24", until: "2027-01-31", tag: "팟캐스트", title: "원미동 SIDE B",
-      text: "공유책방이란 무엇인가 — 0.1평 서점 이야기를 나누는 비북스 팟캐스트.",
-      when: "EP.02 공개", url: "https://www.instagram.com/p/DgbL99WxgyC/" }
+      text: "넘긴 대표와 이어받은 대표가 책방 일을 마치고 마주 앉아 나누는 비북스 팟캐스트.",
+      when: "EP.02 공유책방이란 무엇인가? 후반전 · 12.2", url: "https://www.podbbang.com/channels/1795511" }
   ],
 
   sns: {
     instagram: "https://www.instagram.com/b_books2026/",
     threads: "https://www.threads.com/@b_books2026",
-    youtube: "https://www.youtube.com/@bbooks-wonmi"
+    youtube: "https://www.youtube.com/@bbooks-wonmi",
+    podcast: "https://www.podbbang.com/channels/1795511"
   }
 };
