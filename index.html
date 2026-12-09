@@ -52,7 +52,7 @@
   }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; height: auto; }
-  button { font: inherit; color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
   ::selection { background: #d9e8ae; }
   :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
@@ -239,7 +239,8 @@
   .year .btn.solid { background: var(--lime); border-color: var(--lime); color: var(--deep); align-self: flex-start; }
   .year .btn.solid:hover { background: #e3f0b4; }
   .space-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .sp .photo { aspect-ratio: 4 / 3; margin-bottom: 10px; }
+  .sp { display: flex; flex-direction: column; min-width: 0; }
+  .sp .photo { display: block; flex: none; aspect-ratio: 4 / 3; margin-bottom: 10px; }
   .sp .h3 { font-size: 16px; }
   .sp p { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin: 2px 0 6px; }
   .sp .price { display: block; font-size: 12.5px; font-weight: 650; color: var(--green); line-height: 1.5; }
@@ -267,8 +268,9 @@
   .track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px; }
   .track::-webkit-scrollbar { display: none; }
   .slide { scroll-snap-align: start; text-align: left; border: 0; background: none; cursor: pointer; padding: 0; min-width: 0; }
-  .slide .photo { aspect-ratio: 4 / 3; margin-bottom: 8px; }
+  .slide .photo { display: block; aspect-ratio: 4 / 5; margin-bottom: 8px; } /* 인스타 1080×1350 그대로 */
   .slide .photo img { transition: transform .5s ease; }
+  .slide .photo img.fit { object-fit: contain; } /* 정사각형 등 4:5가 아닌 사진은 잘리지 않게 */
   .slide:hover .photo img { transform: scale(1.03); }
   .slide .cnt { position: absolute; right: 8px; bottom: 8px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(20,28,8,.7); color: #fff; }
   .slide .no { font-size: 12px; font-weight: 700; color: var(--green); }
@@ -856,7 +858,7 @@
         '<span class="reel-nav"><button type="button" data-dir="-1" aria-label="이전">←</button><button type="button" data-dir="1" aria-label="다음">→</button></span></div><div class="track">' +
         eps.map(function (e) {
           var imgs = GALLERY[e.g] || [];
-          return '<button type="button" class="slide" data-g="' + esc(e.g) + '" data-no="' + esc(e.no) + '" data-title="' + esc(e.title) + '"><span class="photo"><img src="' + esc(imgs[0]) + '" alt="' + esc(e.title) + '" loading="lazy">' + (imgs.length > 1 ? '<span class="cnt">사진 ' + imgs.length + '</span>' : '') + '</span><span class="no">' + esc(e.no) + '</span><b>' + esc(e.title) + '</b><span class="m">' + esc(e.meta || '') + '</span></button>';
+          return '<button type="button" class="slide" data-g="' + esc(e.g) + '" data-no="' + esc(e.no) + '" data-title="' + esc(e.title) + '"><span class="photo"><img src="' + esc(imgs[0]) + '" alt="' + esc(e.title) + '" loading="lazy" onload="if(this.naturalWidth*1.1>this.naturalHeight)this.classList.add(\'fit\')">' + (imgs.length > 1 ? '<span class="cnt">사진 ' + imgs.length + '</span>' : '') + '</span><span class="no">' + esc(e.no) + '</span><b>' + esc(e.title) + '</b><span class="m">' + esc(e.meta || '') + '</span></button>';
         }).join('') + '</div></div>';
     }).join('');
     $$('#reels .reel').forEach(function (r) {
