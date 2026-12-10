@@ -168,6 +168,20 @@
   .preview .barx { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px 10px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
   .preview pre { margin: 0; padding: 16px; white-space: pre-wrap; font-family: var(--sans); font-size: 14.5px; line-height: 1.75; max-height: 520px; overflow: auto; }
   .sendbox { display: grid; gap: 12px; background: var(--paper); border: 1px solid var(--accent); border-radius: 16px; padding: 16px; }
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 620px) { .team { grid-template-columns: 1fr; } }
+  .person { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: start; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .person .av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 18px; background: var(--accent-soft); color: var(--accent); }
+  .person .av.b { background: var(--amber-soft); color: var(--amber); }
+  .person b { font-size: 17px; }
+  .person .role { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin: 1px 0 4px; }
+  .person .av.b + div .role { color: var(--amber); }
+  .person p { font-size: 14.5px; color: var(--muted); }
+  .crew { display: grid; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .crew .day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .crew .day div { background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+  .crew .day b { display: block; color: var(--ink); font-size: 14.5px; }
+  @media (max-width: 620px) { .crew .day { grid-template-columns: 1fr; } }
   .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s; }
   .toast.on { opacity: 1; }
   footer { margin-top: 48px; color: var(--faint); font-size: 13px; display: grid; gap: 6px; }
@@ -210,6 +224,33 @@
       <div><b>네트워크</b>점주와 작가, 이웃과 책방을 잇는 연결</div>
     </div>
     <div class="chips"><span>비모임</span><span>비톡스 · 작가와의 만남</span><span>밤밀온 · 밤샘 독서</span><span>원미동 사람들 독서클럽</span><span>비박스 · 북 &amp; 플리마켓</span><span>공간 대관</span></div>
+
+    <div class="block">
+      <div class="bh"><span class="k">함께하는 사람들</span><h3>비북스 운영진</h3></div>
+      <p class="sub">비북스는 두 매니저가 함께 꾸려 가요. 궁금한 게 생기면 누구에게든 편하게 물어보세요.</p>
+      <div class="team">
+        <div class="person"><span class="av b" aria-hidden="true">써</span><div><b>써든리</b><span class="role">대표 · 브랜드 매니저 (BM)</span><p>비북스의 브랜드와 방향을 만들어요. 프로그램 기획, 협업, 비북스가 세상에 어떻게 보일지를 고민해요.</p></div></div>
+        <div class="person"><span class="av" aria-hidden="true">호</span><div><b>호세</b><span class="role">운영 매니저 (OM)</span><p>서점이 매일 잘 돌아가게 해요. 매장 운영과 입고·판매·정산, 점주 운영 페이지를 맡고 있어요.</p></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">크루 제도</span><h3>비북스 크루 — 하루씩 서점을 지키는 사람들</h3></div>
+      <p class="sub">비북스 매장은 <b>크루</b>가 함께 열어요. 크루는 하루씩 돌아가며 서점을 맡는 <b>일일지기</b>예요. 그날의 서점지기가 되어 문을 열고, 손님을 맞고, 책을 권하고, 문을 닫아요. 점주님도 크루로 함께할 수 있어요.</p>
+      <div class="crew">
+        <div class="day">
+          <div><b>☀️ 오픈 10:00</b>입간판과 조명, 음악을 켜고 그날의 서점을 열어요</div>
+          <div><b>📚 서점 지키기</b>손님 맞이, 계산(토스 포스), 책 추천과 회원 등록</div>
+          <div><b>🌙 클로즈 18:00</b>그날의 서점 일지를 남기고 문을 닫아요</div>
+        </div>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px">
+          <li>오픈·클로즈 때 인스타그램에 그날의 서점 소식을 올리면 비북스 계정에서도 함께 알려요</li>
+          <li>크루끼리는 크루 톡방에서 특이사항과 다음 날 참고할 일을 나눠요</li>
+          <li>크루로 있는 날은 카운터 안쪽 작업실을 쓸 수 있고, 작업실 서가 한 칸에 개인 책을 둘 수 있어요</li>
+        </ul>
+        <div class="perk"><b>점주님께</b> — 크루로 하루 서점을 지켜 보면 손님이 어떤 책 앞에 멈추는지 직접 보게 돼요. 내 0.1평 서점을 꾸리는 데 가장 좋은 공부예요. 관심 있으면 STEP 2에서 <b>크루 · 일일서점지기</b>를 골라 주세요.</div>
+      </div>
+    </div>
 
     <div class="block">
       <div class="bh"><span class="k">둘러보기</span><h3>비북스 홈페이지를 먼저 구경해 보세요</h3></div>
@@ -290,12 +331,12 @@
         <label class="act"><input type="checkbox" name="act" value="전시"><b>전시</b><span class="pick">해 볼래요</span><span class="d">그림, 사진, 손글씨, 책 표지처럼 내 서가 주제와 이어지는 작은 전시를 열어요.</span></label>
         <label class="act"><input type="checkbox" name="act" value="행사"><b>행사 · 낭독회</b><span class="pick">해 볼래요</span><span class="d">밤샘 독서, 낭독회, 작은 공연, 출간 기념회처럼 하루짜리 행사를 기획해요.</span></label>
         <label class="act"><input type="checkbox" name="act" value="마켓"><b>마켓</b><span class="pick">해 볼래요</span><span class="d">북 &amp; 플리마켓 비박스데이에 셀러로 부스를 열어요. 행사 판매는 끝나면 바로 정산돼요.</span></label>
-        <label class="act"><input type="checkbox" name="act" value="일일서점지기"><b>일일서점지기</b><span class="pick">해 볼래요</span><span class="d">하루 동안 비북스 매장을 지키며 손님을 맞고 책을 권해 봐요. 서점 주인이 되는 가장 빠른 체험이에요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="크루 · 일일서점지기"><b>크루 · 일일서점지기</b><span class="pick">해 볼래요</span><span class="d">비북스 크루가 되어 하루 동안 매장을 열고 닫으며 손님을 맞고 책을 권해 봐요. 서점 주인이 되는 가장 빠른 체험이에요.</span></label>
         <label class="act"><input type="checkbox" name="act" value="클래스"><b>클래스 · 워크숍</b><span class="pick">해 볼래요</span><span class="d">내 재능으로 그림, 캘리그래피, 제본, 글쓰기 같은 수업을 열어요.</span></label>
         <label class="act"><input type="checkbox" name="act" value="굿즈"><b>굿즈 만들기</b><span class="pick">해 볼래요</span><span class="d">책갈피, 엽서, 스티커처럼 내 서점 이름을 건 굿즈를 만들어 서가에서 팔아요.</span></label>
         <label class="act"><input type="checkbox" name="act" value="점주 협업"><b>점주 협업</b><span class="pick">해 볼래요</span><span class="d">결이 맞는 이웃 점주와 공동 큐레이션, 함께 여는 모임, 서로의 SNS 소개를 해요.</span></label>
       </div>
-      <div class="note"><b>처음 해 보는 일도 괜찮아요</b> — 전시, 일일서점지기처럼 아직 정해진 신청서가 없는 활동은 비북스와 일정·방법을 함께 정해요. 여기 골라 두시면 비북스가 먼저 연락드릴게요.</div>
+      <div class="note"><b>처음 해 보는 일도 괜찮아요</b> — 전시, 크루처럼 따로 신청서가 없는 활동은 비북스와 일정·방법을 함께 정해요. 여기 골라 두시면 비북스가 먼저 연락드릴게요.</div>
     </div>
 
     <div class="block">
