@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bbooks.co.kr/bookseller/">
+<meta name="description" content="비북스 0.1평 서점 새 점주님이 직접 적어 가며 준비하는 시작 노트">
+<title>0.1평 서점 시작 노트 · 비북스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+  /* 새 점주가 휴대폰으로 읽고 적는 시작 노트 — 색은 점주 페이지·시작 가이드와 같은 계열 */
+  :root {
+    --bg: #f6f5f0; --paper: #ffffff; --ink: #1b241f; --muted: #5a6660; --faint: #87918b; --line: #e1ded5;
+    --accent: #2f5d50; --accent-ink: #ffffff; --accent-soft: #e2ece7; --amber: #95620f; --amber-soft: #f6ead3;
+    --field: #fbfaf6; --danger: #a33a2a;
+    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131815; --paper: #1b211d; --ink: #e7ece9; --muted: #a3ada7; --faint: #78827c; --line: #2a332e;
+      --accent: #84c3ad; --accent-ink: #0f1a15; --accent-soft: #203830; --amber: #e2aa57; --amber-soft: #382c19;
+      --field: #161c18; --danger: #f08a78; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 18px; padding-block: 32px 96px; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; line-height: 1.3; margin: 0; }
+  h1 { font-size: clamp(27px, 6vw, 36px); font-weight: 700; }
+  h2 { font-size: 24px; font-weight: 700; }
+  h3 { font-size: 18px; font-weight: 700; }
+  p { margin: 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+  .lede { color: var(--muted); font-size: 17px; max-width: 58ch; }
+  .sub { color: var(--muted); max-width: 62ch; }
+  header { display: grid; gap: 12px; }
+  .saved { font-size: 13px; color: var(--faint); }
+
+  /* 단계 이동 */
+  nav.steps { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+              margin: 22px -18px 0; padding: 8px 14px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  nav.steps::-webkit-scrollbar { display: none; }
+  nav.steps a { flex-shrink: 0; display: grid; gap: 2px; text-decoration: none; color: var(--muted); padding: 6px 10px 7px; border-radius: 10px; min-width: 92px; }
+  nav.steps a .n { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; }
+  nav.steps a .t { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  nav.steps a .bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  nav.steps a .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  nav.steps a[aria-current="step"] { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  nav.steps a[aria-current="step"] .n { color: var(--accent); }
+  nav.steps a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* 단계 화면 */
+  .step { display: none; padding-top: 30px; gap: 18px; scroll-margin-top: 64px; }
+  .step.on { display: grid; }
+  .step > .head { display: grid; gap: 8px; }
+  .step > .head .no { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+  .block { display: grid; gap: 12px; padding-top: 18px; scroll-margin-top: 72px; }
+  .block + .block { border-top: 1px solid var(--line); margin-top: 10px; }
+  .block > .bh { display: flex; align-items: baseline; gap: 10px; }
+  .block > .bh .k { font-size: 12.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 8px; white-space: nowrap; }
+
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+  .card ul, .card ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+  .card li::marker { color: var(--faint); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  .tag { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .note { font-size: 14.5px; background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; }
+  .note b { color: var(--amber); }
+  .perk { font-size: 15px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+  .perk b { color: var(--accent); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 600; font-size: 14.5px; text-decoration: none; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--accent); }
+  .btn.ghost { background: transparent; color: var(--muted); border-color: var(--line); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .facts div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+  .facts b { display: block; color: var(--ink); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+  .frame { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: 8px; display: grid; gap: 6px; }
+  .frame iframe { display: block; width: 100%; height: 460px; border: 0; border-radius: 10px; background: #fff; }
+  .frame.phone { border-radius: 26px; padding: 9px; max-width: 380px; justify-self: center; width: 100%; }
+  .frame.phone iframe { height: 600px; border-radius: 18px; background: #f7f4ee; }
+  .frame .cap { font-size: 12px; color: var(--faint); text-align: center; }
+
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+  .vs .card.after { border-color: var(--accent); }
+  .vs .card b.h { font-size: 13px; color: var(--muted); }
+  .vs .card.after b.h { color: var(--accent); }
+  .vs .arr { align-self: center; color: var(--faint); font-size: 20px; }
+  @media (max-width: 620px) { .vs { grid-template-columns: 1fr; } .vs .arr { justify-self: center; transform: rotate(90deg); } }
+  .big { font-size: clamp(20px, 4.6vw, 25px); font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .big em { font-style: normal; color: var(--accent); }
+
+  /* 해 보고 싶은 활동 고르기 */
+  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 620px) { .acts { grid-template-columns: 1fr; } }
+  .act { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; }
+  .act input { position: absolute; opacity: 0; pointer-events: none; }
+  .act b { font-size: 16.5px; }
+  .act .d { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; }
+  .act .pick { font-size: 12.5px; font-weight: 700; color: var(--faint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; align-self: start; white-space: nowrap; }
+  .act:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .act:has(input:checked) .pick { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .act:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* 입력 */
+  .form { display: grid; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .form > .fh { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+  .form > .fh::before { content: "✎"; color: var(--accent); }
+  .q { display: grid; gap: 6px; }
+  .q > label, .q > .ql { font-size: 14.5px; font-weight: 600; }
+  .q .help { font-size: 13.5px; color: var(--muted); margin-top: -2px; }
+  .req { font-size: 11.5px; font-weight: 700; color: var(--danger); margin-left: 4px; }
+  input[type=text], input[type=tel], input[type=email], input[type=url], input[type=number], input[type=date], select, textarea {
+    font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; min-width: 0;
+  }
+  textarea { min-height: 92px; resize: vertical; line-height: 1.6; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  .q.missing input, .q.missing textarea { border-color: var(--danger); }
+  .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 520px) { .row3.stack, .row2.stack { grid-template-columns: 1fr; } }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opts label { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .opts input { accent-color: var(--accent); margin: 0; width: 16px; height: 16px; }
+  .opts label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+  .opts label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .count { font-size: 12px; color: var(--faint); justify-self: end; margin-top: -4px; }
+  .unit { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+
+  .check { display: grid; gap: 8px; }
+  .check label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; cursor: pointer; font-size: 15px; }
+  .check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+  .check label:has(input:checked) { border-color: var(--accent); }
+
+  .table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  td.n { white-space: nowrap; font-weight: 600; }
+  ol.how { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 9px; font-size: 15px; }
+  ol.how li { counter-increment: s; position: relative; padding-left: 36px; }
+  ol.how li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 12.5px; display: grid; place-items: center; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+  .flow .s { font-weight: 700; padding: 1px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .flow .a { color: var(--faint); }
+
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+  /* 제출 */
+  .status { display: grid; gap: 8px; }
+  .status div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 15px; }
+  .status div > span:first-child { white-space: nowrap; }
+  .status .ok { color: var(--accent); font-weight: 700; font-size: 13.5px; }
+  .status .no { color: var(--danger); font-weight: 700; font-size: 13.5px; }
+  .status a { font-size: 13.5px; }
+  .preview { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .preview .barx { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px 10px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+  .preview pre { margin: 0; padding: 16px; white-space: pre-wrap; font-family: var(--sans); font-size: 14.5px; line-height: 1.75; max-height: 520px; overflow: auto; }
+  .sendbox { display: grid; gap: 12px; background: var(--paper); border: 1px solid var(--accent); border-radius: 16px; padding: 16px; }
+  .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.on { opacity: 1; }
+  footer { margin-top: 48px; color: var(--faint); font-size: 13px; display: grid; gap: 6px; }
+  footer button { font: inherit; font-size: 13px; color: var(--faint); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; justify-self: start; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  @media print { nav.steps, .pager, .links, .frame, footer button, .toast { display: none !important; } .step { display: grid !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">B.BOOKS · 0.1평 서점 · 새 점주님께</div>
+    <h1>0.1평 서점 시작 노트</h1>
+    <p class="lede">비북스에 오신 걸 환영해요. 읽고, 적고, 체크하면서 나만의 0.1평 서점을 준비하는 노트예요. 다 적으면 마지막 단계에서 <b>제출 파일</b>로 저장해 비북스에 보내 주세요.</p>
+    <p class="saved" id="saved">적은 내용은 이 기기에 자동으로 저장돼요. 나중에 다시 열어도 이어서 쓸 수 있어요.</p>
+  </header>
+
+  <nav class="steps" aria-label="단계">
+    <a href="#s1" data-step="s1"><span class="n">STEP 1</span><span class="t">웰컴</span><span class="bar"><i></i></span></a>
+    <a href="#s2" data-step="s2"><span class="n">STEP 2</span><span class="t">0.1평 점주</span><span class="bar"><i></i></span></a>
+    <a href="#s3" data-step="s3"><span class="n">STEP 3</span><span class="t">서점 준비</span><span class="bar"><i></i></span></a>
+    <a href="#s4" data-step="s4"><span class="n">STEP 4</span><span class="t">운영 페이지</span><span class="bar"><i></i></span></a>
+    <a href="#s5" data-step="s5"><span class="n">STEP 5</span><span class="t">제출하기</span><span class="bar"><i></i></span></a>
+  </nav>
+
+  <form id="f" autocomplete="on" onsubmit="return false">
+
+  <!-- ───────────── STEP 1 ───────────── -->
+  <section class="step" id="s1" data-title="웰컴">
+    <div class="head">
+      <span class="no">STEP 1 · 웰컴</span>
+      <h2>비북스에 오신 걸 환영해요</h2>
+      <p class="sub">비북스는 부천 원미동, 원미구청 맞은편 지하에 있는 <b>0.1평 공유서점</b>이에요. 서가 한 칸씩을 나눠 가진 점주들이 저마다의 취향으로 책을 고르고, 세상에서 가장 작은 서점들이 모여 하나의 동네책방이 됐어요.</p>
+    </div>
+
+    <div class="facts">
+      <div><b>로컬</b>『원미동 사람들』의 거리에 있는 동네책방</div>
+      <div><b>큐레이션</b>105칸, 칸마다 다른 주인과 취향</div>
+      <div><b>문화 공간</b>모임 · 북토크 · 밤샘 독서 · 마켓 · 대관</div>
+      <div><b>네트워크</b>점주와 작가, 이웃과 책방을 잇는 연결</div>
+    </div>
+    <div class="chips"><span>비모임</span><span>비톡스 · 작가와의 만남</span><span>밤밀온 · 밤샘 독서</span><span>원미동 사람들 독서클럽</span><span>비박스 · 북 &amp; 플리마켓</span><span>공간 대관</span></div>
+
+    <div class="block">
+      <div class="bh"><span class="k">둘러보기</span><h3>비북스 홈페이지를 먼저 구경해 보세요</h3></div>
+      <p class="sub">어떤 점주들이 어떤 서가를 꾸리고 있는지, 요즘 어떤 모임이 열리는지 보면 내 서점의 모습이 더 잘 그려져요.</p>
+      <div class="frame">
+        <iframe src="https://bbooks.co.kr/" title="비북스 홈페이지 (bbooks.co.kr)" loading="lazy"></iframe>
+        <div class="cap">bbooks.co.kr · 안에서 스크롤해 보세요</div>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://bbooks.co.kr/" target="_blank" rel="noopener" data-visit="v_home">홈페이지 크게 보기</a>
+        <a class="btn line" href="https://bbooks.co.kr/stores.html" target="_blank" rel="noopener" data-visit="v_stores">다른 점주님 서점 보기</a>
+        <a class="btn line" href="https://bbooks.co.kr/moim/" target="_blank" rel="noopener" data-visit="v_moim">이번 달 모임 보기</a>
+      </div>
+      <div class="check" data-q="둘러본 곳">
+        <label><input type="checkbox" name="visit" value="홈페이지" id="v_home"><span>홈페이지를 둘러봤어요</span></label>
+        <label><input type="checkbox" name="visit" value="다른 점주 서점" id="v_stores"><span>다른 점주님들의 서점과 SNS를 구경했어요</span></label>
+        <label><input type="checkbox" name="visit" value="비모임" id="v_moim"><span>이번 달 모임·행사를 살펴봤어요</span></label>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">적어 주세요</span><h3>점주님을 소개해 주세요</h3></div>
+      <div class="form">
+        <div class="row2 stack">
+          <div class="q" data-q="점주 이름/닉네임" data-req><label for="name">점주 이름 / 닉네임<span class="req">필수</span></label><input type="text" id="name" name="name" autocomplete="nickname" placeholder="실명 또는 닉네임"><span class="help">비북스에서 불리고 싶은 이름이면 돼요.</span></div>
+          <div class="q" data-q="서가 번호"><label for="shelf">서가 번호</label><input type="text" id="shelf" name="shelf" placeholder="예) B-23 · 모르면 비워 두세요"></div>
+        </div>
+        <div class="row2 stack">
+          <div class="q" data-q="휴대폰" data-req><label for="phone">휴대폰<span class="req">필수</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+          <div class="q" data-q="이메일"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" placeholder="입고·정산 알림을 받을 주소"></div>
+        </div>
+        <div class="q" data-q="비북스를 알게 된 경로">
+          <span class="ql">비북스를 어떻게 알게 되셨어요?</span>
+          <div class="opts">
+            <label><input type="radio" name="from" value="지인 소개">지인 소개</label>
+            <label><input type="radio" name="from" value="매장 방문">매장 방문</label>
+            <label><input type="radio" name="from" value="모임·행사 참여">모임·행사 참여</label>
+            <label><input type="radio" name="from" value="인스타그램">인스타그램</label>
+            <label><input type="radio" name="from" value="기사·검색">기사·검색</label>
+            <label><input type="radio" name="from" value="기타">기타</label>
+          </div>
+        </div>
+        <div class="q" data-q="비북스에서 기대하는 것">
+          <label for="hope">비북스에서 가장 기대되는 건 무엇인가요?</label>
+          <textarea id="hope" name="hope" placeholder="예) 내가 고른 책이 누군가에게 닿는 경험, 책 좋아하는 이웃 만나기"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="pager"><span></span><a class="btn" href="#s2">다음 · 0.1평 점주란 →</a></div>
+  </section>
+
+  <!-- ───────────── STEP 2 ───────────── -->
+  <section class="step" id="s2" data-title="0.1평 점주가 된다는 것">
+    <div class="head">
+      <span class="no">STEP 2 · 0.1평 점주가 된다는 것</span>
+      <h2>서가 한 칸이 아니라, 서점 하나예요</h2>
+    </div>
+    <p class="big">0.1평 점주는 책장 한 칸을 빌리는 사람이 아니라 <em>0.1평짜리 서점을 운영하는 서점 주인</em>이에요.</p>
+
+    <div class="vs">
+      <div class="card"><b class="h">책장을 빌린다면</b><ul><li>남는 책을 꽂아 두는 자리</li><li>팔리면 좋고, 안 팔려도 그만</li><li>혼자 하는 일</li></ul></div>
+      <div class="arr">→</div>
+      <div class="card after"><b class="h">0.1평 서점을 연다면</b><ul><li>이름과 컨셉이 있는 나만의 서점</li><li>손님을 생각하며 고르고 바꾸는 큐레이션</li><li>모임·행사·전시로 사람을 만나는 곳</li><li>105명의 동료 서점 주인과 함께</li></ul></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><span class="tag">비북스가 맡아요</span><ul><li>매장 운영과 손님 응대, 계산(토스 포스)</li><li>판매 기록, 월 정산, 재고 관리</li><li>모임·행사 공간과 신청·입금 관리</li><li>홈페이지·인스타그램으로 함께 홍보</li></ul></div>
+      <div class="card"><span class="tag">점주님이 해요</span><ul><li>서점의 이름과 컨셉 정하기</li><li>책·굿즈 고르고 입고하기</li><li>서가를 계절과 이야기에 맞게 바꾸기</li><li>SNS와 모임으로 내 서점 알리기</li></ul></div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">고르기</span><h3>비북스에서 해 볼 수 있는 것들</h3></div>
+      <p class="sub">서점 주인이 할 수 있는 일은 비북스에서 대부분 시도하고 체험해 볼 수 있어요. 해 보고 싶은 것을 눌러 골라 주세요. 여러 개 골라도 돼요.</p>
+      <div class="acts" data-q="해 보고 싶은 활동">
+        <label class="act"><input type="checkbox" name="act" value="큐레이션"><b>큐레이션</b><span class="pick">해 볼래요</span><span class="d">이달의 책, 계절 테마, 한 작가 특집처럼 서가 전체를 하나의 이야기로 꾸며요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="모임"><b>모임</b><span class="pick">해 볼래요</span><span class="d">독서모임, 필사, 글쓰기, 만들기 모임을 비모임으로 열어요. 신청·입금·안내는 비북스가 도와요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="북토크"><b>북토크 · 작가와의 만남</b><span class="pick">해 볼래요</span><span class="d">좋아하는 작가를 초대하거나, 내가 쓴 책으로 직접 이야기해요. 계단 좌석은 20명까지 앉아요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="전시"><b>전시</b><span class="pick">해 볼래요</span><span class="d">그림, 사진, 손글씨, 책 표지처럼 내 서가 주제와 이어지는 작은 전시를 열어요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="행사"><b>행사 · 낭독회</b><span class="pick">해 볼래요</span><span class="d">밤샘 독서, 낭독회, 작은 공연, 출간 기념회처럼 하루짜리 행사를 기획해요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="마켓"><b>마켓</b><span class="pick">해 볼래요</span><span class="d">북 &amp; 플리마켓 비박스데이에 셀러로 부스를 열어요. 행사 판매는 끝나면 바로 정산돼요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="일일서점지기"><b>일일서점지기</b><span class="pick">해 볼래요</span><span class="d">하루 동안 비북스 매장을 지키며 손님을 맞고 책을 권해 봐요. 서점 주인이 되는 가장 빠른 체험이에요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="클래스"><b>클래스 · 워크숍</b><span class="pick">해 볼래요</span><span class="d">내 재능으로 그림, 캘리그래피, 제본, 글쓰기 같은 수업을 열어요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="굿즈"><b>굿즈 만들기</b><span class="pick">해 볼래요</span><span class="d">책갈피, 엽서, 스티커처럼 내 서점 이름을 건 굿즈를 만들어 서가에서 팔아요.</span></label>
+        <label class="act"><input type="checkbox" name="act" value="점주 협업"><b>점주 협업</b><span class="pick">해 볼래요</span><span class="d">결이 맞는 이웃 점주와 공동 큐레이션, 함께 여는 모임, 서로의 SNS 소개를 해요.</span></label>
+      </div>
+      <div class="note"><b>처음 해 보는 일도 괜찮아요</b> — 전시, 일일서점지기처럼 아직 정해진 신청서가 없는 활동은 비북스와 일정·방법을 함께 정해요. 여기 골라 두시면 비북스가 먼저 연락드릴게요.</div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">적어 주세요</span><h3>내 서점에서 해 보고 싶은 것</h3></div>
+      <div class="form">
+        <div class="q" data-q="가장 먼저 해 보고 싶은 것">
+          <label for="first_try">가장 먼저 해 보고 싶은 걸 구체적으로 적어 주세요</label>
+          <textarea id="first_try" name="first_try" placeholder="예) 매달 둘째 주 토요일 오전에 시집 한 권을 같이 읽는 작은 모임"></textarea>
+        </div>
+        <div class="q" data-q="활동할 수 있는 시간">
+          <span class="ql">비북스에 올 수 있는 시간대</span>
+          <div class="opts">
+            <label><input type="checkbox" name="time" value="평일 낮">평일 낮</label>
+            <label><input type="checkbox" name="time" value="평일 저녁">평일 저녁</label>
+            <label><input type="checkbox" name="time" value="토요일">토요일</label>
+            <label><input type="checkbox" name="time" value="일요일">일요일</label>
+            <label><input type="checkbox" name="time" value="아직 모르겠어요">아직 모르겠어요</label>
+          </div>
+        </div>
+        <div class="q" data-q="나눌 수 있는 재능·경험">
+          <label for="talent">나눌 수 있는 재능이나 경험이 있나요?</label>
+          <textarea id="talent" name="talent" placeholder="예) 그림책 작가, 디자인, 사진, 상담, 외국어, 악기, 오랜 독서모임 진행 경험"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#s1">← 웰컴</a><a class="btn" href="#s3">다음 · 서점 준비 →</a></div>
+  </section>
+
+  <!-- ───────────── STEP 3 ───────────── -->
+  <section class="step" id="s3" data-title="0.1평 서점 준비">
+    <div class="head">
+      <span class="no">STEP 3 · 0.1평 서점 준비</span>
+      <h2>나만의 0.1평 서점을 준비해요</h2>
+      <p class="sub">컨셉 → 이름 → 첫 입고 → SNS 순서로 적어 보세요. 정답은 없어요. 지금 떠오르는 만큼 적고, 운영하면서 얼마든지 바꿔도 돼요.</p>
+    </div>
+    <div class="links">
+      <a class="btn ghost" href="#b-concept">① 컨셉</a><a class="btn ghost" href="#b-name">② 이름</a><a class="btn ghost" href="#b-stock">③ 첫 입고</a><a class="btn ghost" href="#b-sns">④ SNS</a><a class="btn ghost" href="#b-etc">⑤ 기타 준비</a>
+    </div>
+
+    <div class="block" id="b-concept">
+      <div class="bh"><span class="k">①</span><h3>서점 컨셉 정하기</h3></div>
+      <p class="sub">0.1평에는 모든 책을 둘 수 없어요. 그래서 오히려 <b>무엇을 두지 않을지</b>가 서점을 만들어요. 아래 질문에 답하다 보면 컨셉이 보여요.</p>
+      <div class="grid3">
+        <div class="card"><span class="tag">나에게서 출발</span><p style="font-size:15px">내가 남보다 오래, 깊이 좋아해 온 것은 무엇인가요?</p></div>
+        <div class="card"><span class="tag">손님 한 명 상상</span><p style="font-size:15px">내 서가 앞에 멈춰 설 사람은 누구이고, 무엇을 찾고 있나요?</p></div>
+        <div class="card"><span class="tag">한 문장으로</span><p style="font-size:15px">“여기는 ○○한 사람을 위한 ○○ 서점이에요.”</p></div>
+      </div>
+      <div class="form">
+        <div class="q" data-q="컨셉 키워드" data-req>
+          <span class="ql">내 서점을 나타내는 키워드 3개<span class="req">1개 이상 필수</span></span>
+          <div class="row3"><input type="text" name="kw1" aria-label="키워드 1" placeholder="예) 여행"><input type="text" name="kw2" aria-label="키워드 2" placeholder="예) 혼자"><input type="text" name="kw3" aria-label="키워드 3" placeholder="예) 걷기"></div>
+        </div>
+        <div class="q" data-q="한 줄 소개" data-req>
+          <label for="oneline">한 줄 소개<span class="req">필수</span></label>
+          <input type="text" id="oneline" name="oneline" maxlength="60" placeholder="예) 혼자 떠나는 사람을 위한 걷기와 여행의 책들">
+          <span class="count" data-count="oneline">0 / 60</span>
+          <span class="help">점주 페이지·홈페이지 서점 소개에 쓰일 수 있어요.</span>
+        </div>
+        <div class="q" data-q="이런 손님이 왔으면">
+          <label for="reader">이런 손님이 내 서가 앞에 멈췄으면 해요</label>
+          <textarea id="reader" name="reader" placeholder="예) 퇴근길에 잠깐 들른 30대 직장인, 다음 휴가를 꿈꾸는 사람"></textarea>
+        </div>
+        <div class="q" data-q="서가 분위기">
+          <span class="ql">서가 분위기</span>
+          <div class="opts">
+            <label><input type="checkbox" name="mood" value="따뜻한">따뜻한</label>
+            <label><input type="checkbox" name="mood" value="차분한">차분한</label>
+            <label><input type="checkbox" name="mood" value="유쾌한">유쾌한</label>
+            <label><input type="checkbox" name="mood" value="낯선·실험적인">낯선·실험적인</label>
+            <label><input type="checkbox" name="mood" value="빈티지">빈티지</label>
+            <label><input type="checkbox" name="mood" value="아이와 함께">아이와 함께</label>
+            <label><input type="checkbox" name="mood" value="깊이 있는">깊이 있는</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block" id="b-name">
+      <div class="bh"><span class="k">②</span><h3>서점 이름 정하기</h3></div>
+      <p class="sub">서점 이름은 점주 페이지, 비북스 홈페이지, 매장 포스, 정산 안내에 모두 쓰여요.</p>
+      <div class="card"><ul>
+        <li><b>소리 내어 불러 보세요.</b> 손님이 친구에게 “○○ 서점 가 봤어?”라고 말하기 쉬운가요?</li>
+        <li><b>컨셉이 살짝 보이면 좋아요.</b> 다 설명하지 않아도, 궁금하게 만드는 이름이 오래 기억돼요.</li>
+        <li><b>겹치지 않게.</b> <a href="https://bbooks.co.kr/stores.html" target="_blank" rel="noopener">다른 점주님 서점 이름</a>과 비슷하지 않은지 확인해 주세요.</li>
+        <li><b>SNS 계정 이름과 맞추면</b> 손님이 찾아오기 쉬워요.</li>
+      </ul></div>
+      <div class="form">
+        <div class="q" data-q="서점 이름 후보" data-req>
+          <span class="ql">이름 후보 (마음에 드는 순서대로)<span class="req">1개 이상 필수</span></span>
+          <div class="row3 stack"><input type="text" name="nm1" aria-label="이름 후보 1" placeholder="1순위"><input type="text" name="nm2" aria-label="이름 후보 2" placeholder="2순위"><input type="text" name="nm3" aria-label="이름 후보 3" placeholder="3순위"></div>
+        </div>
+        <div class="q" data-q="이름에 담은 뜻">
+          <label for="nm_why">이름에 담은 뜻</label>
+          <textarea id="nm_why" name="nm_why" placeholder="손님에게 이름을 소개한다면 어떻게 말하고 싶나요?"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="block" id="b-stock">
+      <div class="bh"><span class="k">③</span><h3>첫 입고 준비하기</h3></div>
+      <p class="sub">서가에는 새책, 중고책, 굿즈를 함께 둘 수 있어요. 상품마다 입고 방식을 고를 수 있고, 방식에 따라 수수료와 정산이 달라요.</p>
+      <div class="grid3">
+        <div class="card"><span class="tag">새책</span><ul><li>도서정가제에 따라 정가로 판매</li><li>직접 가져오거나, 비북스 도매주문(정가 80%)으로 들일 수 있어요</li></ul></div>
+        <div class="card"><span class="tag">중고책</span><ul><li>희망 판매가를 정해 판매</li><li>내 책장의 책으로 부담 없이 시작하기 좋아요</li></ul></div>
+        <div class="card"><span class="tag">굿즈</span><ul><li>희망 판매가를 정해 판매</li><li>책갈피·엽서처럼 서점 컨셉을 보여 주는 소품</li></ul></div>
+      </div>
+      <div class="table"><table>
+        <thead><tr><th>구분</th><th>입고 방식</th><th>판매가</th><th>점주님 정산</th></tr></thead>
+        <tbody>
+          <tr><td class="n">새책</td><td>직접 입고</td><td>정가</td><td>판매되면 정가의 90%</td></tr>
+          <tr><td class="n">새책</td><td>도매주문</td><td>정가</td><td>입고 때 정가의 80%로 구매 → 판매되면 판매가 전액</td></tr>
+          <tr><td class="n">중고 · 굿즈</td><td>직접 입고</td><td>희망 판매가</td><td>판매되면 판매가의 85%</td></tr>
+        </tbody>
+      </table></div>
+      <div class="perk"><b>첫 입고 팁</b> — 처음부터 가득 채우기보다, 컨셉을 가장 잘 보여 주는 책 몇 권으로 시작해 손님 반응을 보며 늘려 가세요. 실제 입고는 STEP 4의 개인 링크 → 입고 요청으로 보내요. 여기에는 계획만 적어 주세요.</div>
+      <div class="form">
+        <div class="q" data-q="첫 입고 예상 수량">
+          <span class="ql">첫 입고 예상 수량</span>
+          <div class="row3">
+            <label class="unit"><input type="number" name="cnt_new" min="0" inputmode="numeric" aria-label="새책 권수" placeholder="새책">권</label>
+            <label class="unit"><input type="number" name="cnt_used" min="0" inputmode="numeric" aria-label="중고책 권수" placeholder="중고">권</label>
+            <label class="unit"><input type="number" name="cnt_goods" min="0" inputmode="numeric" aria-label="굿즈 개수" placeholder="굿즈">개</label>
+          </div>
+        </div>
+        <div class="q" data-q="주로 쓸 입고 방식">
+          <span class="ql">주로 쓸 입고 방식</span>
+          <div class="opts">
+            <label><input type="checkbox" name="how_in" value="직접 입고">직접 입고 (가진 책·굿즈)</label>
+            <label><input type="checkbox" name="how_in" value="도매주문">도매주문 (비북스가 새책 주문)</label>
+            <label><input type="checkbox" name="how_in" value="아직 모르겠어요">아직 모르겠어요</label>
+          </div>
+        </div>
+        <div class="q" data-q="첫 입고 희망일">
+          <label for="in_date">첫 입고 희망일</label>
+          <input type="date" id="in_date" name="in_date" style="max-width:240px">
+        </div>
+        <div class="q" data-q="첫 서가에 꼭 둘 책">
+          <label for="must_books">첫 서가에 꼭 두고 싶은 책</label>
+          <textarea id="must_books" name="must_books" placeholder="한 줄에 한 권씩 · 제목 / 저자&#10;예) 걷기의 인문학 / 리베카 솔닛"></textarea>
+        </div>
+        <div class="q" data-q="굿즈 계획">
+          <label for="goods">굿즈 계획</label>
+          <textarea id="goods" name="goods" placeholder="예) 서점 이름을 넣은 책갈피 30장, 직접 그린 엽서 3종"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="block" id="b-sns">
+      <div class="bh"><span class="k">④</span><h3>SNS로 알리고 콘텐츠 쌓기</h3></div>
+      <p class="sub">0.1평 서점의 진짜 매장은 SNS이기도 해요. 손님은 서가 앞에 서기 전에 피드에서 먼저 서점을 만나요. 꾸준히 쌓인 게시물이 곧 서점의 얼굴이 돼요.</p>
+      <div class="grid2">
+        <div class="card"><span class="tag">올려 볼 만한 이야기</span><ul>
+          <li>첫 서가 공개 — 빈 칸에서 채워지기까지</li>
+          <li>이번 주 새로 들어온 책과 고른 이유</li>
+          <li>팔려 나간 책 — 어떤 손님에게 갔을지</li>
+          <li>책 속 한 문장 카드</li>
+          <li>모임·행사 예고와 후기</li>
+        </ul></div>
+        <div class="card"><span class="tag">함께 키우는 법</span><ul>
+          <li>비북스 인스타그램 <b>@b_books2026</b>을 태그하면 함께 알려요</li>
+          <li><a href="https://bbooks.co.kr/stores.html" target="_blank" rel="noopener">점주 SNS 연결 페이지</a>에서 다른 점주님을 팔로우하고 서로 응원해요</li>
+          <li>계정 이름을 서점 이름과 맞추면 찾기 쉬워요</li>
+          <li>많이보다 꾸준히 — 일주일에 한 번이라도 정해진 요일에</li>
+        </ul></div>
+      </div>
+      <div class="form">
+        <div class="q" data-q="운영할 SNS 채널">
+          <span class="ql">운영할 SNS 채널</span>
+          <div class="opts">
+            <label><input type="checkbox" name="sns" value="인스타그램">인스타그램</label>
+            <label><input type="checkbox" name="sns" value="블로그">블로그</label>
+            <label><input type="checkbox" name="sns" value="스레드">스레드</label>
+            <label><input type="checkbox" name="sns" value="유튜브">유튜브</label>
+            <label><input type="checkbox" name="sns" value="아직 없어요">아직 없어요</label>
+          </div>
+        </div>
+        <div class="q" data-q="SNS 계정 주소">
+          <label for="sns_url">계정 주소나 아이디</label>
+          <input type="text" id="sns_url" name="sns_url" placeholder="예) @my_tiny_bookshop 또는 https://…">
+        </div>
+        <div class="q" data-q="점주 SNS 연결 페이지 게재">
+          <span class="ql">비북스 홈페이지 점주 SNS 연결 페이지에 내 계정을 올려도 될까요?</span>
+          <div class="opts">
+            <label><input type="radio" name="sns_ok" value="네, 올려 주세요">네, 올려 주세요</label>
+            <label><input type="radio" name="sns_ok" value="아직은 괜찮아요">아직은 괜찮아요</label>
+          </div>
+        </div>
+        <div class="q" data-q="올리기 목표">
+          <span class="ql">게시 목표</span>
+          <div class="opts">
+            <label><input type="radio" name="sns_freq" value="주 1회">주 1회</label>
+            <label><input type="radio" name="sns_freq" value="주 2~3회">주 2~3회</label>
+            <label><input type="radio" name="sns_freq" value="거의 매일">거의 매일</label>
+            <label><input type="radio" name="sns_freq" value="생각 중">생각 중</label>
+          </div>
+        </div>
+        <div class="q" data-q="첫 달 콘텐츠 계획">
+          <label for="sns_plan">첫 달에 올릴 콘텐츠</label>
+          <textarea id="sns_plan" name="sns_plan" placeholder="예) 1주: 서점 이름 공개 / 2주: 첫 서가 사진 / 3주: 이 책을 고른 이유 / 4주: 첫 판매 이야기"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="block" id="b-etc">
+      <div class="bh"><span class="k">⑤</span><h3>기타 준비</h3></div>
+      <div class="check" data-q="준비 체크">
+        <label><input type="checkbox" name="prep" value="서가 소개 카드"><span><b>서가 소개 카드</b> — 서점 이름과 한 줄 소개, SNS 주소를 적은 작은 카드를 서가에 두면 손님이 기억해요.</span></label>
+        <label><input type="checkbox" name="prep" value="책 추천 메모"><span><b>책 추천 메모</b> — 책마다 짧은 손글씨 추천 한 줄이 가장 힘이 세요.</span></label>
+        <label><input type="checkbox" name="prep" value="첫 서가 사진"><span><b>첫 서가 사진</b> — 진열을 마치면 사진을 남겨 두세요. 첫 게시물이 되고, 나중에 바뀐 모습과 비교하는 재미도 있어요.</span></label>
+        <label><input type="checkbox" name="prep" value="바꾸는 주기 정하기"><span><b>바꾸는 주기 정하기</b> — 한 달에 한 번이라도 진열을 바꾸면 다시 들르는 손님이 생겨요.</span></label>
+      </div>
+      <div class="form">
+        <div class="q" data-q="서가 꾸미기 계획">
+          <label for="deco">서가를 어떻게 꾸미고 싶나요?</label>
+          <textarea id="deco" name="deco" placeholder="예) 작은 지도 엽서를 배경으로, 책마다 여행지 메모 붙이기"></textarea>
+        </div>
+        <div class="q" data-q="비북스에 부탁하고 싶은 것">
+          <label for="ask">비북스에 부탁하거나 상의하고 싶은 것</label>
+          <textarea id="ask" name="ask" placeholder="예) 첫 입고 때 진열 도움, 모임 날짜 상의, 도매주문 가능 여부 확인"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#s2">← 0.1평 점주</a><a class="btn" href="#s4">다음 · 운영 페이지 →</a></div>
+  </section>
+
+  <!-- ───────────── STEP 4 ───────────── -->
+  <section class="step" id="s4" data-title="점주 운영 페이지 사용법">
+    <div class="head">
+      <span class="no">STEP 4 · 점주 운영 페이지</span>
+      <h2>개인 링크 하나로 서점을 운영해요</h2>
+      <p class="sub">점주님은 비북스가 보내 드리는 <b>개인 링크</b>에서 재고, 판매, 정산을 확인하고 입고·출고·재고 수정을 요청해요. 로그인은 필요 없고, 기록은 비북스가 통합 장부에 모두 남겨요. 아래 예시 화면을 눌러 미리 둘러보세요.</p>
+    </div>
+    <div class="frame phone">
+      <iframe src="https://yonghee0330.github.io/bbooks-owner-guide/demo.html" title="점주 페이지 예시 화면 (가상 데이터)" loading="lazy"></iframe>
+      <div class="cap">예시 화면 · 가상의 서가 데이터 · 눌러서 둘러보세요</div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">0</span><h3>링크 받고 알림 등록하기</h3></div>
+      <ol class="how">
+        <li>비북스가 점주님 전용 링크를 보내 드려요. 휴대폰 홈 화면에 추가해 두면 앱처럼 쓸 수 있어요. (아이폰 사파리: 공유 → 홈 화면에 추가 · 안드로이드 크롬: ⋮ → 홈 화면에 추가)</li>
+        <li>링크를 아는 사람은 누구나 내 서가를 볼 수 있어요. 다른 분께 공유하지 마시고, 잃어버리면 비북스에 말씀해 주세요. 새 링크를 드리고 예전 링크는 막아 드려요.</li>
+        <li>알림 메일을 등록하면 입고 진행, 출고 반영, 월 정산 소식을 메일로 받아요.</li>
+      </ol>
+      <div class="links"><a class="btn line" href="https://script.google.com/macros/s/AKfycbxllxFNt4rbOgA8xXxDMGywOWpv9beYOFIxma7bP7lh1zqAQ1lROxUfYdMZfGLYnNcF/exec?view=email" target="_blank" rel="noopener">알림 메일 등록하기</a></div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">1</span><h3>입고 요청 · 주문</h3></div>
+      <div class="grid3">
+        <div class="card"><span class="tag">직접 입고</span><ul><li>내 책·굿즈를 가져와 진열</li><li>새책·중고·굿즈 모두</li><li>입고할 때 내는 돈 없음</li></ul></div>
+        <div class="card"><span class="tag">도매주문</span><ul><li>비북스가 새책을 주문해 진열</li><li>입고 때 정가의 80% 결제 (송금 또는 적립금)</li><li>팔리면 판매가 전액 정산</li></ul></div>
+        <div class="card"><span class="tag">개인 주문</span><ul><li>내가 가져갈 책을 비북스가 주문</li><li>정가의 80% 결제, 새책만</li><li>서가·재고·정산에 들어가지 않아요</li></ul></div>
+      </div>
+      <ol class="how">
+        <li>개인 링크 → <b>요청</b> 탭 → <b>입고 요청</b>을 눌러요.</li>
+        <li>책 찾기에 제목·저자·ISBN을 적고 검색해 <b>담기</b>를 눌러요. 정가·저자·출판사가 자동으로 채워져요. 검색에 없는 책이나 굿즈는 <b>직접 입력 추가</b>로 넣어요.</li>
+        <li>상품마다 구분(새책·중고·굿즈), 입고 방식, 수량을 골라요. 중고·굿즈는 판매 희망가를 적어요.</li>
+        <li>품절·절판 표시가 있는 책은 도매주문·개인 주문을 할 수 없어요. 가지고 계신 책이면 직접 입고로 보내 주세요.</li>
+        <li>도매주문·개인 주문이 있으면 예상 결제 금액이 보여요. 송금 또는 적립금 사용을 고르고 <b>입고 요청 보내기</b>를 눌러요.</li>
+      </ol>
+      <div class="flow"><span>보낸 요청 상태</span><span class="s">대기</span><span class="a">→</span><span class="s">승인</span><span class="a">→</span><span class="s">입고완료</span><span style="color:var(--muted)">· 입고완료가 되면 재고 탭에 나타나고 판매가 시작돼요</span></div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">2</span><h3>재고 확인 · 출고 · 재고 수정</h3></div>
+      <div class="table"><table>
+        <thead><tr><th>할 일</th><th>이럴 때</th><th>요청 탭에서 적는 것</th></tr></thead>
+        <tbody>
+          <tr><td class="n">재고 보기</td><td>지금 서가에 무엇이 몇 개 있는지</td><td>재고 탭에서 검색 · 상품을 누르면 입고·판매 이력</td></tr>
+          <tr><td class="n">출고 요청</td><td>상품을 회수하거나 서가에서 뺄 때</td><td>빼 갈 개수 (예: 2개 회수 → 2)</td></tr>
+          <tr><td class="n">재고 수정</td><td>페이지 수량이 실제 서가와 다를 때</td><td>실제로 있는 개수 (예: 페이지 5개, 실제 3개 → 3)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><b>직접 회수하셨어도</b> 출고 요청을 꼭 남겨 주세요. 그래야 재고와 정산이 맞아요. 중고·굿즈 판매가를 바꾸고 싶으면 비북스에 말씀해 주세요. 매장 포스 가격도 함께 바꿔야 해서 비북스가 처리해요.</div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">3</span><h3>판매와 월별 정산</h3></div>
+      <ol class="how">
+        <li>손님은 비북스 계산대에서 결제해요. 점주님이 매장에 없어도 판매돼요.</li>
+        <li>판매 기록은 매주 점주 페이지에 반영돼요. 판매 내역 탭에서 달을 고르면 판매일, 수량, 판매가, 정산액이 보여요.</li>
+        <li>매달 <b>말일에 마감</b>하고 <b>다음 달 초에 정산</b>해요. 정산금은 기본으로 <b>비북스 적립금</b>으로 넣어 드려요. 계좌로 받고 싶을 때는 그때그때 송금을 요청해 주세요.</li>
+        <li>손님이 할인이나 적립금을 써도 점주님 정산은 할인 전 판매가로 계산해요. 할인분은 비북스가 부담해요.</li>
+      </ol>
+      <div class="table"><table>
+        <thead><tr><th>구분</th><th>비북스 수수료</th><th>점주님 정산</th></tr></thead>
+        <tbody>
+          <tr><td class="n">새책 · 직접 입고</td><td>판매 후 10%</td><td>정가의 90%</td></tr>
+          <tr><td class="n">새책 · 도매주문</td><td>입고 때 정가의 80%에 구매</td><td>판매되면 판매가 전액</td></tr>
+          <tr><td class="n">중고 · 굿즈</td><td>판매 후 15%</td><td>판매가의 85%</td></tr>
+          <tr><td class="n">비박스(행사) 판매</td><td>10%</td><td>판매가의 90% · 행사 후 바로</td></tr>
+        </tbody>
+      </table></div>
+      <div class="perk"><b>예시</b> — 정가 15,000원 새책을 직접 입고해 1권 팔리면 13,500원, 5,000원 굿즈 1개가 팔리면 4,250원이 정산돼요.</div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">4</span><h3>기타 알아 둘 것</h3></div>
+      <div class="card"><ul>
+        <li><b>링크가 안 열려요</b> — 카카오톡 안에서 누르면 “이동 중”에서 멈출 때가 있어요. 링크를 길게 눌러 복사해 사파리나 크롬에 붙여 넣어 주세요.</li>
+        <li><b>오늘 팔린 책이 안 보여요</b> — 판매는 매주 반영돼요. 일주일이 지나도 안 보이면 알려 주세요.</li>
+        <li><b>요청을 취소하고 싶어요</b> — 비북스에 말씀해 주시면 정리해 드려요.</li>
+        <li><b>모임 열기·공간 대관</b>은 <a href="https://bbooks.co.kr/moim/" target="_blank" rel="noopener">비모임 페이지</a>에서 신청해요. 자세한 내용은 <a href="https://yonghee0330.github.io/bbooks-owner-guide/start.html#part2" target="_blank" rel="noopener">시작 가이드 PART 2</a>에 있어요.</li>
+      </ul></div>
+      <div class="links"><a class="btn ghost" href="https://yonghee0330.github.io/bbooks-owner-guide/" target="_blank" rel="noopener">운영 페이지 안내 전체 보기</a><a class="btn ghost" href="https://yonghee0330.github.io/bbooks-owner-guide/start.html" target="_blank" rel="noopener">점주 시작 가이드 전체 보기</a></div>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="k">적어 주세요</span><h3>확인하고 정해 주세요</h3></div>
+      <div class="form">
+        <div class="check" data-q="사용법 확인">
+          <label><input type="checkbox" name="learn" value="입고 요청·주문"><span>입고 요청과 세 가지 입고 방식을 이해했어요</span></label>
+          <label><input type="checkbox" name="learn" value="출고·재고 수정"><span>회수하면 출고 요청, 수량이 다르면 재고 수정을 보내요</span></label>
+          <label><input type="checkbox" name="learn" value="월별 정산"><span>말일 마감, 다음 달 초 적립금 정산을 이해했어요</span></label>
+          <label><input type="checkbox" name="learn" value="링크 보안"><span>개인 링크는 다른 사람에게 공유하지 않을게요</span></label>
+        </div>
+        <div class="q" data-q="정산 받는 방식">
+          <span class="ql">정산금은 어떻게 받으실 건가요?</span>
+          <div class="opts">
+            <label><input type="radio" name="payout" value="적립금으로 받을게요">적립금으로 받을게요 (기본)</label>
+            <label><input type="radio" name="payout" value="필요할 때 송금 요청할게요">필요할 때 송금 요청할게요</label>
+          </div>
+          <span class="help">계좌번호는 여기에 적지 마세요. 송금이 필요할 때 비북스에 따로 알려 주세요.</span>
+        </div>
+        <div class="q" data-q="궁금한 점">
+          <label for="question">운영 페이지나 정산에 대해 궁금한 점</label>
+          <textarea id="question" name="question" placeholder="궁금한 걸 적어 주시면 첫 안내 때 함께 설명드릴게요."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#s3">← 서점 준비</a><a class="btn" href="#s5">다음 · 제출하기 →</a></div>
+  </section>
+
+  <!-- ───────────── STEP 5 ───────────── -->
+  <section class="step" id="s5" data-title="제출하기">
+    <div class="head">
+      <span class="no">STEP 5 · 제출하기</span>
+      <h2>다 적으셨나요? 파일로 저장해 제출해 주세요</h2>
+      <p class="sub">적은 내용을 파일 하나로 저장해 비북스 카카오톡 채널로 보내면 제출이 끝나요. 비북스가 확인하고 개인 링크와 첫 입고 일정을 안내해 드려요.</p>
+    </div>
+    <div class="status" id="status"></div>
+
+    <div class="sendbox">
+      <ol class="how">
+        <li><b>제출 파일 저장하기</b>를 눌러요. 휴대폰에서는 공유 창이 열리니 <b>카카오톡</b> → <b>비북스 채널</b>을 골라 바로 보내면 돼요.</li>
+        <li>공유 창이 열리지 않으면 파일이 기기에 저장돼요. 비북스 카카오톡 채널 대화방에서 <b>＋ → 파일</b>로 저장된 파일을 골라 보내 주세요.</li>
+        <li>보낸 뒤에도 이 노트는 그대로 남아 있어요. 고칠 게 생기면 고쳐서 다시 저장해 보내 주세요.</li>
+      </ol>
+      <div class="links">
+        <button type="button" class="btn" id="submitFile">제출 파일 저장하기</button>
+        <button type="button" class="btn line" id="copy">내용 복사하기</button>
+        <button type="button" class="btn ghost" id="print">인쇄 · PDF</button>
+      </div>
+      <p class="saved" id="sentAt"></p>
+    </div>
+
+    <div class="preview">
+      <div class="barx"><span>제출 파일에 담길 내용</span><span id="fname" style="color:var(--faint);font-size:12.5px"></span></div>
+      <pre id="out"></pre>
+    </div>
+    <div class="note"><b>제출하기 전까지 비북스는 내용을 볼 수 없어요</b> — 적은 내용은 이 기기에만 저장돼요. 공용 컴퓨터에서 적으셨다면 제출한 뒤 맨 아래 <b>적은 내용 지우기</b>를 눌러 주세요.</div>
+    <div class="pager"><a class="btn ghost" href="#s4">← 운영 페이지</a><span></span></div>
+  </section>
+  </form>
+
+  <footer>
+    <span>비북스 0.1평 서점 · 궁금한 점은 비북스 카카오톡 채널이나 인스타그램 @b_books2026으로 편하게 물어봐 주세요.</span>
+    <button type="button" id="reset">적은 내용 지우기</button>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var KEY = 'bbooks-onboarding-v1';
+  var SENT_KEY = KEY + '-sent';
+  var form = document.getElementById('f');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.steps a'));
+  var savedEl = document.getElementById('saved');
+  var toastEl = document.getElementById('toast');
+
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.classList.remove('on'); }, 1800);
+  }
+
+  /* ── 저장 · 불러오기 ── */
+  function collect() {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if (el.type === 'checkbox') { if (!data[el.name]) data[el.name] = []; if (el.checked) data[el.name].push(el.value); }
+      else if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
+      else data[el.name] = el.value;
+    });
+    return data;
+  }
+  function restore(data) {
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || !(el.name in data)) return;
+      var v = data[el.name];
+      if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.indexOf(el.value) >= 0;
+      else if (el.type === 'radio') el.checked = v === el.value;
+      else el.value = v;
+    });
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ at: new Date().toISOString(), data: collect() }));
+      savedEl.textContent = '자동 저장됨 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' · 이 기기에만 저장돼요';
+    } catch (e) { savedEl.textContent = '이 브라우저에서는 자동 저장이 되지 않아요. 다 적은 뒤 바로 보내 주세요.'; }
+  }
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var obj = JSON.parse(raw); restore(obj.data || {});
+      if (obj.at) savedEl.textContent = '지난번에 적은 내용을 불러왔어요 · ' + new Date(obj.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+  } catch (e) {}
+
+  /* ── 질문 값 읽기 ── */
+  function qValue(q) {
+    var parts = [];
+    var seen = {};
+    q.querySelectorAll('input, textarea, select').forEach(function (el) {
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) parts.push(el.value); return; }
+      var v = (el.value || '').trim();
+      if (!v) return;
+      if (el.type === 'number') { var u = el.parentNode.textContent.trim(); v = (el.getAttribute('aria-label') || '').replace(/ (권수|개수)$/, '') + ' ' + v + u; }
+      if (el.type === 'date') { var d = v.split('-'); v = d[0] + '년 ' + Number(d[1]) + '월 ' + Number(d[2]) + '일'; }
+      if (!seen[v]) { seen[v] = 1; parts.push(v); }
+    });
+    if (!parts.length) return '';
+    var multiline = parts.some(function (p) { return p.indexOf('\n') >= 0; });
+    return multiline ? parts.join('\n') : parts.join(' · ');
+  }
+  function questions(step) { return Array.prototype.slice.call(step.querySelectorAll('[data-q]')); }
+
+  /* ── 진행률 · 필수 확인 ── */
+  function progress() {
+    var missing = [];
+    steps.forEach(function (s, i) {
+      if (s.id === 's5') return;
+      var qs = questions(s), filled = 0;
+      qs.forEach(function (q) {
+        var has = !!qValue(q);
+        if (has) filled++;
+        if (q.hasAttribute('data-req') && !has) missing.push({ step: s, q: q });
+        q.classList.toggle('missing', q.hasAttribute('data-req') && !has && q.dataset.touched === '1');
+      });
+      var bar = navLinks[i].querySelector('.bar i');
+      bar.style.width = qs.length ? Math.round(filled / qs.length * 100) + '%' : '0%';
+    });
+    var allBar = navLinks[4].querySelector('.bar i');
+    allBar.style.width = missing.length ? '0%' : '100%';
+    return missing;
+  }
+
+  /* ── 보낼 내용 만들기 ── */
+  function build() {
+    var lines = ['[비북스 0.1평 서점 시작 노트]', '작성: ' + new Date().toLocaleDateString('ko-KR'), ''];
+    steps.forEach(function (s) {
+      if (s.id === 's5') return;
+      var body = [];
+      questions(s).forEach(function (q) {
+        var v = qValue(q);
+        if (!v) return;
+        var label = q.getAttribute('data-q');
+        body.push(v.indexOf('\n') >= 0 ? '■ ' + label + '\n' + v.split('\n').map(function (l) { return '  ' + l; }).join('\n') : '■ ' + label + ': ' + v);
+      });
+      lines.push('━━ ' + s.getAttribute('data-title') + ' ━━');
+      lines.push(body.length ? body.join('\n') : '(적은 내용 없음)');
+      lines.push('');
+    });
+    return lines.join('\n').trim();
+  }
+  function renderSubmit() {
+    var missing = progress();
+    var st = document.getElementById('status');
+    st.innerHTML = '';
+    steps.forEach(function (s) {
+      if (s.id === 's5') return;
+      var qs = questions(s), filled = qs.filter(function (q) { return !!qValue(q); }).length;
+      var miss = missing.filter(function (m) { return m.step === s; });
+      var row = document.createElement('div');
+      var left = document.createElement('span');
+      left.textContent = s.getAttribute('data-title') + ' · ' + filled + ' / ' + qs.length + ' 적음';
+      var right = document.createElement('span');
+      if (miss.length) {
+        right.className = 'no';
+        var a = document.createElement('a');
+        a.href = '#' + s.id; a.textContent = '필수: ' + miss.map(function (m) { return m.q.getAttribute('data-q'); }).join(', ');
+        a.addEventListener('click', function () { setTimeout(function () { miss[0].q.dataset.touched = '1'; progress(); miss[0].q.scrollIntoView({ block: 'center' }); var f = miss[0].q.querySelector('input,textarea'); if (f) f.focus({ preventScroll: true }); }, 30); });
+        right.appendChild(a);
+      } else if (filled) { right.className = 'ok'; right.textContent = '좋아요'; }
+      else { right.className = 'ok'; right.style.color = 'var(--faint)'; right.textContent = '선택 항목'; }
+      row.appendChild(left); row.appendChild(right); st.appendChild(row);
+    });
+    document.getElementById('out').textContent = build();
+    document.getElementById('fname').textContent = fileName();
+    showSent();
+    return missing;
+  }
+
+  /* ── 단계 이동 ── */
+  function show(id) {
+    if (!document.getElementById(id) || !/^s[1-5]$/.test(id)) id = 's1';
+    steps.forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    navLinks.forEach(function (a) { if (a.dataset.step === id) { a.setAttribute('aria-current', 'step'); a.scrollIntoView({ inline: 'center', block: 'nearest' }); } else a.removeAttribute('aria-current'); });
+    if (id === 's5') renderSubmit();
+  }
+  function route() {
+    var h = location.hash.slice(1);
+    var target = document.getElementById(h);
+    if (/^s[1-5]$/.test(h)) { show(h); window.scrollTo(0, 0); return; }
+    if (target) { var s = target.closest('.step'); if (s) { show(s.id); target.scrollIntoView(); } return; }
+    show('s1');
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ── 입력 이벤트 ── */
+  var timer;
+  form.addEventListener('input', function (e) {
+    var q = e.target.closest('[data-q]'); if (q) q.dataset.touched = '1';
+    clearTimeout(timer); timer = setTimeout(function () { save(); progress(); }, 250);
+    updateCount();
+  });
+  form.addEventListener('change', function () { save(); progress(); });
+  function updateCount() {
+    document.querySelectorAll('[data-count]').forEach(function (c) {
+      var el = form.elements[c.dataset.count]; c.textContent = el.value.length + ' / ' + el.maxLength;
+    });
+  }
+  updateCount();
+  progress();
+
+  /* 홈페이지 링크를 누르면 둘러보기 체크 */
+  document.querySelectorAll('[data-visit]').forEach(function (a) {
+    a.addEventListener('click', function () { var c = document.getElementById(a.dataset.visit); if (c && !c.checked) { c.checked = true; save(); progress(); } });
+  });
+
+  /* ── 보내기 버튼 ── */
+  function guard() {
+    var missing = renderSubmit();
+    if (missing.length) { toast('필수 항목을 먼저 적어 주세요'); return false; }
+    return true;
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!guard()) return;
+    var text = build(), btn = this;
+    function done() { btn.textContent = '복사했어요'; toast('복사했어요. 카카오톡 채널 대화방에 붙여 넣어 보내 주세요'); setTimeout(function () { btn.textContent = '내용 복사하기'; }, 2500); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 안 돼요. 미리보기를 길게 눌러 복사해 주세요'); } document.body.removeChild(ta);
+    }
+  });
+  function fileName() {
+    var d = collect(), t = new Date();
+    var ymd = t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0');
+    var parts = ['비북스_시작노트', d.nm1, d.name, ymd].filter(function (x) { return x && String(x).trim(); });
+    return parts.join('_').replace(/[\\/:*?"<>|\s]+/g, '_') + '.txt';
+  }
+  function showSent() {
+    var el = document.getElementById('sentAt'), at = null;
+    try { at = localStorage.getItem(SENT_KEY); } catch (e) {}
+    el.textContent = at ? '마지막으로 제출 파일을 만든 때 · ' + new Date(at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  }
+  function markSent() { try { localStorage.setItem(SENT_KEY, new Date().toISOString()); } catch (e) {} showSent(); }
+  function downloadFile(name, text) {
+    var blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  document.getElementById('submitFile').addEventListener('click', function () {
+    if (!guard()) return;
+    var name = fileName(), text = build(), file = null;
+    try { file = new File(['\ufeff' + text], name, { type: 'text/plain' }); } catch (e) {}
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (file && touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: '비북스 0.1평 시작 노트' }).then(function () {
+        markSent(); toast('공유했어요. 비북스 채널로 보냈는지 확인해 주세요');
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        downloadFile(name, text); markSent(); toast('파일을 저장했어요. 카카오톡 채널에 첨부해 보내 주세요');
+      });
+      return;
+    }
+    downloadFile(name, text); markSent();
+    toast('파일을 저장했어요. 카카오톡 채널에 첨부해 보내 주세요');
+  });
+  document.getElementById('print').addEventListener('click', function () { renderSubmit(); window.print(); });
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!confirm('이 기기에 저장된 시작 노트 내용을 모두 지울까요? 되돌릴 수 없어요.')) return;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(SENT_KEY); } catch (e) {}
+    form.reset(); updateCount(); progress(); location.hash = '#s1';
+    savedEl.textContent = '적은 내용을 지웠어요.';
+  });
+})();
+</script>
+</body>
+</html>
