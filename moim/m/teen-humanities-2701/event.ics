@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BeeBooks//bmoim//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:청소년 인문학
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:teen-humanities-2701-jan-0@bmoim.bbooks
+DTSTAMP:20261220T054113Z
+DTSTART:20270105T010000Z
+DTEND:20270105T030000Z
+SUMMARY:청소년 인문학 · 비북스
+LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
+ 136번길 24 지하 B02호
+DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
+ 학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
+ .co.kr/moim/m/teen-humanities-2701/
+URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
+END:VEVENT
+BEGIN:VEVENT
+UID:teen-humanities-2701-jan-1@bmoim.bbooks
+DTSTAMP:20261220T054113Z
+DTSTART:20270112T010000Z
+DTEND:20270112T030000Z
+SUMMARY:청소년 인문학 · 비북스
+LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
+ 136번길 24 지하 B02호
+DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
+ 학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
+ .co.kr/moim/m/teen-humanities-2701/
+URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
+END:VEVENT
+BEGIN:VEVENT
+UID:teen-humanities-2701-jan-2@bmoim.bbooks
+DTSTAMP:20261220T054113Z
+DTSTART:20270119T010000Z
+DTEND:20270119T030000Z
+SUMMARY:청소년 인문학 · 비북스
+LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
+ 136번길 24 지하 B02호
+DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
+ 학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
+ .co.kr/moim/m/teen-humanities-2701/
+URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
+END:VEVENT
+BEGIN:VEVENT
+UID:teen-humanities-2701-jan-3@bmoim.bbooks
+DTSTAMP:20261220T054113Z
+DTSTART:20270126T010000Z
+DTEND:20270126T030000Z
+SUMMARY:청소년 인문학 · 비북스
+LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
+ 136번길 24 지하 B02호
+DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
+ 학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
+ .co.kr/moim/m/teen-humanities-2701/
+URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
+END:VEVENT
+END:VCALENDAR

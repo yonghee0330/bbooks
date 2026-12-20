@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BeeBooks//bmoim//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:나는 탐험가! 북극 파티
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:daon-arctic-party-2701-0116-0@bmoim.bbooks
+DTSTAMP:20261220T054113Z
+DTSTART:20270116T040000Z
+DTEND:20270116T053000Z
+SUMMARY:나는 탐험가! 북극 파티 · 비북스
+LOCATION:비북스 매장 테이블\, 경기도 부천시 원미구 부
+ 천로136번길 24 지하 B02호
+DESCRIPTION:키즈 티북 살롱 — 그림책 《북극에 가면》 속
+  토끼 치치가 되어 오로라 티 마술과 빙하 녹이기를 체
+ 험하는 90분. 2027년 1/16(토) 13:00–14:30\, 5–7세.\nhttps://bb
+ ooks.co.kr/moim/m/daon-arctic-party-2701/
+URL:https://bbooks.co.kr/moim/m/daon-arctic-party-2701/
+END:VEVENT
+END:VCALENDAR

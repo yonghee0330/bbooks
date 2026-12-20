@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BeeBooks//bmoim//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027 신년다회 : 붉은 온기\, 평온한 시작
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:daon-newyear-tea-2701-0117-0@bmoim.bbooks
+DTSTAMP:20261220T054113Z
+DTSTART:20270117T040000Z
+DTEND:20270117T053000Z
+SUMMARY:2027 신년다회 : 붉은 온기\, 평온한 시작 · 비북스
+LOCATION:비북스 매장 테이블\, 경기도 부천시 원미구 부
+ 천로136번길 24 지하 B02호
+DESCRIPTION:붉은 양의 해를 맞아 붉은 차의 온기로 새해를
+  여는 신년 다회. 2027년 1/17(일) 13:00–14:30 부천 원미동 
+ 비북스\, 성인 누구나.\nhttps://bbooks.co.kr/moim/m/daon-newyear-
+ tea-2701/
+URL:https://bbooks.co.kr/moim/m/daon-newyear-tea-2701/
+END:VEVENT
+END:VCALENDAR
