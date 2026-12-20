@@ -8,7 +8,7 @@ X-WR-TIMEZONE:Asia/Seoul
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
 UID:geulkuku-2611-pilot-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261106T063000Z
 DTEND:20261106T083000Z
 SUMMARY:함께 쓰는 글쓰기 모임 : 글크크 · 비북스
@@ -21,7 +21,7 @@ URL:https://bbooks.co.kr/moim/m/geulkuku-2611/
 END:VEVENT
 BEGIN:VEVENT
 UID:geulkuku-2611-pilot-1@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261113T063000Z
 DTEND:20261113T083000Z
 SUMMARY:함께 쓰는 글쓰기 모임 : 글크크 · 비북스
@@ -34,7 +34,7 @@ URL:https://bbooks.co.kr/moim/m/geulkuku-2611/
 END:VEVENT
 BEGIN:VEVENT
 UID:geulkuku-2611-pilot-2@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261120T063000Z
 DTEND:20261120T083000Z
 SUMMARY:함께 쓰는 글쓰기 모임 : 글크크 · 비북스
@@ -47,7 +47,7 @@ URL:https://bbooks.co.kr/moim/m/geulkuku-2611/
 END:VEVENT
 BEGIN:VEVENT
 UID:geulkuku-2611-pilot-3@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261127T063000Z
 DTEND:20261127T083000Z
 SUMMARY:함께 쓰는 글쓰기 모임 : 글크크 · 비북스
@@ -60,7 +60,7 @@ URL:https://bbooks.co.kr/moim/m/geulkuku-2611/
 END:VEVENT
 BEGIN:VEVENT
 UID:geulkuku-2611-pilot-4@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261204T063000Z
 DTEND:20261204T083000Z
 SUMMARY:함께 쓰는 글쓰기 모임 : 글크크 · 비북스
@@ -73,7 +73,7 @@ URL:https://bbooks.co.kr/moim/m/geulkuku-2611/
 END:VEVENT
 BEGIN:VEVENT
 UID:geulkuku-2611-pilot-5@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261211T063000Z
 DTEND:20261211T083000Z
 SUMMARY:함께 쓰는 글쓰기 모임 : 글크크 · 비북스
@@ -86,7 +86,7 @@ URL:https://bbooks.co.kr/moim/m/geulkuku-2611/
 END:VEVENT
 BEGIN:VEVENT
 UID:geulkuku-2611-pilot-6@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261218T063000Z
 DTEND:20261218T083000Z
 SUMMARY:함께 쓰는 글쓰기 모임 : 글크크 · 비북스
@@ -99,7 +99,7 @@ URL:https://bbooks.co.kr/moim/m/geulkuku-2611/
 END:VEVENT
 BEGIN:VEVENT
 UID:ai-club-1gi-visit-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261114T050000Z
 DTEND:20261114T063000Z
 SUMMARY:부천 AI 특공대 1기 · 비북스
@@ -112,7 +112,7 @@ URL:https://bbooks.co.kr/moim/m/ai-club-1gi/
 END:VEVENT
 BEGIN:VEVENT
 UID:ai-club-1gi-visit-1@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261121T050000Z
 DTEND:20261121T063000Z
 SUMMARY:부천 AI 특공대 1기 · 비북스
@@ -125,7 +125,7 @@ URL:https://bbooks.co.kr/moim/m/ai-club-1gi/
 END:VEVENT
 BEGIN:VEVENT
 UID:ai-club-1gi-visit-2@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261128T050000Z
 DTEND:20261128T063000Z
 SUMMARY:부천 AI 특공대 1기 · 비북스
@@ -138,7 +138,7 @@ URL:https://bbooks.co.kr/moim/m/ai-club-1gi/
 END:VEVENT
 BEGIN:VEVENT
 UID:ai-club-1gi-visit-3@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261205T050000Z
 DTEND:20261205T063000Z
 SUMMARY:부천 AI 특공대 1기 · 비북스
@@ -151,7 +151,7 @@ URL:https://bbooks.co.kr/moim/m/ai-club-1gi/
 END:VEVENT
 BEGIN:VEVENT
 UID:ai-club-1gi-visit-4@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261212T050000Z
 DTEND:20261212T063000Z
 SUMMARY:부천 AI 특공대 1기 · 비북스
@@ -164,7 +164,7 @@ URL:https://bbooks.co.kr/moim/m/ai-club-1gi/
 END:VEVENT
 BEGIN:VEVENT
 UID:ai-club-1gi-visit-5@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261219T050000Z
 DTEND:20261219T063000Z
 SUMMARY:부천 AI 특공대 1기 · 비북스
@@ -177,7 +177,7 @@ URL:https://bbooks.co.kr/moim/m/ai-club-1gi/
 END:VEVENT
 BEGIN:VEVENT
 UID:btalk-joeunsuk-2612-1205-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261205T070000Z
 DTEND:20261205T090000Z
 SUMMARY:비톡스 · 《그림책을 통한 자존감 건드리기》 · 
@@ -193,7 +193,7 @@ URL:https://bbooks.co.kr/moim/m/btalk-joeunsuk-2612/
 END:VEVENT
 BEGIN:VEVENT
 UID:storyaunt-2612-1219-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261219T013000Z
 DTEND:20261219T030000Z
 SUMMARY:그림책 읽어주는 이모 · 비북스
@@ -207,7 +207,7 @@ URL:https://bbooks.co.kr/moim/m/storyaunt-2612/
 END:VEVENT
 BEGIN:VEVENT
 UID:daon-xmas-tea-2612-1220-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20261220T040000Z
 DTEND:20261220T053000Z
 SUMMARY:나는 특별해! 크리스마스 티파티 · 비북스
@@ -220,8 +220,8 @@ DESCRIPTION:키즈 티북 살롱 — 그림책 《크리스마스트리
 URL:https://bbooks.co.kr/moim/m/daon-xmas-tea-2612/
 END:VEVENT
 BEGIN:VEVENT
-UID:teen-humanities-2701-jan-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+UID:teen-humanities-2701-0105-0@bmoim.bbooks
+DTSTAMP:20261220T055342Z
 DTSTART:20270105T010000Z
 DTEND:20270105T030000Z
 SUMMARY:청소년 인문학 · 비북스
@@ -229,13 +229,14 @@ LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
  136번길 24 지하 B02호
 DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
  학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
- 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
- .co.kr/moim/m/teen-humanities-2701/
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회. 회차별로도
+  신청할 수 있어요.\nhttps://bbooks.co.kr/moim/m/teen-humanities-2
+ 701/
 URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
 END:VEVENT
 BEGIN:VEVENT
-UID:teen-humanities-2701-jan-1@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+UID:teen-humanities-2701-0112-1@bmoim.bbooks
+DTSTAMP:20261220T055342Z
 DTSTART:20270112T010000Z
 DTEND:20270112T030000Z
 SUMMARY:청소년 인문학 · 비북스
@@ -243,13 +244,14 @@ LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
  136번길 24 지하 B02호
 DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
  학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
- 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
- .co.kr/moim/m/teen-humanities-2701/
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회. 회차별로도
+  신청할 수 있어요.\nhttps://bbooks.co.kr/moim/m/teen-humanities-2
+ 701/
 URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
 END:VEVENT
 BEGIN:VEVENT
-UID:teen-humanities-2701-jan-2@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+UID:teen-humanities-2701-0119-2@bmoim.bbooks
+DTSTAMP:20261220T055342Z
 DTSTART:20270119T010000Z
 DTEND:20270119T030000Z
 SUMMARY:청소년 인문학 · 비북스
@@ -257,13 +259,14 @@ LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
  136번길 24 지하 B02호
 DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
  학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
- 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
- .co.kr/moim/m/teen-humanities-2701/
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회. 회차별로도
+  신청할 수 있어요.\nhttps://bbooks.co.kr/moim/m/teen-humanities-2
+ 701/
 URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
 END:VEVENT
 BEGIN:VEVENT
-UID:teen-humanities-2701-jan-3@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+UID:teen-humanities-2701-0126-3@bmoim.bbooks
+DTSTAMP:20261220T055342Z
 DTSTART:20270126T010000Z
 DTEND:20270126T030000Z
 SUMMARY:청소년 인문학 · 비북스
@@ -271,13 +274,14 @@ LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
  136번길 24 지하 B02호
 DESCRIPTION:고석근 작가와 함께 고대·중세·근대·현대 철
  학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027
- 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회.\nhttps://bbooks
- .co.kr/moim/m/teen-humanities-2701/
+ 년 1월 5·12·19·26일(화) 10:00–12:00\, 총 4회. 회차별로도
+  신청할 수 있어요.\nhttps://bbooks.co.kr/moim/m/teen-humanities-2
+ 701/
 URL:https://bbooks.co.kr/moim/m/teen-humanities-2701/
 END:VEVENT
 BEGIN:VEVENT
 UID:storyaunt-2701-0116-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20270116T013000Z
 DTEND:20270116T030000Z
 SUMMARY:그림책 읽어주는 이모 · 비북스
@@ -290,7 +294,7 @@ URL:https://bbooks.co.kr/moim/m/storyaunt-2701/
 END:VEVENT
 BEGIN:VEVENT
 UID:daon-arctic-party-2701-0116-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20270116T040000Z
 DTEND:20270116T053000Z
 SUMMARY:나는 탐험가! 북극 파티 · 비북스
@@ -304,7 +308,7 @@ URL:https://bbooks.co.kr/moim/m/daon-arctic-party-2701/
 END:VEVENT
 BEGIN:VEVENT
 UID:daon-newyear-tea-2701-0117-0@bmoim.bbooks
-DTSTAMP:20261220T054113Z
+DTSTAMP:20261220T055342Z
 DTSTART:20270117T040000Z
 DTEND:20270117T053000Z
 SUMMARY:2027 신년다회 : 붉은 온기\, 평온한 시작 · 비북스
