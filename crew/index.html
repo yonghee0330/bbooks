@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비북스 일일지기 체크</title>
+<meta name="claude:search" content="독립서점 크루가 휴대폰으로 매일 오픈과 마감 할 일을 큼직한 카드로 하나씩 눌러 체크하는 페이지입니다. 누를 때마다 소리와 응원 문구가 나오고 다 마치면 축하 화면이 뜹니다. 다음 근무자에게 전달할 내용을 남기고 읽음 표시를 하는 인수인계 게시판도 함께 있습니다. 매장 운영 체크리스트, 근무 교대 노트와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#141317);--card:light-dark(#ffffff,#1f1d24);--ink:light-dark(#1d1b19,#f1efe9);--mute:light-dark(#6d6862,#a9a39b);
+--line:light-dark(#e8e3da,#34313b);--sun:#f6c445;--sunink:#3a2a00;--night:#2f2756;--nightink:#f4efff;--accent:#e8553d;--ok:#2f8f5b;--soft:light-dark(#fff4d4,#3a3220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 머리 */
+header{background:var(--sun);color:var(--sunink);padding:18px 16px 22px;transition:background .4s,color .4s}
+body.close header{background:var(--night);color:var(--nightink)}
+body.note header{background:var(--accent);color:#fff}
+.wrap{max-width:640px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:900;font-size:15px;letter-spacing:.02em}
+.sound{border:0;background:rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:44px}
+body.close .sound{background:rgba(255,255,255,.14)}
+h1{font-size:30px;line-height:1.15;margin:14px 0 6px;font-weight:900}
+.greet{margin:0;font-size:16px;opacity:.9}
+.who{display:flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.4);border-radius:14px;padding:6px 6px 6px 14px}
+body.close .who,body.note .who{background:rgba(255,255,255,.16)}
+.who label{font-size:15px;font-weight:700;white-space:nowrap}
+.who input{flex:1;border:0;background:transparent;font-size:18px;font-weight:700;padding:8px 4px;min-height:44px}
+.who input::placeholder{color:inherit;opacity:.55}
+.who input:focus{outline:none}
+.todaylog{font-size:14px;margin-top:10px;opacity:.9;min-height:1em}
+
+/* 탭 */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 12px}
+nav button{border:0;border-radius:14px;padding:12px 4px;font-size:17px;font-weight:700;background:transparent;color:var(--mute);min-height:52px;position:relative}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+nav .dot{position:absolute;top:8px;right:12%;width:9px;height:9px;border-radius:50%;background:var(--accent);display:none}
+nav .dot.on{display:block}
+
+main{padding:16px 12px 120px}
+.demo{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px;line-height:1.5}
+
+/* 진행 */
+.prog{display:flex;align-items:center;gap:12px;margin:4px 4px 14px}
+.bar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s cubic-bezier(.2,.9,.3,1.3)}
+.count{font-weight:900;font-size:20px;white-space:nowrap}
+
+/* 체크 카드 */
+.list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:18px 16px;min-height:76px;transition:transform .12s,border-color .2s,background .2s}
+.item:active{transform:scale(.98)}
+.box{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;margin-top:1px;transition:all .2s}
+.box svg{width:22px;height:22px;opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.2,.9,.3,1.5)}
+.item .t{font-size:19px;font-weight:700;line-height:1.35;display:block}
+.item .d{font-size:15px;color:var(--mute);display:block;margin-top:4px;line-height:1.45}
+.item.done{border-color:var(--ok);background:light-dark(#f0f8f2,#18261e)}
+.item.done .box{background:var(--ok);border-color:var(--ok)}
+.item.done .box svg{opacity:1;transform:scale(1)}
+.item.done .t{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.go{display:inline-block;margin-top:10px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;padding:10px 14px;min-height:44px}
+.lnote{margin:16px 4px 0;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:15px;line-height:1.5}
+.reset{display:block;margin:22px auto 0;border:0;background:none;color:var(--mute);font-size:15px;text-decoration:underline;min-height:44px}
+.guide{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px}
+
+/* 응원 토스트 */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:16px;font-weight:700;font-size:16px;max-width:calc(100% - 32px);text-align:center;pointer-events:none;transition:all .3s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 완료 화면 */
+.done-wrap{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:rgba(20,18,24,.55)}
+.done-wrap.show{display:grid}
+.done-card{background:var(--card);border-radius:28px;padding:30px 22px 22px;max-width:420px;width:100%;text-align:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
+.done-card .big{font-size:64px;line-height:1}
+.done-card h2{font-size:26px;margin:12px 0 8px;line-height:1.25}
+.done-card p{margin:0 0 20px;color:var(--mute);font-size:17px}
+.done-card button{width:100%;border:0;border-radius:16px;background:var(--accent);color:#fff;font-size:18px;font-weight:700;padding:16px;min-height:56px}
+.done-card .sub{background:transparent;color:var(--mute);margin-top:6px;font-size:16px}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:31}
+
+/* 인수인계 */
+.form{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:18px}
+.form h2{font-size:20px;margin:0 0 4px}
+.form .hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:17px;background:var(--bg);resize:vertical}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.imp{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;min-height:44px}
+.imp input{width:24px;height:24px;accent-color:var(--accent)}
+.send{margin-left:auto;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:18px;padding:14px 22px;min-height:52px}
+.send:disabled{opacity:.5}
+.msg{font-size:15px;margin-top:10px;min-height:1em;font-weight:700}
+.notes{display:grid;gap:10px}
+.n{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.n.imp-on{border-color:var(--accent)}
+.n .h{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+.n .h b{color:var(--ink);font-size:16px}
+.tag{background:var(--soft);color:var(--ink);border-radius:8px;padding:2px 8px;font-weight:700;font-size:13px}
+.tag.red{background:var(--accent);color:#fff}
+.n .body{white-space:pre-wrap;font-size:17px;margin:10px 0 12px;overflow-wrap:anywhere}
+.n .f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.ack{border:2px solid var(--ok);background:transparent;color:var(--ok);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;min-height:44px}
+.ack.did{background:var(--ok);color:#fff}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.sec{font-size:15px;font-weight:700;color:var(--mute);margin:0 4px 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="open">
+<header>
+  <div class="wrap">
+    <div class="top"><span class="brand">B.BOOKS 일일지기</span><button class="sound" id="sound" aria-pressed="true">🔔 소리 켜짐</button></div>
+    <h1 id="title">오늘의 오픈</h1>
+    <p class="greet" id="greet"></p>
+    <div class="who"><label for="name">오늘 일일지기</label><input id="name" maxlength="20" placeholder="이름을 적어 주세요" autocomplete="nickname"></div>
+    <div class="todaylog" id="todaylog"></div>
+  </div>
+</header>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" id="t-open" data-mode="open">☀️ 오픈</button>
+  <button role="tab" id="t-close" data-mode="close">🌙 마감</button>
+  <button role="tab" id="t-note" data-mode="note">📝 인수인계<span class="dot" id="dot"></span></button>
+</div></nav>
+<main><div class="wrap" id="view"></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="done-wrap" id="done" role="dialog" aria-modal="true" aria-labelledby="done-h">
+  <div class="done-card"><div class="big" id="done-ico">🎉</div><h2 id="done-h"></h2><p id="done-p"></p>
+  <button id="done-ok">고마워요!</button><button class="sub" id="done-note">📝 인수인계 보러 가기</button></div>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+/* ================================================================
+   설정: 여기만 고치면 돼요
+   - SHEET_URL: 구글 시트 Apps Script 웹앱 주소(설치방법.md 2번). 비워 두면
+     '미리보기 모드'로 돌아가고, 인수인계 글은 이 휴대폰에만 저장돼요.
+   - 체크 항목: { t: '할 일', d: '짧은 설명(없어도 됨)' }
+     go: 'note' 를 붙이면 인수인계 탭으로 가는 버튼이 생겨요.
+   ================================================================ */
+const SHEET_URL = '';
+
+const OPEN_ITEMS = [
+  { t: '어제 인수인계 읽기', d: '전 근무자가 남긴 이야기를 먼저 확인해요', go: 'note' },
+  { t: '건물 밖 입간판 내놓기', d: '내부용(계단 입구) + 외부용(전봇대 앞)' },
+  { t: '문 열기', d: '미리 등록한 얼굴 인식으로 들어가요' },
+  { t: '조명 켜기', d: '왼쪽 아래 환풍기만 빼고, 나머지 세 개 ON' },
+  { t: '냉난방기 켜기', d: '천장 냉난방기, 필요할 때만' },
+  { t: '음악 켜기', d: '아이패드 → 유튜브뮤직 → 블루투스 스탠모어 연결. 비북스 무드면 자율 선곡 OK' },
+  { t: '토스 포스 켜기', d: '바탕화면의 토스 포스 실행, 판매 탭 열어 두기' },
+  { t: '먼지 털기', d: '카운터와 서가 위 먼지를 가볍게 털어요' },
+  { t: '서가 한 바퀴 둘러보기', d: '비뚤어지거나 자리를 잃은 책이 있으면 제자리를 찾아 주세요' },
+  { t: '오픈 인스타 스토리 올리기', d: '개인 계정 스토리로 오늘의 서점 한 장' }
+];
+
+const CLOSE_ITEMS = [
+  { t: '마감 인스타 스토리 올리기', d: '그날의 서점 일지처럼 짧게 ✍️' },
+  { t: '현금 받은 날이면 봉투에 내역 적기', d: '작업실 서랍 현금시제 봉투에 금액과 내용 기록' },
+  { t: '청소하기', d: '바닥 쓸기, 카운터·테이블 닦기, 컵과 쓰레기 치우기' },
+  { t: '선반 정리', d: '손님이 꺼내 본 책은 제자리로, 진열대 줄 맞추기' },
+  { t: '인수인계 남기기', d: '특이사항, 다음 날 참고할 일, 손님 문의를 다음 일일지기에게', go: 'note' },
+  { t: '음악 끄기', d: '아이패드 블루투스도 함께 끊기' },
+  { t: '냉난방기 끄기', d: '' },
+  { t: '조명 끄기', d: '' },
+  { t: '문 닫기', d: '' },
+  { t: '입간판 들이기', d: '내부용·외부용 두 개 모두' }
+];
+
+const NOTE_TAGS = ['전달사항', '손님 문의', '재고·비품', '시설', '기타'];
+const GUIDE_URL = 'https://bbooks.co.kr/crew-guide.html';
+/* 체크리스트 아래에 늘 보이는 안내 한 줄 */
+const LIST_NOTE = '큐레이션·POP 작업은 그날그날 매니저와 함께 정해서 진행해요.';
+
+/* 응원 문구: 매번 다르게 하나씩 뽑아요. 자유롭게 더하거나 고쳐도 돼요. */
+const MSG = {
+  greetOpen: ['좋은 아침이에요. 오늘 비북스의 첫 불을 켜 주실 분!', '오늘도 문 열어 주셔서 고마워요. 천천히 하나씩 해요.', '책들이 기다리고 있었어요. 오늘 하루도 잘 부탁해요.', '따뜻한 거 한 잔 하고 시작해도 괜찮아요.', '오늘 어떤 손님이 올까요? 문 여는 사람만 아는 설렘.'],
+  greetClose: ['오늘 하루 수고 많았어요. 마지막만 같이 정리해요.', '서점의 하루를 닫는 시간이에요. 천천히, 꼼꼼하게.', '오늘도 비북스를 지켜 줘서 고마워요.', '조금만 더! 문 닫고 나면 오늘은 끝이에요.', '하루를 잘 접어 두면 내일 사람이 웃으며 열 수 있어요.'],
+  greetNote: ['다음 사람에게 남기는 짧은 한 줄이 큰 도움이 돼요.', '어제의 일일지기와 오늘의 일일지기를 잇는 곳이에요.', '읽었으면 "확인했어요"를 눌러 주세요. 남긴 사람이 안심해요.'],
+  tap: ['좋아요!', '착착!', '하나 끝!', '잘하고 있어요', '순조로워요', '오, 빠른데요?', '꼼꼼해요 👍', '그거예요!', '한 걸음 더', '멋져요'],
+  half: ['벌써 절반 왔어요!', '반 넘었어요. 이대로 쭉!', '절반 통과, 거의 다 왔어요'],
+  last: ['마지막 하나 남았어요!', '이제 하나만 더!'],
+  openDone: [
+    ['☀️', '오픈 완료!', '오늘 비북스의 문이 열렸어요. 좋은 하루 보내요.'],
+    ['📚', '준비 끝, 서점이 깨어났어요', '이제 손님을 맞을 시간이에요. 오늘도 고마워요.'],
+    ['🌱', '완벽한 시작이에요', '하루의 첫 단추를 잘 끼웠어요. 나머지는 천천히.'],
+    ['🎵', '음악도, 불도, 마음도 ON', '오늘 처음 들어오는 손님에게 따뜻한 인사 한마디!'],
+    ['🙌', '오픈 미션 클리어', '당신 덕분에 오늘도 비북스가 열렸어요.'],
+    ['☕', '수고했어요, 이제 커피 타임', '준비는 다 됐어요. 한숨 돌리고 시작해요.']
+  ],
+  closeDone: [
+    ['🌙', '마감 완료! 오늘도 고마워요', '오늘 하루 비북스를 지켜 준 당신, 푹 쉬어요.'],
+    ['✨', '하루를 예쁘게 접었어요', '내일의 일일지기가 편하게 열 수 있을 거예요.'],
+    ['🏡', '이제 집에 갈 시간', '조심히 들어가요. 오늘 정말 수고 많았어요.'],
+    ['📖', '오늘의 서점 일지, 끝', '책들도 이제 쉴 시간이에요. 잘 자요, 비북스.'],
+    ['💛', '깔끔하게 마무리했어요', '오늘 만난 손님들도 당신 덕분에 좋은 하루였을 거예요.'],
+    ['🌟', '마감 미션 클리어', '불 끄고 문 닫는 사람이 제일 멋있어요.']
+  ]
+};
+/* ================== 설정 끝 ================== */
+
+{
+const $ = id => document.getElementById(id);
+const LIVE = !!SHEET_URL;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const hhmm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+const lastPick = {};
+const pick = (key, arr) => { let i; do { i = Math.floor(Math.random() * arr.length); } while (arr.length > 1 && i === lastPick[key]); lastPick[key] = i; return arr[i]; };
+
+let mode = new Date().getHours() < 14 ? 'open' : 'close';
+let soundOn = store.get('bb-sound', true);
+let notes = [], logs = [], tag = NOTE_TAGS[0];
+
+/* ---------- 소리 (파일 없이 브라우저에서 만들어요) ---------- */
+let ac;
+const SCALE = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5, 1174.66, 1318.5];
+function tone(freq, start, len, type = 'sine', vol = .18) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, ac.currentTime + start);
+  g.gain.linearRampToValueAtTime(vol, ac.currentTime + start + .01);
+  g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + start + len);
+  o.connect(g).connect(ac.destination); o.start(ac.currentTime + start); o.stop(ac.currentTime + start + len + .05);
+}
+function sfx(kind, step = 0) {
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    if (kind === 'tick') { const f = SCALE[Math.min(step, SCALE.length - 1)]; tone(f, 0, .18, 'triangle', .22); tone(f * 2, .02, .12, 'sine', .06); }
+    if (kind === 'undo') tone(330, 0, .12, 'sine', .12);
+    if (kind === 'win') [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * .09, .5, 'triangle', .2));
+    if (kind === 'send') { tone(784, 0, .12, 'sine', .15); tone(1175, .1, .25, 'sine', .15); }
+  } catch (e) {}
+}
+function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+let tt;
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1500); }
+
+/* ---------- 이름 ---------- */
+$('name').value = store.get('bb-name', '');
+$('name').addEventListener('input', e => store.set('bb-name', e.target.value.trim()));
+const myName = () => $('name').value.trim();
+
+/* ---------- 소리 버튼 ---------- */
+function paintSound() { $('sound').textContent = soundOn ? '🔔 소리 켜짐' : '🔕 소리 꺼짐'; $('sound').setAttribute('aria-pressed', soundOn); }
+$('sound').addEventListener('click', () => { soundOn = !soundOn; store.set('bb-sound', soundOn); paintSound(); if (soundOn) sfx('tick', 4); });
+paintSound();
+
+/* ---------- 체크리스트 ---------- */
+const items = m => m === 'open' ? OPEN_ITEMS : CLOSE_ITEMS;
+const ckey = m => 'bb-check-' + m + '-' + today();
+const getChecks = m => store.get(ckey(m), []);
+
+function renderList() {
+  const list = items(mode), ch = getChecks(mode), n = ch.filter(Boolean).length;
+  $('view').innerHTML =
+    `<div class="prog"><div class="bar"><i id="bar" style="width:${list.length ? n / list.length * 100 : 0}%"></i></div><span class="count" id="count">${n} / ${list.length}</span></div>
+    <ul class="list">${list.map((it, i) => `<li><div class="item${ch[i] ? ' done' : ''}" role="checkbox" tabindex="0" aria-checked="${!!ch[i]}" data-i="${i}">
+      <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span><span class="t">${esc(it.t)}</span>${it.d ? `<span class="d">${esc(it.d)}</span>` : ''}${it.go ? `<button class="go" data-go="${esc(it.go)}">${mode === 'open' ? '인수인계 읽으러 가기 →' : '인수인계 쓰러 가기 →'}</button>` : ''}</span>
+    </div></li>`).join('')}</ul>
+    <p class="lnote">💬 ${esc(LIST_NOTE)}</p>
+    <button class="reset" id="reset">처음부터 다시 체크하기</button>
+    <a class="guide" href="${esc(GUIDE_URL)}" target="_blank" rel="noopener">일일지기 가이드 전체 보기</a>`;
+}
+
+function toggle(i) {
+  const list = items(mode), ch = getChecks(mode);
+  const before = ch.filter(Boolean).length;
+  ch[i] = !ch[i]; store.set(ckey(mode), ch);
+  const n = ch.filter(Boolean).length, total = list.length;
+  const el = document.querySelector(`.item[data-i="${i}"]`);
+  el.classList.toggle('done', !!ch[i]); el.setAttribute('aria-checked', !!ch[i]);
+  $('bar').style.width = (n / total * 100) + '%'; $('count').textContent = n + ' / ' + total;
+  if (!ch[i]) { sfx('undo'); return; }
+  sfx('tick', n - 1); buzz(25);
+  if (n === total) { setTimeout(() => finish(), 250); return; }
+  if (before < total / 2 && n >= total / 2) toast(pick('half', MSG.half));
+  else if (n === total - 1) toast(pick('last', MSG.last));
+  else toast(pick('tap', MSG.tap));
+}
+
+function finish() {
+  const [ico, h, p] = pick(mode + 'Done', mode === 'open' ? MSG.openDone : MSG.closeDone);
+  const nm = myName();
+  $('done-ico').textContent = ico;
+  $('done-h').textContent = nm ? `${nm}님, ${h}` : h;
+  $('done-p').textContent = p;
+  $('done-note').textContent = mode === 'open' ? '📝 인수인계 보러 가기' : '📝 인수인계 남기러 가기';
+  $('done').classList.add('show'); $('done-ok').focus();
+  sfx('win'); buzz([30, 60, 30, 60, 80]); confetti();
+  const at = new Date();
+  logs.push({ type: mode, name: nm || '이름 없음', at: at.toISOString() });
+  paintLog();
+  if (LIVE) post({ action: 'log', type: mode, name: nm || '이름 없음' }).catch(() => {});
+}
+$('done-ok').addEventListener('click', () => $('done').classList.remove('show'));
+$('done-note').addEventListener('click', () => { $('done').classList.remove('show'); setMode('note'); });
+
+/* ---------- 꽃가루 ---------- */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('fx'), cx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const cols = ['#f6c445', '#e8553d', '#2f8f5b', '#6a5acd', '#ffffff', '#ff9ec7'];
+  const ps = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - .5) * 80, y: H * .45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 16 - 4, s: Math.random() * 8 + 5, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let f = 0;
+  (function step() {
+    cx.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+    if (++f < 150) requestAnimationFrame(step); else cx.clearRect(0, 0, W, H);
+  })();
+}
+
+/* ---------- 인수인계 ---------- */
+const DEMO_KEY = 'bb-demo-notes';
+function demoNotes() {
+  const saved = store.get(DEMO_KEY, null); if (saved) return saved;
+  if (/bbooks\.co\.kr$/.test(location.hostname)) return [];
+  return [
+    { id: 'd2', at: new Date(Date.now() - 3600e3 * 18).toISOString(), name: '써든리', tag: '손님 문의', important: true, text: '오후에 오신 손님이 『원미동 사람들』 주문하셨어요. 내일 입고되면 연락드리기로 했어요. 연락처는 포스 메모에 있어요.', acks: '' },
+    { id: 'd1', at: new Date(Date.now() - 3600e3 * 20).toISOString(), name: '호세', tag: '재고·비품', important: false, text: '영수증 용지가 두 롤 남았어요. 작업실 서랍 두 번째 칸에 있어요.', acks: '써든리' }
+  ];
+}
+async function post(body) {
+  const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'fail'); return j;
+}
+async function load() {
+  if (!LIVE) { notes = demoNotes(); paintDot(); return; }
+  try {
+    const r = await fetch(SHEET_URL + '?t=' + Date.now()); const j = await r.json();
+    notes = j.notes || []; logs = (j.logs || []); paintLog(); paintDot();
+    if (mode === 'note') renderNotes();
+  } catch (e) { if (mode === 'note') $('nmsg') && ($('nmsg').textContent = '불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); }
+}
+function ago(iso) {
+  const d = new Date(iso), m = Math.round((Date.now() - d) / 60000);
+  if (m < 1) return '방금'; if (m < 60) return m + '분 전'; if (m < 60 * 24) return Math.round(m / 60) + '시간 전';
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hhmm(d);
+}
+function unseen() { const nm = myName(); return notes.filter(n => !String(n.acks || '').split(',').map(s => s.trim()).includes(nm) && n.name !== nm); }
+function paintDot() { $('dot').classList.toggle('on', unseen().length > 0); }
+
+function renderNotes() {
+  $('view').innerHTML = (LIVE ? '' : `<div class="demo">지금은 <b>미리보기</b>예요. 남긴 글은 이 휴대폰에만 저장돼요. 시트를 연결하면 크루 모두에게 보여요.</div>`) +
+    `<section class="form"><h2>다음 일일지기에게</h2><p class="hint">특이사항, 내일 할 일, 손님 문의를 짧게 남겨 주세요.</p>
+      <div class="chips" id="chips">${NOTE_TAGS.map(t => `<button class="chip" aria-pressed="${t === tag}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <textarea id="ntext" maxlength="1000" placeholder="예) 오후 3시에 독서모임 대관 있어요. 테이블 두 개 붙여 주세요."></textarea>
+      <div class="row"><label class="imp"><input type="checkbox" id="nimp"> 꼭 봐 주세요</label><button class="send" id="nsend">남기기</button></div>
+      <div class="msg" id="nmsg"></div></section>
+    <p class="sec">최근 인수인계</p>
+    <div class="notes">${notes.length ? notes.map(n => {
+      const acks = String(n.acks || '').split(',').map(s => s.trim()).filter(Boolean), me = myName(), did = me && acks.includes(me);
+      return `<article class="n${n.important ? ' imp-on' : ''}"><div class="h"><b>${esc(n.name)}</b><span>${esc(ago(n.at))}</span><span class="tag">${esc(n.tag)}</span>${n.important ? '<span class="tag red">꼭 봐 주세요</span>' : ''}</div>
+        <div class="body">${esc(n.text)}</div>
+        <div class="f"><button class="ack${did ? ' did' : ''}" data-ack="${esc(n.id)}" ${did ? 'disabled' : ''}>${did ? '✓ 확인했어요' : '확인했어요'}</button><span>${acks.length ? '확인: ' + esc(acks.join(', ')) : '아직 아무도 확인하지 않았어요'}</span></div></article>`;
+    }).join('') : '<div class="empty">아직 남겨진 인수인계가 없어요.</div>'}</div>`;
+}
+
+async function sendNote() {
+  const text = $('ntext').value.trim(), nm = myName(), msg = $('nmsg');
+  if (!nm) { msg.textContent = '맨 위에 이름을 먼저 적어 주세요.'; $('name').focus(); return; }
+  if (!text) { msg.textContent = '남길 내용을 적어 주세요.'; $('ntext').focus(); return; }
+  const btn = $('nsend'); btn.disabled = true; msg.textContent = '보내는 중…';
+  const note = { name: nm, tag, important: $('nimp').checked, text };
+  try {
+    if (LIVE) { await post({ action: 'note', ...note }); await load(); }
+    else { notes.unshift({ id: 'l' + Date.now(), at: new Date().toISOString(), acks: '', ...note }); store.set(DEMO_KEY, notes); }
+    sfx('send'); buzz(30);
+    renderNotes(); $('nmsg').textContent = '남겼어요! 다음 일일지기가 꼭 볼 거예요 💌';
+  } catch (e) { btn.disabled = false; msg.textContent = '보내지 못했어요. 잠시 뒤 다시 눌러 주세요.'; }
+}
+async function ack(id) {
+  const nm = myName();
+  if (!nm) { toast('맨 위에 이름을 먼저 적어 주세요'); $('name').focus(); return; }
+  const n = notes.find(x => String(x.id) === String(id)); if (!n) return;
+  n.acks = [String(n.acks || ''), nm].filter(Boolean).join(', ');
+  renderNotes(); paintDot(); sfx('tick', 6); toast('확인 고마워요!');
+  try { if (LIVE) await post({ action: 'ack', id, name: nm }); else store.set(DEMO_KEY, notes); } catch (e) { toast('확인 표시를 저장하지 못했어요'); }
+}
+
+/* ---------- 오늘 기록 ---------- */
+function paintLog() {
+  const t = today(), mine = logs.filter(l => { const d = new Date(l.at); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') === t; });
+  const o = mine.filter(l => l.type === 'open').pop(), c = mine.filter(l => l.type === 'close').pop();
+  const parts = [];
+  if (o) parts.push(`오늘 오픈 ✓ ${o.name} ${hhmm(new Date(o.at))}`);
+  if (c) parts.push(`마감 ✓ ${c.name} ${hhmm(new Date(c.at))}`);
+  $('todaylog').textContent = parts.join('  ·  ');
+}
+
+/* ---------- 탭 ---------- */
+function setMode(m) {
+  mode = m;
+  document.body.className = m;
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m));
+  $('title').textContent = m === 'open' ? '오늘의 오픈' : m === 'close' ? '오늘의 마감' : '인수인계';
+  let g = pick('g' + m, m === 'open' ? MSG.greetOpen : m === 'close' ? MSG.greetClose : MSG.greetNote);
+  const wd = new Date().getDay();
+  if (m !== 'note' && (wd === 5 || wd === 0)) g = '오늘은 원래 휴무일이에요. 행사로 문을 연다면 그대로 써 주세요.';
+  $('greet').textContent = g;
+  if (m === 'note') { renderNotes(); if (LIVE) load(); } else renderList();
+  scrollTo({ top: 0 });
+}
+
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b) setMode(b.dataset.mode); });
+$('view').addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go) { e.stopPropagation(); setMode(go.dataset.go); return; }
+  const it = e.target.closest('.item'); if (it) { toggle(+it.dataset.i); return; }
+  if (e.target.id === 'reset') { store.set(ckey(mode), []); renderList(); toast('새로 시작해요'); return; }
+  const c = e.target.closest('.chip'); if (c) { tag = c.dataset.tag; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); return; }
+  if (e.target.id === 'nsend') { sendNote(); return; }
+  const a = e.target.closest('[data-ack]'); if (a) ack(a.dataset.ack);
+});
+$('view').addEventListener('keydown', e => { const it = e.target.closest('.item'); if (it && (e.key === ' ' || e.key === 'Enter') && e.target === it) { e.preventDefault(); toggle(+it.dataset.i); } });
+$('name').addEventListener('change', paintDot);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && LIVE) load(); });
+
+setMode(mode);
+load();
+}
+</script>
+</body>
+</html>
