@@ -109,6 +109,15 @@ section{padding:96px 0}
 .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 .hero-tags span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(243,248,230,.12);border:1px solid rgba(243,248,230,.25)}
 
+/* 프로모션 기한 — 날짜는 promo.js 한 곳에서 (마감이 지나면 숨김) */
+[hidden]{display:none!important}
+.hero .promo-pill{display:inline-block;max-width:none;opacity:1;font-size:15px;font-weight:700;line-height:1.5;background:var(--lime);color:var(--dark);border-radius:999px;padding:7px 16px;margin-bottom:18px}
+.promo-note{margin-top:20px;background:#eef4dc;border-left:3px solid var(--head);padding:14px 20px;border-radius:0 12px 12px 0;font-size:16px;color:var(--ink);max-width:640px}
+.promo-note b{color:var(--head)}
+[data-promo-until]{white-space:nowrap}
+.ask-sec .promo-note{background:var(--dark2);border-left-color:var(--lime);color:var(--on-dark)}
+.ask-sec .promo-note b{color:var(--lime)}
+
 /* price */
 .price{background:var(--paper)}
 .deal{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:40px;align-items:stretch}
@@ -328,6 +337,7 @@ footer{background:var(--dark);color:var(--on-dark);padding:56px 0 40px;font-size
 <section class="hero" style="padding:0">
   <img src="images/whole-4.jpg" alt="계단 좌석과 서가가 이어진 비북스 전체 공간">
   <div class="wrap">
+    <p class="promo-pill" data-promo hidden>2027년 연간 대관 프로모션 · <span data-promo-until></span>까지</p>
     <p class="eyebrow">b.space · 독서모임 연간 대관</p>
     <h1>우리 독서모임만의 서점,<br>1년 동안 <em>통째로</em> 쓰세요</h1>
     <p>15~20명이 넘는 독서모임이 쾌적하게 모일 곳을 찾고 계신가요? 계단 좌석, 세미나실, 8인 테이블 두 곳, 탕비실까지 비북스 전체를 우리 모임만의 공간으로 쓰세요.</p>
@@ -347,6 +357,7 @@ footer{background:var(--dark);color:var(--on-dark);padding:56px 0 40px;font-size
     <p class="eyebrow">Price</p>
     <h2>전체 대관을, 4분의 1 값에</h2>
     <p class="lead">한 해를 함께하는 모임에게는 전체 대관 정가의 4분의 1만 받아요. 요금은 선납 기준이고, 방문 상담 때 모임 사정에 맞춰 조율해 드려요.</p>
+    <p class="promo-note" data-promo hidden>2027년 연간 대관 프로모션 요금이에요. <b><span data-promo-until></span>까지</b> 신청받아요.</p>
 
     <div class="deal">
       <div class="deal-main">
@@ -516,6 +527,7 @@ footer{background:var(--dark);color:var(--on-dark);padding:56px 0 40px;font-size
     <p class="eyebrow">Ask</p>
     <h2>문의 · 방문 상담 신청</h2>
     <p class="lead">남겨 주시면 확인 후 연락드려요. 전화나 인스타그램 메시지로 바로 물어보셔도 좋아요.</p>
+    <p class="promo-note" data-promo hidden>2027년 연간 대관 프로모션 신청은 <b><span data-promo-until></span>까지</b> 받아요.</p>
     <div class="ask-grid">
       <div class="alt" id="alt"></div>
       <div>
@@ -623,6 +635,7 @@ footer{background:var(--dark);color:var(--on-dark);padding:56px 0 40px;font-size
 
 <div class="sticky" id="sticky"><a class="btn btn-lime" href="#ask">독서모임 연간 대관 문의하기</a></div>
 
+<script src="promo.js"></script>
 <script>
 (function(){
   const won = n => Math.round(n).toLocaleString("ko-KR");
