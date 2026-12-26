@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>비북스 크루 일일 가이드</title>
+<title>비북스 크루 오픈·마감 체크</title>
 <meta name="claude:search" content="독립서점 크루가 휴대폰으로 매일 오픈과 마감 할 일을 큼직한 카드로 하나씩 눌러 체크하는 페이지입니다. 누를 때마다 소리와 응원 문구가 나오고 다 마치면 축하 화면이 뜹니다. 다음 근무자에게 전달할 내용을 남기고 읽음 표시를 하는 인수인계 게시판도 함께 있습니다. 매장 운영 체크리스트, 근무 교대 노트와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -120,10 +120,10 @@ textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:
 <body class="open">
 <header>
   <div class="wrap">
-    <div class="top"><span class="brand">비북스 크루 일일 가이드</span><button class="sound" id="sound" aria-pressed="true">🔔 소리 켜짐</button></div>
+    <div class="top"><span class="brand">비북스 크루</span><button class="sound" id="sound" aria-pressed="true">🔔 소리 켜짐</button></div>
     <h1 id="title">오늘의 오픈</h1>
     <p class="greet" id="greet"></p>
-    <div class="who"><label for="name">오늘 일일 가이드</label><input id="name" maxlength="20" placeholder="이름을 적어 주세요" autocomplete="nickname"></div>
+    <div class="who"><label for="name">오늘의 비북스 크루</label><input id="name" maxlength="20" placeholder="이름을 적어 주세요" autocomplete="nickname"></div>
     <div class="todaylog" id="todaylog"></div>
   </div>
 </header>
@@ -169,7 +169,7 @@ const CLOSE_ITEMS = [
   { t: '현금 받은 날이면 봉투에 내역 적기', d: '작업실 서랍 현금시제 봉투에 금액과 내용 기록' },
   { t: '청소하기', d: '바닥 쓸기, 카운터·테이블 닦기, 컵과 쓰레기 치우기' },
   { t: '선반 정리', d: '손님이 꺼내 본 책은 제자리로, 진열대 줄 맞추기' },
-  { t: '인수인계 남기기', d: '특이사항, 다음 날 참고할 일, 손님 문의를 다음 일일 가이드에게', go: 'note' },
+  { t: '인수인계 남기기', d: '특이사항, 다음 날 참고할 일, 손님 문의를 다음 비북스 크루에게', go: 'note' },
   { t: '음악 끄기', d: '아이패드 블루투스도 함께 끊기' },
   { t: '냉난방기 끄기', d: '' },
   { t: 'PTC 히터 2대 끄기', d: '두 대 모두 꺼졌는지 꼭 확인해요' },
@@ -187,7 +187,7 @@ const LIST_NOTE = '큐레이션·POP 작업은 그날그날 매니저와 함께 
 const MSG = {
   greetOpen: ['좋은 아침이에요. 오늘 비북스의 첫 불을 켜 주실 분!', '오늘도 문 열어 주셔서 고마워요. 천천히 하나씩 해요.', '책들이 기다리고 있었어요. 오늘 하루도 잘 부탁해요.', '따뜻한 거 한 잔 하고 시작해도 괜찮아요.', '오늘 어떤 손님이 올까요? 문 여는 사람만 아는 설렘.'],
   greetClose: ['오늘 하루 수고 많았어요. 마지막만 같이 정리해요.', '서점의 하루를 닫는 시간이에요. 천천히, 꼼꼼하게.', '오늘도 비북스를 지켜 줘서 고마워요.', '조금만 더! 문 닫고 나면 오늘은 끝이에요.', '하루를 잘 접어 두면 내일 사람이 웃으며 열 수 있어요.'],
-  greetNote: ['다음 사람에게 남기는 짧은 한 줄이 큰 도움이 돼요.', '어제의 일일 가이드와 오늘의 일일 가이드를 잇는 곳이에요.', '읽었으면 "확인했어요"를 눌러 주세요. 남긴 사람이 안심해요.'],
+  greetNote: ['다음 사람에게 남기는 짧은 한 줄이 큰 도움이 돼요.', '어제의 비북스 크루와 오늘의 비북스 크루를 잇는 곳이에요.', '읽었으면 "확인했어요"를 눌러 주세요. 남긴 사람이 안심해요.'],
   tap: ['좋아요!', '착착!', '하나 끝!', '잘하고 있어요', '순조로워요', '오, 빠른데요?', '꼼꼼해요 👍', '그거예요!', '한 걸음 더', '멋져요'],
   half: ['벌써 절반 왔어요!', '반 넘었어요. 이대로 쭉!', '절반 통과, 거의 다 왔어요'],
   last: ['마지막 하나 남았어요!', '이제 하나만 더!'],
@@ -201,7 +201,7 @@ const MSG = {
   ],
   closeDone: [
     ['🌙', '마감 완료! 오늘도 고마워요', '오늘 하루 비북스를 지켜 준 당신, 푹 쉬어요.'],
-    ['✨', '하루를 예쁘게 접었어요', '내일의 일일 가이드가 편하게 열 수 있을 거예요.'],
+    ['✨', '하루를 예쁘게 접었어요', '내일의 비북스 크루가 편하게 열 수 있을 거예요.'],
     ['🏡', '이제 집에 갈 시간', '조심히 들어가요. 오늘 정말 수고 많았어요.'],
     ['📖', '오늘의 서점 일지, 끝', '책들도 이제 쉴 시간이에요. 잘 자요, 비북스.'],
     ['💛', '깔끔하게 마무리했어요', '오늘 만난 손님들도 당신 덕분에 좋은 하루였을 거예요.'],
@@ -361,7 +361,7 @@ function paintDot() { $('dot').classList.toggle('on', unseen().length > 0); }
 
 function renderNotes() {
   $('view').innerHTML = (LIVE ? '' : `<div class="demo">지금은 <b>미리보기</b>예요. 남긴 글은 이 휴대폰에만 저장돼요. 시트를 연결하면 크루 모두에게 보여요.</div>`) +
-    `<section class="form"><h2>다음 일일 가이드에게</h2><p class="hint">특이사항, 내일 할 일, 손님 문의를 짧게 남겨 주세요.</p>
+    `<section class="form"><h2>다음 비북스 크루에게</h2><p class="hint">특이사항, 내일 할 일, 손님 문의를 짧게 남겨 주세요.</p>
       <div class="chips" id="chips">${NOTE_TAGS.map(t => `<button class="chip" aria-pressed="${t === tag}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
       <textarea id="ntext" maxlength="1000" placeholder="예) 오후 3시에 독서모임 대관 있어요. 테이블 두 개 붙여 주세요."></textarea>
       <div class="row"><label class="imp"><input type="checkbox" id="nimp"> 꼭 봐 주세요</label><button class="send" id="nsend">남기기</button></div>
@@ -385,7 +385,7 @@ async function sendNote() {
     if (LIVE) { await post({ action: 'note', ...note }); await load(); }
     else { notes.unshift({ id: 'l' + Date.now(), at: new Date().toISOString(), acks: '', ...note }); store.set(DEMO_KEY, notes); }
     sfx('send'); buzz(30);
-    renderNotes(); $('nmsg').textContent = '남겼어요! 다음 일일 가이드가 꼭 볼 거예요 💌';
+    renderNotes(); $('nmsg').textContent = '남겼어요! 다음 비북스 크루가 꼭 볼 거예요 💌';
   } catch (e) { btn.disabled = false; msg.textContent = '보내지 못했어요. 잠시 뒤 다시 눌러 주세요.'; }
 }
 async function ack(id) {
