@@ -204,7 +204,8 @@ function paintLog() {
 function renderInfo() {
   $('view').innerHTML = (GUIDE_INFO || []).map(sec => `<section class="card"><h2>${esc(sec.title)}</h2>
     <ul>${sec.items.map(it => `<li><span class="t">${esc(it.t)}</span>${it.d ? `<span class="d">${esc(it.d)}</span>` : ''}</li>`).join('')}</ul>
-    ${sec.tips && sec.tips.length ? `<div class="tips">${sec.tips.map(t => `<p>📌 ${esc(t)}</p>`).join('')}</div>` : ''}</section>`).join('');
+    ${sec.tips && sec.tips.length ? `<div class="tips">${sec.tips.map(t => `<p>📌 ${esc(t)}</p>`).join('')}</div>` : ''}
+    ${sec.call ? `<a class="call" href="tel:${esc(sec.call.tel.replace(/[^0-9+]/g, ''))}">📞 ${esc(sec.call.label)} <b>${esc(sec.call.tel)}</b></a>` : ''}</section>`).join('');
 }
 
 /* ---------- 오늘 영업시간 (/data/hub.js 의 hours 를 그대로 씀) ---------- */
