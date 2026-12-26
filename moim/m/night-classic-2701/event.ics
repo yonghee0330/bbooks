@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BeeBooks//bmoim//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:퇴근길\, 심야클래식음악 감상 모임
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:night-classic-2701-01-0@bmoim.bbooks
+DTSTAMP:20261226T142414Z
+DTSTART:20270112T100000Z
+DTEND:20270112T113000Z
+SUMMARY:퇴근길\, 심야클래식음악 감상 모임 · 비북스
+LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
+ 136번길 24 지하 B02호
+DESCRIPTION:베토벤 서거 200주년을 기념해 교향곡을 감상
+ 하고 2027년 버킷리스트를 감상노트에 기록하는 저녁 
+ 클래식 모임. 2027년 1월 12일·19일(화) 19:00–20:30 부천 
+ 원미동 비북스 세미나실.\nhttps://bbooks.co.kr/moim/m/night-cla
+ ssic-2701/
+URL:https://bbooks.co.kr/moim/m/night-classic-2701/
+END:VEVENT
+BEGIN:VEVENT
+UID:night-classic-2701-01-1@bmoim.bbooks
+DTSTAMP:20261226T142414Z
+DTSTART:20270119T100000Z
+DTEND:20270119T113000Z
+SUMMARY:퇴근길\, 심야클래식음악 감상 모임 · 비북스
+LOCATION:비북스 세미나실\, 경기도 부천시 원미구 부천로
+ 136번길 24 지하 B02호
+DESCRIPTION:베토벤 서거 200주년을 기념해 교향곡을 감상
+ 하고 2027년 버킷리스트를 감상노트에 기록하는 저녁 
+ 클래식 모임. 2027년 1월 12일·19일(화) 19:00–20:30 부천 
+ 원미동 비북스 세미나실.\nhttps://bbooks.co.kr/moim/m/night-cla
+ ssic-2701/
+URL:https://bbooks.co.kr/moim/m/night-classic-2701/
+END:VEVENT
+END:VCALENDAR
