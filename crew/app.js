@@ -158,14 +158,14 @@ function renderNotes() {
       <textarea id="ntext" maxlength="1000" placeholder="예) 오후 3시에 독서모임 대관 있어요. 테이블 두 개 붙여 주세요."></textarea>
       <div class="row"><label class="imp"><input type="checkbox" id="nimp"> 꼭 봐 주세요</label><button class="send" id="nsend">남기기</button></div>
       <div class="msg" id="nmsg"></div></section>
-    <p class="sec">최근 인수인계</p>
+    <p class="sec">최근 ${G ? '인계사항' : '인수인계'}</p>
     <div class="notes">${notes.length ? notes.map(n => {
       const acks = String(n.acks || '').split(',').map(s => s.trim()).filter(Boolean), who = me(), did = who && acks.includes(who);
       const isG = String(n.name).endsWith(SUFFIX), nm = isG ? String(n.name).slice(0, -SUFFIX.length) : n.name;
       return `<article class="n${n.important ? ' imp-on' : ''}"><div class="h"><b>${esc(nm)}</b>${isG ? '<span class="tag g">일일지기</span>' : ''}<span>${esc(ago(n.at))}</span><span class="tag">${esc(n.tag)}</span>${n.important ? '<span class="tag red">꼭 봐 주세요</span>' : ''}</div>
         <div class="body">${esc(n.text)}</div>
         <div class="f"><button class="ack${did ? ' did' : ''}" data-ack="${esc(n.id)}" ${did ? 'disabled' : ''}>${did ? '✓ 확인했어요' : '확인했어요'}</button><span>${acks.length ? '확인: ' + esc(acks.join(', ')) : '아직 아무도 확인하지 않았어요'}</span></div></article>`;
-    }).join('') : '<div class="empty">아직 남겨진 인수인계가 없어요.</div>'}</div>`;
+    }).join('') : `<div class="empty">아직 남겨진 ${G ? '인계사항이' : '인수인계가'} 없어요.</div>`}</div>`;
 }
 
 async function sendNote() {
