@@ -10,6 +10,8 @@
 <meta property="og:description" content="100명의 점주가 만드는 100개의 큐레이션. 모임·행사 · 책 주문 · 청소년 책사줄게 · 공간 대관">
 <meta property="og:image" content="https://bbooks.co.kr/images/og.jpg">
 <link rel="canonical" href="https://bbooks.co.kr/">
+<link rel="alternate" hreflang="ko" href="https://bbooks.co.kr/">
+<link rel="alternate" hreflang="ja" href="https://bbooks.co.kr/jp/">
 <meta property="og:url" content="https://bbooks.co.kr/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -96,6 +98,8 @@
   .top-side a:hover { background: var(--tint); color: var(--ink); }
   .ig { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; padding: 0 !important; }
   .ig svg { width: 19px; height: 19px; }
+  .top-side a.jp { border: 1px solid var(--line-2); padding: 5px 10px; margin-right: 2px; white-space: nowrap; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Pretendard Variable", sans-serif; }
+  .top-side a.jp:hover { border-color: var(--green); }
 
   /* ── 페이지 전환 (짧은 페이드만) ── */
   .page { display: none; padding: 48px 0 88px; }
@@ -424,6 +428,7 @@
     </nav>
     <div class="top-side">
       <a class="vis" href="#visit" data-visit>오시는 길</a>
+      <a class="jp" href="/jp/" lang="ja" hreflang="ja">日本語</a>
       <a class="ig" href="https://www.instagram.com/b_books2026/" target="_blank" rel="noopener" aria-label="비북스 인스타그램">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
       </a>
@@ -654,7 +659,7 @@
     <nav class="sitemap" aria-label="비북스의 모든 페이지">
       <div><h4>모임·행사</h4><a href="/moim/">비모임 · 신청</a><a href="/moim/space/">모임 하기 · 대관 신청</a><a href="talks/">비톡스 기록</a><a href="bam/">밤밀온 기록</a><a href="box/">비박스 기록</a></div>
       <div><h4>책</h4><a href="/order/">비북스 책 주문</a><a href="https://youth.bbooks.co.kr/">청소년 책사줄게</a></div>
-      <div><h4>공간</h4><a href="/moim/space/">공간 대관</a><a href="/space-event/">독서모임 연간 대관</a></div>
+      <div><h4>공간</h4><a href="/moim/space/">공간 대관</a><a href="/space-event/">독서모임 연간 대관</a><a href="/jp/" lang="ja" hreflang="ja">日本語ページ</a></div>
       <div><h4>배움</h4><a href="/ai-study/">부천 AI 특공대</a><a href="/ai-class.html">AI 특공대 특별판</a></div>
     </nav>
     <div class="copy"><span>© 2026 b.books 비북스 · 부천 원미동 0.1평 공유서점</span><span id="updated"></span></div>
