@@ -465,7 +465,7 @@
         <div class="shelf-top">
           <p class="say">この町の無名のヒーローが、<br>百人あつまりました。</p>
           <div class="prose lead">
-            <p>棚主は、だれもが知っている有名人ではありません。本が好きで、この地下にあつまってきた人たちです。ひとりだったら、できなかったことばかり。それを、代表のサドン・リー（<span class="ko" lang="ko">써든리</span>）を中心に、いっしょにひとつずつ、かなえているところです。</p>
+            <p>棚主は、だれもが知っている有名人ではありません。本が好きで、この地下にあつまってきた人たちです。ひとりだったら、できなかったことばかり。それを、代表のサドン・リー（Suddenlee／<span class="ko" lang="ko">써든리</span>）を中心に、いっしょにひとつずつ、かなえているところです。</p>
             <p>日本でいう「シェア型書店」です。ひと棚ずつ屋号をかかげて、新刊も古本も、自分でつくった本も並べています。韓国語の屋号を、日本語にしてみました。気になる名前があったら、触れてみてください。</p>
           </div>
         </div>
@@ -610,8 +610,8 @@
             <div class="letter-out">
               <p class="cap">こんなふうに載ります</p>
               <ul class="cards one" id="apre"></ul>
-              <p class="cap rule">いただいた足あとは、b.booksが読んでからこのページに載せます。写真は、ご自分で撮ったものか、使ってよいものをお願いします。電話番号やメールアドレスは書かないでください。消したいときは、<a class="link" href="https://www.instagram.com/b_books2026/" target="_blank" rel="noopener">Instagram</a>でお知らせください。</p>
-              <p class="cap">日本語でどうぞ。代表のサドン・リーは、むかし東京・原宿で暮らしていました。「日本語の名台詞を書き写す会」の主宰でもあります。</p>
+              <p class="cap rule">足あとは、残すとすぐにこのページに載ります。写真は、ご自分で撮ったものか、使ってよいものをお願いします。電話番号やメールアドレスは書かないでください。趣旨に合わない書きこみは、b.booksが削除します。ご自分の足あとを消したいときは、<a class="link" href="https://www.instagram.com/b_books2026/" target="_blank" rel="noopener">Instagram</a>でお知らせください。</p>
+              <p class="cap">日本語でどうぞ。代表のサドン・リー（Suddenlee）は、むかし東京・原宿で暮らしていました。「日本語の名台詞を書き写す会」の主宰でもあります。</p>
             </div>
           </div>
         </div>
@@ -756,7 +756,7 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old();
   }
   /* ── 本屋の足あと帳 ──
-     공개된 기록만 구글 시트(JP.ashiato.api)에서 읽어 온다. 새 기록은 '대기'로 들어가고 시트에서 '공개'로 바꾸면 보인다 */
+     공개된 기록만 구글 시트(JP.ashiato.api)에서 읽어 온다. 새 기록은 바로 공개된다(now: 1). 지우는 일은 시트 메뉴에서 한다 */
   var A = JP.ashiato || {}, shots = [];
   function okUrl(u) { return /^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u || ''); }
   function host(u) { return u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '').slice(0, 34); }
@@ -822,12 +822,13 @@
     if (e.link && !okUrl(e.link)) { say('リンクは https:// から書いてください。', true); return $('#alink').focus(); }
     if (!e.by) { say('お名前かニックネームを書いてください。', true); return $('#aby').focus(); }
     if (!A.api) return say('ただいま準備中です。もう少しお待ちください。', true);
-    e.action = 'add'; e.photos = shots; e.hp = $('#ahp').value;
+    e.action = 'add'; e.now = 1; e.photos = shots; e.hp = $('#ahp').value;
     b.disabled = true; say('送っています。');
     fetch(A.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(e) }).then(function (r) { return r.json(); }).then(function (d) {
       b.disabled = false;
       if (!d.ok) return say({ link: 'リンクをもう一度たしかめてください。', photo: '写真を送れませんでした。別の写真をお試しください。', busy: '混みあっています。少し待ってから、もう一度お願いします。' }[d.error] || '送れませんでした。もう一度お試しください。', true);
-      $('#aform').reset(); shots = []; preview(); say('ありがとうございます。足あとを受けとりました。読んでから、このページに載せます。');
+      if (d.id) { e.ts = d.ts; $('#cards').insertAdjacentHTML('afterbegin', card(e, shots.map(function (s) { return 'data:image/jpeg;base64,' + s; }))); }
+      $('#aform').reset(); shots = []; preview(); say('ありがとうございます。足あとを残しました。上の足あと帳でご覧いただけます。');
     }).catch(function () { b.disabled = false; say('送れませんでした。電波のよいところで、もう一度お試しください。', true); });
   });
   preview();
